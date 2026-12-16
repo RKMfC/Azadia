@@ -25,3 +25,12 @@ Game commit [17e6d9e](https://github.com/RKMfC/Azadia/commit/17e6d9e33396c57ef35
 - Walk/run blending uses actual player displacement; idle breathing and head motion; guardian turns toward nearby player.
 - Shared materials/geometries and same-material rigid-part batching; no external asset additions. Existing world, controls, quest and region layout retained.
 - Module syntax compiled and repository blob read-back verified. Browser rendering and mobile FPS remain untested. Please check faces from front/side, limb deformation/foot contact, walking against obstacles, idle, guardian interaction, and performance versus v0.5. Report any regressions before declaring fixed.
+
+
+## v0.7 — Painted Kingdom
+Game commit [7ac5c65](https://github.com/RKMfC/Azadia/commit/7ac5c6501f0b48e9e63659a57a492f80db697255).
+- Read latest DEVELOPMENT_REPORT.md before development; report still uses v0.4 baseline. Prior QA fixes await retest.
+- Added original canvas-generated masonry, timber, slate, plaster, grass, dirt, water and cloud textures; no external asset downloads or new licensing obligations.
+- Rebuilt six cottages with masonry bases, timber grids, framed windows, varied pitched roofs and eaves. Batched static house pieces by material and shadow state. Replaced cone mountains with continuous layered ridges and snow bands; added animated cloud and water detail, blade-shaped grass, and instanced path stones and shrubs.
+- Added optional High quality (pixel ratio cap 1.8), retaining Low and default Balanced. Characters, world boundaries, quest and movement unchanged.
+- JS syntax compiled and repository read-back verified. GLSL, browser rendering, deployment and real-device FPS not tested. Please compare v0.6 vs v0.7 along spawn–spring route, check textures/UVs, mountain seams and visibility, roof geometry, all quality modes and frame times. Verify previous QA issues independently.

@@ -1,0 +1,19 @@
+# Developer handover — v0.5 A Living Valley
+
+Game commit: [ff54232](https://github.com/RKMfC/Azadia/commit/ff54232aaa12ffcfbbda15fea4de67c46ed9ecb7). Previous v0.4 remains in Git history.
+
+## Response to QA report
+- AZ-01: Added visible loading status, timeout, caught dynamic import and renderer initialization failures, and retry. CDN dependency remains; offline boot not implemented.
+- AZ-02: Independent pointer ownership and lost-capture, blur, visibility and orientation resets implemented.
+- AZ-03: Shared terrain function and triangle-interpolated ground height used for player and paths, near/far vegetation, NPCs and camera.
+- AZ-04: Approximate building footprint camera obstruction check; not a full sphere sweep.
+- All four changes require QA retest. Do not mark resolved solely from implementation.
+
+## Visual and world changes
+- Existing 210 x 210 movement bounds retained; northern lookout, meadow, regional HUD, broad canopy landmark, shallow decorative channel, lake glints and wildlife added.
+- Procedural villagers, sheep and birds; no imported third-party assets or new licensing obligations.
+- Near trees and meadow flowers instanced; balanced pixel ratio capped at 1.35, optional Low mode caps at 1 and disables shadows.
+- ES module body syntax compiled successfully; file read back from repository. No WebGL render, real device performance or deployment validation completed by developer.
+
+## QA request
+Please check startup, two-finger movement, all four corners, roof collisions, lake and lookout routes, wildlife placement, quality switch, and comparative FPS. Record actual device results and flag regressions in DEVELOPMENT_REPORT.md. Next visual priority is a detailed original regional house and proper licensed assets after performance baseline.

@@ -17,3 +17,11 @@ Game commit: [ff54232](https://github.com/RKMfC/Azadia/commit/ff54232aaa12ffcfbb
 
 ## QA request
 Please check startup, two-finger movement, all four corners, roof collisions, lake and lookout routes, wildlife placement, quality switch, and comparative FPS. Record actual device results and flag regressions in DEVELOPMENT_REPORT.md. Next visual priority is a detailed original regional house and proper licensed assets after performance baseline.
+
+
+## v0.6 — Faces of Azadia
+Game commit [17e6d9e](https://github.com/RKMfC/Azadia/commit/17e6d9e33396c57ef359900415a8379413e15e8d).
+- Replaced player, three villagers and guardian with original procedural stylised human models: shaped torsos, facial features, distinct outfits, articulated elbows/knees and feet, traveller mantle/satchel, guardian staff.
+- Walk/run blending uses actual player displacement; idle breathing and head motion; guardian turns toward nearby player.
+- Shared materials/geometries and same-material rigid-part batching; no external asset additions. Existing world, controls, quest and region layout retained.
+- Module syntax compiled and repository blob read-back verified. Browser rendering and mobile FPS remain untested. Please check faces from front/side, limb deformation/foot contact, walking against obstacles, idle, guardian interaction, and performance versus v0.5. Report any regressions before declaring fixed.

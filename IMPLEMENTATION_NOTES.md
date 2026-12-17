@@ -41,3 +41,7 @@ Game commit [3b14164](https://github.com/RKMfC/Azadia/commit/3b1416451c7cfdb28e5
 
 ## v0.9 Cedar Heights · 17 December 2026
 489cb15 adjusts initial pitch, sky centring and fog, refines both ridges and snow lines, adds 1,126 seeded procedural cedars and 18 animated butterflies in two instanced draws. No external assets. Local Chromium software WebGL at 740×360 with a local copy of Three r170 rendered the start and village, animation advanced without observed JS errors. Inspected the village view and verified the committed HTML. QA should check physical mobile frame times (extra triangles), camera at the map edges and butterfly visibility along garden hedges.
+
+
+## v0.10 — Valley Explorer · 17 December 2026
+Game commit [713e498](https://github.com/RKMfC/Azadia/commit/713e498c1392ec0469f03066e91e7773987a15da). Reviewed Dot's report (v0.4 baseline), implementation notes and v0.9 commit. Added optional schematic landmark map with cached terrain background and player heading marker refreshed at ~6.7 Hz; added sound volume slider, hidden while muted; avoided redundant action-label DOM writes. Preserved v0.9 scenery and controls. Syntax compiled, checked current blob before write and verified read-back. No browser or mobile testing this run. QA: map orientation, all six landmarks, small-screen HUD overlap, sound volume/mute and FPS. Free asset research: https://polyhaven.com/license confirms CC0 commercial redistribution; no external assets imported this patch. Cost £0.

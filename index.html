@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Azadia: The Whispering Spring</title><style>html,body{margin:0;overflow:hidden;background:#101e25;color:white;font-family:system-ui}canvas{display:block;touch-action:none}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000}h1{font-size:21px;margin:0}#quest{font-size:13px;margin-top:4px}#joy{position:fixed;bottom:25px;left:25px;width:115px;height:115px;border:2px solid #ffffff77;border-radius:50%;background:#ffffff22;touch-action:none}#nub{position:absolute;left:39px;top:39px;width:37px;height:37px;border-radius:50%;background:#ffffff99}#action{position:fixed;bottom:50px;right:25px;border:1px solid #ffe7a0;background:#685332cc;color:white;border-radius:50%;height:75px;width:75px;font-weight:bold}#dialog{position:fixed;left:10%;right:10%;bottom:155px;background:#12222ee8;border:1px solid #dfc58a;border-radius:12px;padding:15px;display:none;max-width:480px;margin:auto}#hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11px;opacity:.8;pointer-events:none}#start{position:fixed;inset:0;background:linear-gradient(#102534dd,#14271af2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5}#region{font-size:12px;color:#f3dfb5;letter-spacing:1px;margin-top:6px}#quality{position:fixed;right:12px;top:12px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;z-index:2;font-size:12px}#sound{position:fixed;right:12px;top:48px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#speechBubble{position:fixed;z-index:2;pointer-events:none;max-width:170px;transform:translate(-50%,-100%);background:#fff3db;color:#41382e;padding:7px 11px;border-radius:12px;font-size:12px;text-align:center;box-shadow:0 2px 6px #0005;display:none}#speechBubble:after{content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff3db}#mapToggle{position:fixed;right:12px;top:84px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#volume{position:fixed;right:12px;top:120px;width:92px;z-index:2;accent-color:#d6ae5e}#valleyMap{position:fixed;right:12px;top:156px;width:min(180px,42vw);height:auto;aspect-ratio:1;background:#14271aeb;border:1px solid #d6ae5e;border-radius:9px;z-index:2;pointer-events:none}#valleyMap[hidden],#volume[hidden]{display:none}#start h2{font-size:38px;margin:0 0 8px;color:#f2d99b}#start button{padding:15px 30px;border:0;border-radius:12px;background:#d6ae5e;font-size:18px;font-weight:bold;margin-top:18px}</style></head><body><div id="start"><h2>AZADIA</h2><div>The Whispering Spring · v0.11 · Water Gardens</div><p>Explore a living valley: mountain village, shepherd’s meadow, eastern lake, western ruins and northern lookout.<br>Find the glowing spring and speak to its guardian.</p><button id="begin" disabled>Loading Azadia…</button><small id="bootStatus" role="status" style="max-width:360px;margin-top:12px"></small><small style="margin-top:20px">Move with the left circle · Drag the world to look around</small></div><div id="hud"><h1>✦ AZADIA</h1><div id="quest">Quest: Find the Whispering Spring</div><div id="region">Spring Village</div></div><button id="quality">Quality: Balanced</button><button id="sound" aria-pressed="false">Sound: Off</button><button id="mapToggle" aria-expanded="false">Map</button><input id="volume" type="range" min="0" max="100" value="48" aria-label="Sound volume" hidden><canvas id="valleyMap" width="360" height="360" aria-label="Valley map showing your location and landmarks" hidden></canvas><div id="speechBubble"></div><div id="joy"><div id="nub"></div></div><button id="action">Speak</button><div id="dialog"></div><div id="hint">Explore beyond the village · Push joystick fully to run · Drag to look</div><script>window.azBootFail=function(message){const b=document.getElementById('begin');b.disabled=false;b.textContent='Retry';b.onclick=()=>location.reload();document.getElementById('bootStatus').textContent=message};window.azBootTimer=setTimeout(()=>window.azBootFail('Loading is taking longer than expected. Check your connection and retry.'),25000);</script><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Azadia: The Whispering Spring</title><style>html,body{margin:0;overflow:hidden;background:#101e25;color:white;font-family:system-ui}canvas{display:block;touch-action:none}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000}h1{font-size:21px;margin:0}#quest{font-size:13px;margin-top:4px}#joy{position:fixed;bottom:25px;left:25px;width:115px;height:115px;border:2px solid #ffffff77;border-radius:50%;background:#ffffff22;touch-action:none}#nub{position:absolute;left:39px;top:39px;width:37px;height:37px;border-radius:50%;background:#ffffff99}#action{position:fixed;bottom:50px;right:25px;border:1px solid #ffe7a0;background:#685332cc;color:white;border-radius:50%;height:75px;width:75px;font-weight:bold}#dialog{position:fixed;left:10%;right:10%;bottom:155px;background:#12222ee8;border:1px solid #dfc58a;border-radius:12px;padding:15px;display:none;max-width:480px;margin:auto}#hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11px;opacity:.8;pointer-events:none}#start{position:fixed;inset:0;background:linear-gradient(#102534dd,#14271af2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5}#region{font-size:12px;color:#f3dfb5;letter-spacing:1px;margin-top:6px}#quality{position:fixed;right:12px;top:12px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;z-index:2;font-size:12px}#sound{position:fixed;right:12px;top:48px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#speechBubble{position:fixed;z-index:2;pointer-events:none;max-width:170px;transform:translate(-50%,-100%);background:#fff3db;color:#41382e;padding:7px 11px;border-radius:12px;font-size:12px;text-align:center;box-shadow:0 2px 6px #0005;display:none}#speechBubble:after{content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff3db}#mapToggle{position:fixed;right:12px;top:84px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#volume{position:fixed;right:12px;top:120px;width:92px;z-index:2;accent-color:#d6ae5e}#valleyMap{position:fixed;right:12px;top:156px;width:min(180px,42vw);height:auto;aspect-ratio:1;background:#14271aeb;border:1px solid #d6ae5e;border-radius:9px;z-index:2;pointer-events:none}#valleyMap[hidden],#volume[hidden]{display:none}#start h2{font-size:38px;margin:0 0 8px;color:#f2d99b}#start button{padding:15px 30px;border:0;border-radius:12px;background:#d6ae5e;font-size:18px;font-weight:bold;margin-top:18px}</style></head><body><div id="start"><h2>AZADIA</h2><div>The Whispering Spring · v0.12 · Northern Citadel</div><p>Explore a living valley: mountain village, shepherd’s meadow, eastern lake, western ruins and northern lookout.<br>Find the glowing spring and speak to its guardian.</p><button id="begin" disabled>Loading Azadia…</button><small id="bootStatus" role="status" style="max-width:360px;margin-top:12px"></small><small style="margin-top:20px">Move with the left circle · Drag the world to look around</small></div><div id="hud"><h1>✦ AZADIA</h1><div id="quest">Quest: Find the Whispering Spring</div><div id="region">Spring Village</div></div><button id="quality">Quality: Balanced</button><button id="sound" aria-pressed="false">Sound: Off</button><button id="mapToggle" aria-expanded="false">Map</button><input id="volume" type="range" min="0" max="100" value="48" aria-label="Sound volume" hidden><canvas id="valleyMap" width="360" height="360" aria-label="Valley map showing your location and landmarks" hidden></canvas><div id="speechBubble"></div><div id="joy"><div id="nub"></div></div><button id="action">Speak</button><div id="dialog"></div><div id="hint">Explore beyond the village · Push joystick fully to run · Drag to look</div><script>window.azBootFail=function(message){const b=document.getElementById('begin');b.disabled=false;b.textContent='Retry';b.onclick=()=>location.reload();document.getElementById('bootStatus').textContent=message};window.azBootTimer=setTimeout(()=>window.azBootFail('Loading is taking longer than expected. Check your connection and retry.'),25000);</script><script type="module">
 try{
 const THREE=await import('https://esm.sh/three@0.170.0');
 // Original generated textures: no asset downloads or third-party art.
@@ -55,6 +55,79 @@ cedarSites.forEach(([x,y,z,h],i)=>{
  }
 });
 scene.add(cedarCrowns);
+
+// Northern citadel and hillside settlement. Bake flat-shaded faces once.
+function buildCitadel(){
+ const vertices=[],colours=[],point=new THREE.Vector3();
+ const lime=0xe5bd85,wall=0xba906b,slate=0x204659,beam=0x55322b,gold=0xffb638;
+ function part(g,x,y,z,w,h,d,tint){
+  const c=new THREE.Color(tint),p=g.attributes.position;
+  for(let i=0;i<(g.index?g.index.count:p.count);i++){
+   point.fromBufferAttribute(p,g.index?g.index.getX(i):i);
+   vertices.push(x+w*point.x,y+h*point.y,z+d*point.z);
+   colours.push(c.r,c.g,c.b);
+  }
+ }
+ const cube=new THREE.BoxGeometry(),hip=new THREE.CylinderGeometry(.26,1,1,4).rotateY(Math.PI/4);
+ const block=(x,y,z,w,h,d,c)=>part(cube,x,y+h/2,z,w,h,d,c);
+ function roofAt(x,y,z,w,h,d,c=slate){
+  block(x,y-.35,z,w,.37,d,beam);
+  part(hip,x,y+h/2,z,w*.71,h,d*.71,c);
+  block(x,y+h,z,w*.28,.26,d*.28,gold);
+ }
+ function hall(x,y,z,w,h,d,c=lime){
+  block(x,y,z,w,h,d,c);
+  block(x,y+h*.66,z,w+.25,.38,d+.25,beam);
+  for(let i=1;i<w/2;i++)block(x-w/2+i*2,y+h*.7,z+d/2,.8,h*.22,.14,0x382729);
+ }
+ function tower(x,z,y,h,w){
+  hall(x,y,z,w,h,w);
+  roofAt(x,y+h,z,w+2,w*.45,w+2);
+  const top=y+h+w*.45;
+  hall(x,top,z,w*.59,2.7,w*.59);
+  roofAt(x,top+2.7,z,w*.94,w*.58,w*.94);
+  part(needle,x,top+4.2+w*.58,z,.48,3,.48,gold);
+ }
+ const needle=new THREE.ConeGeometry(1,1,6);
+ const bluff=new THREE.CylinderGeometry(.59,1,1,19);
+ const pos=bluff.attributes.position;
+ for(let j=0;j<pos.count;j++){
+  const a=Math.atan2(pos.getX(j),pos.getZ(j)),k=1+.055*Math.sin(a*7);
+  pos.setX(j,pos.getX(j)*k);pos.setZ(j,pos.getZ(j)*k);
+ }
+ part(bluff,0,6,0,48,20,30,0x667354);
+ block(0,15,0,44,5,21,wall);
+ hall(0,20,-2,32,8,12);
+ roofAt(0,28,-2,35,5,15);
+ tower(0,-3,28,9,10);
+ for(const s of [-1,1]){
+  tower(16*s,-7,20,12,6);
+  tower(20*s,9,16,9,6);
+  block(10*s,20,9,15,2,3,wall);
+  for(let j=0;j<7;j++)block(s*(5+j*2),22,10,1.1,1.25,1,wall);
+  for(let j=0;j<4;j++){
+   const x=s*(26+j*5.8),y=10-j*3,z=6-j*1.6;
+   block(x,y-13,z,7,13,9,0x84745b);
+   hall(x,y,z,5,4+j%2,6,wall);
+   roofAt(x,y+4+j%2,z,6.5,2.8,7,j%2?0x914a32:slate);
+  }
+ }
+ hall(0,15,11,10,10,6,wall);
+ roofAt(0,25,11,12,4,8);
+ block(0,15,14,4,6,.3,beam);
+ for(let i=0;i<24;i++){
+  const h=16.4-i*.69;
+  block(0,-1,14.5+i*.72,5,h+1,.76,wall);
+  for(const side of [-1,1])block(side*2.6,-1,14.5+i*.72,.55,h+2,.76,lime);
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(colours,3));
+ geo.computeVertexNormals();
+ const city=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}));
+ city.scale.y=.82;city.position.z=-140;scene.add(city);
+}
+buildCitadel();
 const obstacles=nearTrees.map(([x,z,s])=>[x,z,.34*s,.34*s]);function batchStatic(parts){const buckets=new Map();for(const m of parts){if(!m.isMesh)continue;let key=m.material.uuid+':'+m.castShadow;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(m)}for(const list of buckets.values()){if(list.length<2)continue;let pos=[],norm=[],uv=[];for(const m of list){m.updateMatrix();let g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrix);let p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));norm.push(n.getX(i),n.getY(i),n.getZ(i));uv.push(u?u.getX(i):0,u?u.getY(i):0)}g.dispose();scene.remove(m);m.geometry.dispose()}let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));let m=new THREE.Mesh(g,list[0].material);m.castShadow=list[0].castShadow;m.receiveShadow=true;scene.add(m)}}
 const windowAmber=mat('#d5ad6d'),windowShade=mat('#544e43'),doorMetal=mat('#c1a16a');
 function house(x,z,index){

@@ -1,5 +1,47 @@
 # Azadia Development Report
 
+## Latest review · 17 December 2026 · v0.12 “Northern Citadel”
+
+The [deployed HTML](https://rkmfc.github.io/Azadia/) matched [game commit `858c390`](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html) and the current `main` game blob `8be9561`. The JavaScript module passed a syntax check. The results below are from isolated source tests, not rendered play or a physical phone. This section supersedes v0.4 issue status and performance counts; the baseline is preserved below.
+
+### Priority 1 · Verify startup, touch and terrain before expanding
+
+| Finding | v0.12 evidence | Remaining release test |
+| --- | --- | --- |
+| AZ-01 · Startup failure | The exact 25-second timeout handler showed readable text and enabled **Retry**. The game now has an import/renderer error path; it still relies on the pinned esm.sh download. [Boot](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L1-L3) · [Error path](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L460-L463) | In a browser, try normal launch, a blocked module download and unavailable WebGL. Verify that a retry after restoring connectivity works. |
+| AZ-02 · Touch ownership | The exact handler ignored a second contact’s down, move and release; the owner could still move, and cancel/reset stopped it. Joystick and camera use independent instances of the handler. [Input](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L423-L426) | On a phone, move and look together, add/lift a third finger, then rotate and background/resume. Neither control should jump or stick. |
+| AZ-03 · Feet sinking | At the old repro `(95, 95)`, ground is now about `4.247` and the movement code places the player origin about `4.262`. All four ±105 corners sample the same terrain function. This does not prove feet or animations look grounded. [Terrain](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L25) · [Movement](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L452) | Walk the four corners and lookout slopes. Look for buried feet, floating, abrupt height changes and blocked approaches. |
+| AZ-04 · Camera clipping | Still open. The orbit now shortens against approximate house footprints and clamps its goal above ground. The eased camera position is not itself swept against actual roof or terrain geometry. [Camera](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L459) | Orbit beside eaves and on the uphill side of cottages at min/max pitch, then try the same on slopes. If clipping persists, sweep a small radius along the target-to-camera path; pull in immediately on impact and ease outward. |
+
+### Priority 2 · New bug: volume keys also drive movement (AZ-05)
+
+**Reproduced in the exact v0.12 handler.** An `ArrowRight` keydown from an `input[type=range]` sets the same gameplay flag as a world keydown; keyup clears it. In the browser, enter the game, turn Sound on, tab to volume and hold Left or Right. **Pass:** the slider changes volume without moving the player, arrows still work in gameplay, and keyup clears movement even if focus shifts. A small fix is to ignore gameplay keydown while the start overlay is present or the event comes from a form control or editable element; leave keyup and the existing reset hooks in place. [Slider](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L1) · [Keyboard handler](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L426)
+
+```js
+// Replace the existing gameplay keydown listener, not keyup.
+window.addEventListener('keydown', (event) => {
+  const target = event.target;
+  if (document.getElementById('start') ||
+      (target instanceof Element &&
+       (target.closest('input, textarea, select, button') || target.isContentEditable))) return;
+  keys[event.key.toLowerCase()] = true;
+});
+```
+
+### Priority 2 · Measure off-screen effects on a phone
+
+Near trees and meadow flowers were already batched in v0.5; do not use the v0.4 mesh count as a current baseline. In v0.12 the fountain, lake glints and butterflies still rewrite up to **134 instance matrices per frame** across three batches (54 + 44 + 36) even off screen. [Frame loop](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html#L453-L459)
+
+Prototype conservative bounds covering the whole animation envelope. Split wide batches by area if one bound is nearly always visible. Gate matrix writes and uploads before rendering using visibility and distance; use different enter/exit distances to avoid toggling at the threshold. Keep absolute-time phase so an effect resumes naturally. Compare three warmed runs each of baseline and candidate, using the same handset, browser, Balanced quality and market → spring → lake route. Record median and p95 frame time, draw calls, plus any visible popping when turning the camera. Keep the change only if the gain survives run-to-run noise without degrading the scene. [Three.js instance bounds](https://threejs.org/docs/pages/InstancedMesh.html) · [Android Chrome profiling](https://developer.chrome.com/docs/devtools/remote-debugging)
+
+### Priority 3 · Give one cottage a regional silhouette
+
+On the village-to-spring route, prototype one cottage with a projecting timber **dub** balcony, a narrow lattice screen and deep eaves. Use the existing procedural timber/plaster first. Let the balcony and structure change the silhouette before adding texture detail; check that the player can walk by without the camera clipping. [INTACH’s Kashmiri house references](https://youngintach.org/files/architectural_monuments26.pdf#page=1) are for visual research, not art to redistribute. If the timber needs more grain, try only a small cropped colour map from [Poly Haven Weathered Planks](https://polyhaven.com/a/weathered_planks), [CC0, free for commercial use](https://polyhaven.com/license), rather than shipping the full PBR set.
+
+---
+
+## Archived baseline · v0.4
+
 **Baseline: 16 December 2026 · v0.4 “Beyond the Village”.** The [deployed game](https://rkmfc.github.io/Azadia/) and [GitHub source](https://github.com/RKMfC/Azadia/blob/c1cdec9e7ecd9a179cdc916c760df3dd11f9d6f6/index.html) matched byte-for-byte at commit `c1cdec9`. The next release should make movement and startup reliable, then polish one short route from the village to the spring before making the world bigger. That route gives the team a repeatable benchmark and a clear visual target.
 
 ## QA findings

@@ -52,3 +52,7 @@ Local Chromium software WebGL, Three r170, 660×330. Entered village, advanced f
 
 ## v0.12 Northern Citadel
 858c390ef4172a180527a10a584d6690ffa6b34d. Original procedural citadel, stepped gate approach and eight homes north of the playable boundary. Single static vertex-coloured mesh, no external assets. Scenery only. Local Chromium software WebGL with Three r170 at 660×330 entered village and advanced frames. Inspected spawn view and reduced height to fit skyline. Game blob read back. QA check northern edge, hillside seams, portrait framing and real phone frame times. No physical device test.
+
+
+## v0.12.1 — Input isolation · 17 December 2026
+Game commit [dcdaaca](https://github.com/RKMfC/Azadia/commit/dcdaaca186132a04c19e7431cdc02a4c38d7160f). Reviewed current source, recent commits and Dot's updated v0.12 report. Implemented AZ-05 guard for gameplay keydown while start overlay or focused form/editable control is active; keyup and reset hooks unchanged. Reference: https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event. Exact old handler matched once; source blob and branch head checked before write; committed HTML read back byte-for-byte as text. No independent syntax execution, browser or device test this run. QA: hold arrows on volume slider, verify volume changes without movement, then return focus to world and verify arrows/WASD, key release across focus changes, and touch controls. No assets, expenditure or scenery changes. Deployment unverified.

@@ -1,6 +1,27 @@
 # Azadia Development Report
 
-## Latest review · 17 December 2026 · v0.12 “Northern Citadel”
+## Latest review · 18 December 2026 · v0.13 “Valley Woodlands”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `04a65f1`](https://github.com/RKMfC/Azadia/blob/04a65f1b2c275224b3efd7c7d550bcebc4ef9b98/index.html) byte-for-byte and matched the current `main` game blob `3f8146e`. The JavaScript module passed a syntax check. This review distinguishes isolated tests from developer render measurements; there is still no physical-phone benchmark.
+
+### Priority 1 · Retest controls and camera in real play
+
+- **AZ-05 volume keys: fixed in source, browser retest pending.** The v0.12.1 fix is present in v0.13. The exact handler ignored keydown on the start overlay, volume control and an editable element, accepted the same arrow key in the world, and cleared it when keyup arrived with focus on the volume control. In browser play, verify that the slider still changes volume normally and that pressing and releasing arrows across a focus change cannot leave movement stuck. [Keyboard handler](https://github.com/RKMfC/Azadia/blob/04a65f1b2c275224b3efd7c7d550bcebc4ef9b98/index.html#L472)
+- **AZ-01–03** retain their prior source results; normal launch, failure recovery, simultaneous touch, and grounded feet still need actual browser or phone play. **AZ-04** remains open; the house-footprint orbit check is unchanged. On a phone, combine the cottage-eaves and uphill camera test with a portrait/landscape switch and a brief background/resume. [Camera loop](https://github.com/RKMfC/Azadia/blob/04a65f1b2c275224b3efd7c7d550bcebc4ef9b98/index.html#L505)
+
+### Priority 2 · Keep woodland culling only if it improves real frame times
+
+The new [woodland culler](https://github.com/RKMfC/Azadia/blob/04a65f1b2c275224b3efd7c7d550bcebc4ef9b98/index.html#L166-L211) compacts the visible trunks, crowns and colours together. Using the exact generator and culler with Three.js r170 and a controlled seed, an isolated check covered 340 trees and 216 camera poses across narrow, typical landscape and wide aspect ratios. All tested meshes fit their culling spheres; all three packed streams matched the expected trees in stable order. Repeating the same pose did not request another upload, and a separate zero-visible/re-entry check restored all expected streams. This does not test browser GPU uploads, lighting, or whether trees visibly pop.
+
+The [developer handoff](https://github.com/RKMfC/Azadia/blob/5a3ec0a21059b2d8c71fe5b5fb44fcb6c124108c/IMPLEMENTATION_NOTES.md) reports about **12% fewer submitted triangles at the village, 20% at the spring and 25% at the lake** in three fixed software-WebGL views versus v0.12.1. Those figures are not measured phone speedups. On the same phone and Balanced quality, compare three warmed runs of [v0.12.1](https://github.com/RKMfC/Azadia/blob/dcdaaca186132a04c19e7431cdc02a4c38d7160f/index.html) and v0.13 on market → spring → lake. Include a stationary sweep and rapid camera turns in portrait and landscape. Record median/p95 frame time, tree membership changes and update cost alongside draw calls/triangles. If p95 worsens on turns, try spatially grouped static instances before adding another per-frame optimization. Keep the off-screen fountain/glint/butterfly experiment separate so the result is attributable. [Android Chrome profiling](https://developer.chrome.com/docs/devtools/remote-debugging)
+
+### Priority 3 · Polish the village-to-spring route next
+
+Keep the minimap and use a single cottage with a projecting timber balcony and deep eaves as a recognizable turn-off on the walking route. The prior review has the regional references and optional CC0 texture. No new asset is required to test the silhouette or camera clearances.
+
+---
+
+## Previous review · 17 December 2026 · v0.12 “Northern Citadel”
 
 The [deployed HTML](https://rkmfc.github.io/Azadia/) matched [game commit `858c390`](https://github.com/RKMfC/Azadia/blob/858c390ef4172a180527a10a584d6690ffa6b34d/index.html) and the current `main` game blob `8be9561`. The JavaScript module passed a syntax check. The results below are from isolated source tests, not rendered play or a physical phone. This section supersedes v0.4 issue status and performance counts; the baseline is preserved below.
 

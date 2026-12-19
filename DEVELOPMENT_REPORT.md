@@ -1,6 +1,24 @@
 # Azadia Development Report
 
-## Latest review · 18 December 2026 · v0.13 “Valley Woodlands”
+## Latest review · 19 December 2026 · v0.15 “Blossom Pavilion”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `301bb60`](https://github.com/RKMfC/Azadia/blob/301bb6098bd7108a9cdd833f0468fd14661d6dcd/index.html) and the `main` game blob `e04250d` byte-for-byte. The module passed a syntax check. Reviewed the v0.14 hamlet as included in v0.15. The checks below are source-level; the developer's software-WebGL views used a test camera. Real phone traversal and frame times remain unverified.
+
+### Priority 1 · AZ-04: pavilion gives the roof-camera issue a repeatable case
+
+At the pavilion centre `(x=-32, z=-23)`, set yaw to zero (camera toward +z) and pitch to its maximum, `0.9` rad. The footprint guard is bypassed for a player already inside. The calculated camera goal lies about **4.04 scene units** from the centre horizontally. The line from that goal to the player target crosses the outer dome profile at radius **2.52**, about **4.77 units above the pavilion terrain**. That is a numerical source reproduction of an occluded sightline, not a rendered clip. [Roof profile](https://github.com/RKMfC/Azadia/blob/301bb6098bd7108a9cdd833f0468fd14661d6dcd/index.html#L391-L410) · [Camera loop](https://github.com/RKMfC/Azadia/blob/301bb6098bd7108a9cdd833f0468fd14661d6dcd/index.html#L697)
+
+**Playtest:** Walk to the centre, look down at maximum pitch and rotate through a full orbit. Repeat just inside and just outside an arch, then around cottage eaves and uphill terrain. Stand and sit at the bench; check feet against the floor while crossing the slab edge. At the centre, the slab top is 0.165 units above the terrain-based standing origin, so watch for buried feet before filing a separate visual bug. **Pass:** the player remains visible, the camera stays out of solid geometry, and the open arches still work as entrances. If reproduced, use a 3D roof/column proxy and swept near-plane clearance, pull in promptly on an obstruction, and ease out after it clears. Treat the slab's top as walkable only inside its footprint if the floor mismatch is visible.
+
+### Priority 2 · Verify the new route and controls before tuning petals
+
+- Walk from the village to Darra’s Peace with the minimap open. Check landmark placement, region label, entrance visibility, bench exit, and return route in portrait and landscape.
+- **AZ-05 follow-up:** keep the slider isolation fix. Tab to Map or Sound, activate it with Space/Enter, then try W and an arrow key; repeat after a mouse click. Source suppresses those keys on focused buttons as well as the slider. If movement feels stuck, allow unclaimed movement keys on plain buttons or give the world an obvious focus target. Keep keyboard activation and don’t forcibly blur accessible controls.
+- The pavilion’s original petals skip matrix writes beyond **32 camera units** and resume from absolute time. Inside that radius they still rewrite 36 matrices while facing away (2,304 bytes of raw matrix data per update). Check the distance transition and a turn-away on a phone. Profile the woodland and route changes before adding more culling. [Petal loop](https://github.com/RKMfC/Azadia/blob/301bb6098bd7108a9cdd833f0468fd14661d6dcd/index.html#L475-L492)
+
+---
+
+## Previous review · 18 December 2026 · v0.13 “Valley Woodlands”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `04a65f1`](https://github.com/RKMfC/Azadia/blob/04a65f1b2c275224b3efd7c7d550bcebc4ef9b98/index.html) byte-for-byte and matched the current `main` game blob `3f8146e`. The JavaScript module passed a syntax check. This review distinguishes isolated tests from developer render measurements; there is still no physical-phone benchmark.
 

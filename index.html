@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Azadia: The Whispering Spring</title><style>html,body{margin:0;overflow:hidden;background:#101e25;color:white;font-family:system-ui}canvas{display:block;touch-action:none}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000}h1{font-size:21px;margin:0}#quest{font-size:13px;margin-top:4px}#joy{position:fixed;bottom:25px;left:25px;width:115px;height:115px;border:2px solid #ffffff77;border-radius:50%;background:#ffffff22;touch-action:none}#nub{position:absolute;left:39px;top:39px;width:37px;height:37px;border-radius:50%;background:#ffffff99}#action{position:fixed;bottom:50px;right:25px;border:1px solid #ffe7a0;background:#685332cc;color:white;border-radius:50%;height:75px;width:75px;font-weight:bold}#dialog{position:fixed;left:10%;right:10%;bottom:155px;background:#12222ee8;border:1px solid #dfc58a;border-radius:12px;padding:15px;display:none;max-width:480px;margin:auto}#hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11px;opacity:.8;pointer-events:none}#start{position:fixed;inset:0;background:linear-gradient(#102534dd,#14271af2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5}#region{font-size:12px;color:#f3dfb5;letter-spacing:1px;margin-top:6px}#quality{position:fixed;right:12px;top:12px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;z-index:2;font-size:12px}#sound{position:fixed;right:12px;top:48px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#speechBubble{position:fixed;z-index:2;pointer-events:none;max-width:170px;transform:translate(-50%,-100%);background:#fff3db;color:#41382e;padding:7px 11px;border-radius:12px;font-size:12px;text-align:center;box-shadow:0 2px 6px #0005;display:none}#speechBubble:after{content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff3db}#mapToggle{position:fixed;right:12px;top:84px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#volume{position:fixed;right:12px;top:120px;width:92px;z-index:2;accent-color:#d6ae5e}#valleyMap{position:fixed;right:12px;top:156px;width:min(180px,42vw);height:auto;aspect-ratio:1;background:#14271aeb;border:1px solid #d6ae5e;border-radius:9px;z-index:2;pointer-events:none}#valleyMap[hidden],#volume[hidden]{display:none}#start h2{font-size:38px;margin:0 0 8px;color:#f2d99b}#start button{padding:15px 30px;border:0;border-radius:12px;background:#d6ae5e;font-size:18px;font-weight:bold;margin-top:18px}</style></head><body><div id="start"><h2>AZADIA</h2><div>The Whispering Spring · v0.14 · Darra’s Peace</div><p>Explore a living valley: mountain village, Darra’s Peace garden hamlet, eastern lake, western ruins and northern lookout.<br>Find the glowing spring and speak to its guardian.</p><button id="begin" disabled>Loading Azadia…</button><small id="bootStatus" role="status" style="max-width:360px;margin-top:12px"></small><small style="margin-top:20px">Move with the left circle · Drag the world to look around</small></div><div id="hud"><h1>✦ AZADIA</h1><div id="quest">Quest: Find the Whispering Spring</div><div id="region">Spring Village</div></div><button id="quality">Quality: Balanced</button><button id="sound" aria-pressed="false">Sound: Off</button><button id="mapToggle" aria-expanded="false">Map</button><input id="volume" type="range" min="0" max="100" value="48" aria-label="Sound volume" hidden><canvas id="valleyMap" width="360" height="360" aria-label="Valley map showing your location and landmarks" hidden></canvas><div id="speechBubble"></div><div id="joy"><div id="nub"></div></div><button id="action">Speak</button><div id="dialog"></div><div id="hint">Explore beyond the village · Push joystick fully to run · Drag to look</div><script>window.azBootFail=function(message){const b=document.getElementById('begin');b.disabled=false;b.textContent='Retry';b.onclick=()=>location.reload();document.getElementById('bootStatus').textContent=message};window.azBootTimer=setTimeout(()=>window.azBootFail('Loading is taking longer than expected. Check your connection and retry.'),25000);</script><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Azadia: The Whispering Spring</title><style>html,body{margin:0;overflow:hidden;background:#101e25;color:white;font-family:system-ui}canvas{display:block;touch-action:none}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000}h1{font-size:21px;margin:0}#quest{font-size:13px;margin-top:4px}#joy{position:fixed;bottom:25px;left:25px;width:115px;height:115px;border:2px solid #ffffff77;border-radius:50%;background:#ffffff22;touch-action:none}#nub{position:absolute;left:39px;top:39px;width:37px;height:37px;border-radius:50%;background:#ffffff99}#action{position:fixed;bottom:50px;right:25px;border:1px solid #ffe7a0;background:#685332cc;color:white;border-radius:50%;height:75px;width:75px;font-weight:bold}#dialog{position:fixed;left:10%;right:10%;bottom:155px;background:#12222ee8;border:1px solid #dfc58a;border-radius:12px;padding:15px;display:none;max-width:480px;margin:auto}#hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11px;opacity:.8;pointer-events:none}#start{position:fixed;inset:0;background:linear-gradient(#102534dd,#14271af2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5}#region{font-size:12px;color:#f3dfb5;letter-spacing:1px;margin-top:6px}#quality{position:fixed;right:12px;top:12px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;z-index:2;font-size:12px}#sound{position:fixed;right:12px;top:48px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#speechBubble{position:fixed;z-index:2;pointer-events:none;max-width:170px;transform:translate(-50%,-100%);background:#fff3db;color:#41382e;padding:7px 11px;border-radius:12px;font-size:12px;text-align:center;box-shadow:0 2px 6px #0005;display:none}#speechBubble:after{content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff3db}#mapToggle{position:fixed;right:12px;top:84px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#volume{position:fixed;right:12px;top:120px;width:92px;z-index:2;accent-color:#d6ae5e}#valleyMap{position:fixed;right:12px;top:156px;width:min(180px,42vw);height:auto;aspect-ratio:1;background:#14271aeb;border:1px solid #d6ae5e;border-radius:9px;z-index:2;pointer-events:none}#valleyMap[hidden],#volume[hidden]{display:none}#start h2{font-size:38px;margin:0 0 8px;color:#f2d99b}#start button{padding:15px 30px;border:0;border-radius:12px;background:#d6ae5e;font-size:18px;font-weight:bold;margin-top:18px}</style></head><body><div id="start"><h2>AZADIA</h2><div>The Whispering Spring · v0.15 · Blossom Pavilion</div><p>Explore a living valley: mountain village, Darra’s Peace garden hamlet, eastern lake, western ruins and northern lookout.<br>Find the glowing spring and speak to its guardian.</p><button id="begin" disabled>Loading Azadia…</button><small id="bootStatus" role="status" style="max-width:360px;margin-top:12px"></small><small style="margin-top:20px">Move with the left circle · Drag the world to look around</small></div><div id="hud"><h1>✦ AZADIA</h1><div id="quest">Quest: Find the Whispering Spring</div><div id="region">Spring Village</div></div><button id="quality">Quality: Balanced</button><button id="sound" aria-pressed="false">Sound: Off</button><button id="mapToggle" aria-expanded="false">Map</button><input id="volume" type="range" min="0" max="100" value="48" aria-label="Sound volume" hidden><canvas id="valleyMap" width="360" height="360" aria-label="Valley map showing your location and landmarks" hidden></canvas><div id="speechBubble"></div><div id="joy"><div id="nub"></div></div><button id="action">Speak</button><div id="dialog"></div><div id="hint">Explore beyond the village · Push joystick fully to run · Drag to look</div><script>window.azBootFail=function(message){const b=document.getElementById('begin');b.disabled=false;b.textContent='Retry';b.onclick=()=>location.reload();document.getElementById('bootStatus').textContent=message};window.azBootTimer=setTimeout(()=>window.azBootFail('Loading is taking longer than expected. Check your connection and retry.'),25000);</script><script type="module">
 try{
 const THREE=await import('https://esm.sh/three@0.170.0');
 // Original generated textures: no asset downloads or third-party art.
@@ -433,6 +433,65 @@ function buildPeace(){
  batchStatic(scene.children.slice(n));
 }
 buildPeace();
+// Climbing roses anchored to the eight pavilion arches.
+function pavilionRoses(){
+ const base=groundY(peaceX,-23),vertices=[],colors=[];
+ let seed=178;
+ const randRose=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
+ function face(a,b,c,tint){
+  vertices.push(...a,...b,...c);
+  for(let i=0;i<3;i++)colors.push(tint.r,tint.g,tint.b);
+ }
+ const offset=(p,a,r,y)=>[p[0]+Math.cos(a)*r,p[1]+y,p[2]+Math.sin(a)*r];
+ const pink=['#ae2849','#eb5875','#ff9caa','#ffe2c9'].map(c=>new THREE.Color(c));
+ for(let side=0;side<8;side++){
+  const angle=side*Math.PI/4+Math.PI/8;
+  for(let i=0;i<23;i++){
+   const t=i/23, a=angle+Math.PI/8;
+   const root=offset(offset([0,2.64+.72*Math.sin(Math.PI*t),0],a,3.23,0),a+Math.PI/2,(t-.5)*2.56,0);
+   const length=2+Math.floor(randRose()*3)+(i===0?15:0);
+   for(let j=0;j<length;j++){
+    const p=offset(root,a,.046*Math.sin(j),-.119*j);
+    const b=a+(j%2?1:-1)*(.55+randRose());
+    const leaf=new THREE.Color().setHSL(.27+.11*randRose(),.5,.16+.19*randRose());
+    const l=offset(p,b+.65,.15,-.048),r=offset(p,b-.65,.15,-.048),tip=offset(p,b,.27,-.14);
+    face(p,l,tip,leaf);face(p,tip,r,leaf.multiplyScalar(.76));
+    if(randRose()<.24){
+     const bud=offset(p,a,.19,0),shade=1+Math.floor(randRose()*3);
+     for(let k=0;k<6;k++){
+      const v=k*Math.PI/3;
+      const petal=d=>offset(bud,a+Math.PI/2,.117*Math.cos(d),.117*Math.sin(d));
+      face(offset(bud,a,.064,0),petal(v),petal(v+1.048),pink[k%2?shade:shade-1]);
+     }
+    }
+   }
+  }
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+ geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));geo.computeVertexNormals();
+ const roses=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide}));
+ roses.position.set(peaceX,base,-23);
+ const petals=new THREE.InstancedMesh(new THREE.CircleGeometry(.058,6),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),36);
+ petals.position.copy(roses.position);petals.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,1.8,0),6);
+ const pose=new THREE.Object3D();
+ for(let i=0;i<36;i++)petals.setColorAt(i,pink[1+i%3]);
+ scene.add(roses,petals);
+ return time=>{
+  const d=camera.position.distanceToSquared(roses.position);
+  roses.visible=d<80*80;petals.visible=d<32*32;
+  if(!petals.visible)return;
+  for(let i=0;i<36;i++){
+   const a=i*2.4,t=(time*(.16+.017*(i%5))+i*.618)%1;
+   const size=Math.min(1,t*9,(1-t)*8);
+   pose.position.set(3.35*Math.cos(a)+t*(1.4+.44*Math.cos(13*t+a)),.25+2.45*(1-t),3.35*Math.sin(a)+.5*t*Math.sin(10*t+a));
+   pose.rotation.set(t*15,a+t*7,a);pose.scale.set(size,.64*size,size);
+   pose.updateMatrix();petals.setMatrixAt(i,pose.matrix);
+  }
+  petals.instanceMatrix.needsUpdate=true;
+ };
+}
+const driftRoses=pavilionRoses();
 makeBench(-36,-6.5,'Darra’s Peace');makeBench(-28,-6.5,'Darra’s Peace');
 makeBench(-32,-18.6,'Darra’s Peace pavilion');
 const peaceSignTex=paintedTexture(256,(g,n)=>{g.fillStyle='#6c5139';g.fillRect(0,0,n,n);g.strokeStyle='#d8bc82';g.lineWidth=6;g.strokeRect(9,9,n-18,n-18);g.fillStyle='#f2dca6';g.textAlign='center';g.font='bold 35px serif';g.fillText('DARRA’S',128,86);g.fillText('PEACE',128,130);g.font='66px serif';g.fillText('◀',128,209)});
@@ -635,7 +694,7 @@ for(let i=0;i<merchants.length;i++){const m=merchants[i];m.g.visible=m.g.positio
 for(let s of sheep){let a=sec*.13+s.phase,x=s.x+Math.cos(a)*1.1,z=s.z+Math.sin(a)*.8;s.g.position.set(x,groundY(x,z),z);s.g.rotation.y=Math.atan2(-Math.sin(a)*1.1,Math.cos(a)*.8);s.head.position.y=.57+.15*Math.sin(sec*.8+s.phase)}
 for(let b of birds){let a=sec*.17+b.phase;b.g.position.set(Math.cos(a)*31,12+Math.sin(a*2+b.phase)*2,Math.sin(a)*31-10);b.g.rotation.y=Math.atan2(-Math.sin(a),Math.cos(a));b.wings.forEach((w,i)=>w.rotation.z=Math.sin(sec*8+b.phase)*(i?1:-1)*.55)}
 const px=player.position.x,pz=player.position.z,py=player.position.y;let region=Math.hypot(px-peaceX,pz-peaceZ)<16?'Darra’s Peace':Math.hypot(px,pz+30)<10?'The Whispering Spring':Math.hypot(px,pz-32)<11?'Market Square':Math.hypot(px-65,pz+17)<25?'Eastern Lake':Math.hypot(px+72,pz-68)<18?'Western Ruins':Math.hypot(px+57,pz+55)<17?'Northern Lookout':Math.hypot(px-28,pz-10)<15?'Shepherd’s Meadow':Math.hypot(px,pz)<38?'Spring Village':'The Valley Woodlands';if(document.getElementById('region').textContent!==region)document.getElementById('region').textContent=region;
-let distance=6.5*Math.cos(pitch);for(let d=.6;d<distance;d+=.25){let cx=px+Math.sin(yaw)*d,cz=pz+Math.cos(yaw)*d;if(houseSites.some(([x,z])=>Math.abs(cx-x)<3.15&&Math.abs(cz-z)<3.1)||(Math.hypot(px-peaceX,pz+23)>4.4&&Math.hypot(cx-peaceX,cz+23)<4.3)){distance=Math.max(.5,d-.45);break}}camGoal.set(px+Math.sin(yaw)*distance,Math.max(py+1.65+distance*Math.tan(pitch),groundY(px+Math.sin(yaw)*distance,pz+Math.cos(yaw)*distance)+.8),pz+Math.cos(yaw)*distance);camera.position.lerp(camGoal,1-Math.exp(-dt*(distance<3?24:9)));camera.lookAt(px,py+1.45,pz);camera.updateMatrixWorld();sky.position.copy(camera.position);gardenFlight(sec);lakeLife(sec);animatePeaceWater(sec);updateSpeech(sec);drawMap(sec);updateWoodland();renderer.render(scene,camera)}requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+let distance=6.5*Math.cos(pitch);for(let d=.6;d<distance;d+=.25){let cx=px+Math.sin(yaw)*d,cz=pz+Math.cos(yaw)*d;if(houseSites.some(([x,z])=>Math.abs(cx-x)<3.15&&Math.abs(cz-z)<3.1)||(Math.hypot(px-peaceX,pz+23)>4.4&&Math.hypot(cx-peaceX,cz+23)<4.3)){distance=Math.max(.5,d-.45);break}}camGoal.set(px+Math.sin(yaw)*distance,Math.max(py+1.65+distance*Math.tan(pitch),groundY(px+Math.sin(yaw)*distance,pz+Math.cos(yaw)*distance)+.8),pz+Math.cos(yaw)*distance);camera.position.lerp(camGoal,1-Math.exp(-dt*(distance<3?24:9)));camera.lookAt(px,py+1.45,pz);camera.updateMatrixWorld();sky.position.copy(camera.position);gardenFlight(sec);lakeLife(sec);animatePeaceWater(sec);driftRoses(sec);updateSpeech(sec);drawMap(sec);updateWoodland();renderer.render(scene,camera)}requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 clearTimeout(window.azBootTimer);document.getElementById('begin').disabled=false;document.getElementById('begin').textContent='Enter Azadia';document.getElementById('bootStatus').textContent='';
 }catch(error){clearTimeout(window.azBootTimer);console.error(error);window.azBootFail('Azadia could not start. Check your connection and whether your browser supports WebGL 2, then retry.');}
 </script></body></html>

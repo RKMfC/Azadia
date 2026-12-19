@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Azadia: The Whispering Spring</title><style>html,body{margin:0;overflow:hidden;background:#101e25;color:white;font-family:system-ui}canvas{display:block;touch-action:none}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000}h1{font-size:21px;margin:0}#quest{font-size:13px;margin-top:4px}#joy{position:fixed;bottom:25px;left:25px;width:115px;height:115px;border:2px solid #ffffff77;border-radius:50%;background:#ffffff22;touch-action:none}#nub{position:absolute;left:39px;top:39px;width:37px;height:37px;border-radius:50%;background:#ffffff99}#action{position:fixed;bottom:50px;right:25px;border:1px solid #ffe7a0;background:#685332cc;color:white;border-radius:50%;height:75px;width:75px;font-weight:bold}#dialog{position:fixed;left:10%;right:10%;bottom:155px;background:#12222ee8;border:1px solid #dfc58a;border-radius:12px;padding:15px;display:none;max-width:480px;margin:auto}#hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11px;opacity:.8;pointer-events:none}#start{position:fixed;inset:0;background:linear-gradient(#102534dd,#14271af2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5}#region{font-size:12px;color:#f3dfb5;letter-spacing:1px;margin-top:6px}#quality{position:fixed;right:12px;top:12px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;z-index:2;font-size:12px}#sound{position:fixed;right:12px;top:48px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#speechBubble{position:fixed;z-index:2;pointer-events:none;max-width:170px;transform:translate(-50%,-100%);background:#fff3db;color:#41382e;padding:7px 11px;border-radius:12px;font-size:12px;text-align:center;box-shadow:0 2px 6px #0005;display:none}#speechBubble:after{content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff3db}#mapToggle{position:fixed;right:12px;top:84px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#volume{position:fixed;right:12px;top:120px;width:92px;z-index:2;accent-color:#d6ae5e}#valleyMap{position:fixed;right:12px;top:156px;width:min(180px,42vw);height:auto;aspect-ratio:1;background:#14271aeb;border:1px solid #d6ae5e;border-radius:9px;z-index:2;pointer-events:none}#valleyMap[hidden],#volume[hidden]{display:none}#start h2{font-size:38px;margin:0 0 8px;color:#f2d99b}#start button{padding:15px 30px;border:0;border-radius:12px;background:#d6ae5e;font-size:18px;font-weight:bold;margin-top:18px}</style></head><body><div id="start"><h2>AZADIA</h2><div>The Whispering Spring · v0.13 · Valley Woodlands</div><p>Explore a living valley: mountain village, shepherd’s meadow, eastern lake, western ruins and northern lookout.<br>Find the glowing spring and speak to its guardian.</p><button id="begin" disabled>Loading Azadia…</button><small id="bootStatus" role="status" style="max-width:360px;margin-top:12px"></small><small style="margin-top:20px">Move with the left circle · Drag the world to look around</small></div><div id="hud"><h1>✦ AZADIA</h1><div id="quest">Quest: Find the Whispering Spring</div><div id="region">Spring Village</div></div><button id="quality">Quality: Balanced</button><button id="sound" aria-pressed="false">Sound: Off</button><button id="mapToggle" aria-expanded="false">Map</button><input id="volume" type="range" min="0" max="100" value="48" aria-label="Sound volume" hidden><canvas id="valleyMap" width="360" height="360" aria-label="Valley map showing your location and landmarks" hidden></canvas><div id="speechBubble"></div><div id="joy"><div id="nub"></div></div><button id="action">Speak</button><div id="dialog"></div><div id="hint">Explore beyond the village · Push joystick fully to run · Drag to look</div><script>window.azBootFail=function(message){const b=document.getElementById('begin');b.disabled=false;b.textContent='Retry';b.onclick=()=>location.reload();document.getElementById('bootStatus').textContent=message};window.azBootTimer=setTimeout(()=>window.azBootFail('Loading is taking longer than expected. Check your connection and retry.'),25000);</script><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Azadia: The Whispering Spring</title><style>html,body{margin:0;overflow:hidden;background:#101e25;color:white;font-family:system-ui}canvas{display:block;touch-action:none}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000}h1{font-size:21px;margin:0}#quest{font-size:13px;margin-top:4px}#joy{position:fixed;bottom:25px;left:25px;width:115px;height:115px;border:2px solid #ffffff77;border-radius:50%;background:#ffffff22;touch-action:none}#nub{position:absolute;left:39px;top:39px;width:37px;height:37px;border-radius:50%;background:#ffffff99}#action{position:fixed;bottom:50px;right:25px;border:1px solid #ffe7a0;background:#685332cc;color:white;border-radius:50%;height:75px;width:75px;font-weight:bold}#dialog{position:fixed;left:10%;right:10%;bottom:155px;background:#12222ee8;border:1px solid #dfc58a;border-radius:12px;padding:15px;display:none;max-width:480px;margin:auto}#hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11px;opacity:.8;pointer-events:none}#start{position:fixed;inset:0;background:linear-gradient(#102534dd,#14271af2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5}#region{font-size:12px;color:#f3dfb5;letter-spacing:1px;margin-top:6px}#quality{position:fixed;right:12px;top:12px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;z-index:2;font-size:12px}#sound{position:fixed;right:12px;top:48px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#speechBubble{position:fixed;z-index:2;pointer-events:none;max-width:170px;transform:translate(-50%,-100%);background:#fff3db;color:#41382e;padding:7px 11px;border-radius:12px;font-size:12px;text-align:center;box-shadow:0 2px 6px #0005;display:none}#speechBubble:after{content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff3db}#mapToggle{position:fixed;right:12px;top:84px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#volume{position:fixed;right:12px;top:120px;width:92px;z-index:2;accent-color:#d6ae5e}#valleyMap{position:fixed;right:12px;top:156px;width:min(180px,42vw);height:auto;aspect-ratio:1;background:#14271aeb;border:1px solid #d6ae5e;border-radius:9px;z-index:2;pointer-events:none}#valleyMap[hidden],#volume[hidden]{display:none}#start h2{font-size:38px;margin:0 0 8px;color:#f2d99b}#start button{padding:15px 30px;border:0;border-radius:12px;background:#d6ae5e;font-size:18px;font-weight:bold;margin-top:18px}</style></head><body><div id="start"><h2>AZADIA</h2><div>The Whispering Spring · v0.14 · Darra’s Peace</div><p>Explore a living valley: mountain village, Darra’s Peace garden hamlet, eastern lake, western ruins and northern lookout.<br>Find the glowing spring and speak to its guardian.</p><button id="begin" disabled>Loading Azadia…</button><small id="bootStatus" role="status" style="max-width:360px;margin-top:12px"></small><small style="margin-top:20px">Move with the left circle · Drag the world to look around</small></div><div id="hud"><h1>✦ AZADIA</h1><div id="quest">Quest: Find the Whispering Spring</div><div id="region">Spring Village</div></div><button id="quality">Quality: Balanced</button><button id="sound" aria-pressed="false">Sound: Off</button><button id="mapToggle" aria-expanded="false">Map</button><input id="volume" type="range" min="0" max="100" value="48" aria-label="Sound volume" hidden><canvas id="valleyMap" width="360" height="360" aria-label="Valley map showing your location and landmarks" hidden></canvas><div id="speechBubble"></div><div id="joy"><div id="nub"></div></div><button id="action">Speak</button><div id="dialog"></div><div id="hint">Explore beyond the village · Push joystick fully to run · Drag to look</div><script>window.azBootFail=function(message){const b=document.getElementById('begin');b.disabled=false;b.textContent='Retry';b.onclick=()=>location.reload();document.getElementById('bootStatus').textContent=message};window.azBootTimer=setTimeout(()=>window.azBootFail('Loading is taking longer than expected. Check your connection and retry.'),25000);</script><script type="module">
 try{
 const THREE=await import('https://esm.sh/three@0.170.0');
 // Original generated textures: no asset downloads or third-party art.
@@ -37,7 +37,7 @@ function mountainRing(inner,peakRadius,outer,height,offset,tint){
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.setIndex(indices);geo.computeVertexNormals();let m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,side:THREE.DoubleSide}));scene.add(m);
 }
 mountainRing(119,183,229,54,.7,'#687e77');mountainRing(160,225,275,80,2.7,'#8198a2');
-const bark=mat('#584637'),leafM=[mat('#285e42'),mat('#41764b'),mat('#64884b')];const nearTrees=[];const houseSites=[[-9,-4],[9,-6],[-10,-16],[10,-19],[-9,8],[9,12]];for(let i=0;i<95;i++){let x=Math.sin(i*12.989)*33,z=Math.cos(i*7.13)*33;if((z>23&&z<39&&Math.abs(x)<12)||Math.abs(x)<6||Math.hypot(x,z+30)<6||houseSites.some(([a,b])=>Math.hypot(x-a,z-b)<5)||Math.hypot(x+5,z+27)<3)continue;nearTrees.push([x,z,.65+(i%6)*.12]);}
+const bark=mat('#584637'),leafM=[mat('#285e42'),mat('#41764b'),mat('#64884b')];const nearTrees=[];const houseSites=[[-9,-4],[9,-6],[-10,-16],[10,-19],[-9,8],[9,12],[-39,-18],[-25,-18],[-39,-2],[-25,-2],[-12,22],[12,22]];const peaceX=-32,peaceZ=-10;function peaceClearing(x,z){return (x>-47&&x<-17&&z>-29&&z<8)||(x>-21&&x<-5&&Math.abs(z+10)<3.1)}for(let i=0;i<95;i++){let x=Math.sin(i*12.989)*33,z=Math.cos(i*7.13)*33;if(peaceClearing(x,z)||(z>23&&z<39&&Math.abs(x)<12)||Math.abs(x)<6||Math.hypot(x,z+30)<6||houseSites.some(([a,b])=>Math.hypot(x-a,z-b)<5)||Math.hypot(x+5,z+27)<3)continue;nearTrees.push([x,z,.65+(i%6)*.12]);}
 // Layer overlapping whorls in a single instanced draw.
 const cedarCrowns=new THREE.InstancedMesh(new THREE.ConeGeometry(1,1,6,1,true),
  new THREE.MeshLambertMaterial({color:0xffffff}),cedarSites.length*3);
@@ -130,22 +130,70 @@ function buildCitadel(){
 buildCitadel();
 const obstacles=nearTrees.map(([x,z,s])=>[x,z,.34*s,.34*s]);function batchStatic(parts){const buckets=new Map();for(const m of parts){if(!m.isMesh)continue;let key=m.material.uuid+':'+m.castShadow;if(!buckets.has(key))buckets.set(key,[]);buckets.get(key).push(m)}for(const list of buckets.values()){if(list.length<2)continue;let pos=[],norm=[],uv=[];for(const m of list){m.updateMatrix();let g=m.geometry.index?m.geometry.toNonIndexed():m.geometry.clone();g.applyMatrix4(m.matrix);let p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;for(let i=0;i<p.count;i++){pos.push(p.getX(i),p.getY(i),p.getZ(i));norm.push(n.getX(i),n.getY(i),n.getZ(i));uv.push(u?u.getX(i):0,u?u.getY(i):0)}g.dispose();scene.remove(m);m.geometry.dispose()}let g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));let m=new THREE.Mesh(g,list[0].material);m.castShadow=list[0].castShadow;m.receiveShadow=true;scene.add(m)}}
 const windowAmber=mat('#d5ad6d'),windowShade=mat('#544e43'),doorMetal=mat('#c1a16a');
+// Original carved arch panels and subtly bowed, overhanging slate roofs.
+function archPanel(w,h,depth,m,x,y,z,facing=1){
+ const r=w*.5,base=h-r,shape=new THREE.Shape();
+ shape.moveTo(-r,0);shape.lineTo(r,0);shape.lineTo(r,base);
+ shape.quadraticCurveTo(r,base+r*.58,0,h);
+ shape.quadraticCurveTo(-r,base+r*.58,-r,base);shape.closePath();
+ const part=mesh(new THREE.ExtrudeGeometry(shape,{depth,curveSegments:10,bevelEnabled:false}),m,x,y,z);
+ if(facing<0)part.rotation.y=Math.PI;
+ return part;
+}
+roof.side=slate.side=THREE.DoubleSide;
+function curvedHouseRoof(x,z,base,rise,m){
+ const width=2.83,length=5.22;
+ const roofY=t=>base+(rise+.15)*(1-t)+.15+.17*Math.sin(Math.PI*t)+.07*t*t;
+ for(const side of [-1,1]){
+  const verts=[],uv=[],idx=[];
+  for(let i=0;i<=12;i++){let t=i/12;verts.push(x+side*width*t,roofY(t),z-length*.5,x+side*width*t,roofY(t),z+length*.5);uv.push(t,0,t,1);
+   if(i<12){let k=i*2;if(side>0)idx.push(k,k+1,k+2,k+1,k+3,k+2);else idx.push(k,k+2,k+1,k+1,k+2,k+3)}}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();const top=mesh(geo,m,0,0,0);top.castShadow=true;
+  for(const face of [-1,1]){
+   const p=[];for(let i=0;i<=12;i++){let t=i/12;p.push(new THREE.Vector3(x+side*width*t,roofY(t)-.04,z+face*length*.5))}
+   mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),12,.092,5,false),frameWood,0,0,0).castShadow=true;
+  }
+  box(.20,.20,length,frameWood,x+side*width,roofY(1)-.09,z);
+ }
+ box(.19,.19,length+.1,frameWood,x,roofY(0)+.02,z);
+}
+const clayRoof=new THREE.MeshStandardMaterial({color:'#8c5e49',map:roofTex,roughness:.93,side:THREE.DoubleSide});
 function house(x,z,index){
- let start=scene.children.length;obstacles.push([x,z,2.8,2.6]);
- box(4.82,1.05,4.32,stone,x,.525,z);box(4.65,2.12,4.15,plaster,x,2.06,z);
+ let start=scene.children.length;const tall=index===7||index===10;obstacles.push([x,z,2.9,tall?3.1:2.75]);
+ box(4.82,1.05,4.32,stone,x,.525,z);box(4.65,2.12,4.15,plaster,x,2.06,z);box(4.98,.15,4.48,stone,x,1.05,z);
  let rise=1.2+(index%3)*.24,base=3.12;let shape=new THREE.Shape();shape.moveTo(-2.5,0);shape.lineTo(0,rise);shape.lineTo(2.5,0);shape.closePath();mesh(new THREE.ExtrudeGeometry(shape,{depth:4.18,bevelEnabled:false}),plaster,x,base,z-2.09);
- let roofW=Math.hypot(2.76,rise+.15);for(let side of [-1,1]){let panel=box(roofW,.17,4.96,index%2?slate:roof,x+side*1.38,base+(rise+.15)/2,z);panel.rotation.z=-side*Math.atan2(rise+.15,2.76);let beam=box(roofW,.18,.14,frameWood,x+side*1.38,base+(rise+.15)/2,z+2.47);beam.rotation.z=panel.rotation.z;box(.17,.20,4.95,frameWood,x+side*2.75,base-.03,z)}
- box(.19,.19,5.05,frameWood,x,base+rise+.12,z);
+ curvedHouseRoof(x,z,base,rise,[roof,slate,clayRoof][index%3]);
  for(let face of [-1,1]){let zz=z+face*2.10;for(let xx of [-2.23,-.76,.76,2.23])box(.14,2.15,.15,frameWood,x+xx,2.05,zz);
  for(let y of [1.06,1.63,2.68,3.10])box(4.68,.13,.15,frameWood,x,y,zz);
- for(let xx of [-1.48,1.48]){box(1.05,1.05,.1,wallShadow,x+xx,2.14,zz+face*.07);box(.76,.79,.12,windowAmber,x+xx,2.14,zz+face*.12);for(let dx of [-.42,.42])box(.11,1.03,.16,frameWood,x+xx+dx,2.14,zz+face*.19);for(let y of [1.68,2.60])box(.96,.12,.2,frameWood,x+xx,y,zz+face*.21);box(.075,.82,.14,windowShade,x+xx,2.14,zz+face*.22);box(.80,.075,.14,windowShade,x+xx,2.14,zz+face*.22);}
+ for(let xx of [-1.48,1.48]){
+  archPanel(1.12,1.09,.10,frameWood,x+xx,1.60,zz+face*.06,face);
+  archPanel(.86,.88,.115,wallShadow,x+xx,1.69,zz+face*.105,face);
+  archPanel(.73,.74,.07,windowAmber,x+xx,1.75,zz+face*.19,face);
+  box(.072,.65,.10,frameWood,x+xx,2.08,zz+face*.26);
+  box(.77,.075,.11,frameWood,x+xx,2.02,zz+face*.26);
+  box(1.28,.12,.32,stone,x+xx,1.58,zz+face*.19);
+ }
  let cross=box(.11,.88,.13,frameWood,x,base+.39,zz);cross.rotation.z=.68;let cross2=box(.11,.88,.13,frameWood,x,base+.39,zz);cross2.rotation.z=-.68;}
  for(let side of [-1,1]){let xx=x+side*2.34;for(let zz of [-2.05,-.7,.7,2.05])box(.14,2.12,.15,frameWood,xx,2.05,z+zz);for(let yy of [1.06,2.72,3.1])box(.15,.12,4.2,frameWood,xx,yy,z);for(let zz of [-.7,.7]){box(.10,.87,.83,wallShadow,xx+side*.05,2.14,z+zz);box(.12,.68,.61,windowAmber,xx+side*.10,2.14,z+zz);box(.15,.70,.07,frameWood,xx+side*.16,2.14,z+zz);}}
- box(1.23,2.06,.12,wallShadow,x,1.03,z+2.14);box(.99,1.85,.13,wood,x,.95,z+2.23);for(let dx of [-.32,0,.32])box(.035,1.79,.04,frameWood,x+dx,.95,z+2.31);ball(.058,doorMetal,x+.32,.95,z+2.37);for(let dx of [-.64,.64])box(.13,2.16,.18,frameWood,x+dx,1.08,z+2.24);box(1.5,.16,.20,frameWood,x,2.13,z+2.24);
+ archPanel(1.48,2.28,.14,frameWood,x,.02,z+2.12);
+ archPanel(1.24,2.12,.15,wallShadow,x,.07,z+2.23);
+ archPanel(1.01,1.96,.11,wood,x,.12,z+2.34);
+ for(let dx of [-.32,0,.32])box(.036,1.45,.055,frameWood,x+dx,.87,z+2.46);
+ ball(.058,doorMetal,x+.32,.95,z+2.51);
+ for(let dx of [-.72,.72]){mesh(new THREE.CylinderGeometry(.095,.14,1.72,10),stone,x+dx,.86,z+2.43);ball(.14,stone,x+dx,1.76,z+2.43)}
  box(1.85,.16,1.0,stone,x,.08,z+2.55);box(1.5,.16,.75,stone,x,.22,z+2.40);
  box(.63,1.65,.63,stone,x+1.48,base+rise-.10,z-.7);box(.82,.15,.82,slate,x+1.48,base+rise+.78,z-.7);
  for(let dx of [-1.48,1.48]){box(.95,.23,.48,wood,x+dx,1.54,z+2.37);for(let i=0;i<4;i++)ball(.10,[windowAmber,plaster,windowShade][(i+index)%3],x+dx-.31+i*.2,1.72,z+2.43);}
- batchStatic(scene.children.slice(start));
+ if(tall){
+  box(3.64,.20,.83,frameWood,x,1.60,z+2.52);
+  for(let dx of [-1.53,-1.02,-.51,0,.51,1.02,1.53])mesh(new THREE.CylinderGeometry(.047,.068,.56,8),frameWood,x+dx,1.98,z+2.91);
+  box(3.43,.14,.13,frameWood,x,2.26,z+2.91);
+  for(let dx of [-1.36,1.36]){let brace=box(.13,.88,.13,frameWood,x+dx,1.23,z+2.46);brace.rotation.x=.65;}
+ }
+ // Anchor all materials to the same terrain height; vary vertical silhouettes without extra draw calls.
+ const parts=scene.children.slice(start),height=tall?1.22:1+(index%3)*.045,y=groundY(x,z);
+ for(const part of parts){part.scale.y*=height;part.position.y=part.position.y*height+y;}
+ batchStatic(parts);
 }
 houseSites.forEach(([x,z],i)=>house(x,z,i));
 // spring, magical pillars, and guardian
@@ -155,7 +203,7 @@ const flowerM=[mat('#e9ce78'),mat('#d5a0c3'),mat('#f4eee0')];
 // Batched flowers are created below, with the foliage.
 const ripples=[];for(let i=0;i<4;i++){let r=mesh(new THREE.RingGeometry(.94,1,48),new THREE.MeshBasicMaterial({color:0xb6fff0,transparent:true,opacity:.3,side:THREE.DoubleSide}),0,.405,-30);r.rotation.x=-Math.PI/2;ripples.push(r);}
 // Instanced meadow blades: thousands of details in one draw call.
-const bladeGeo=new THREE.BufferGeometry();bladeGeo.setAttribute('position',new THREE.Float32BufferAttribute([-.045,0,0,.045,0,0,.05,.25,0,-.045,0,0,.05,.25,0,.10,.44,0,0,0,-.045,0,0,.045,0,.25,.05,0,0,-.045,0,.25,.05,0,.44,.10],3));bladeGeo.computeVertexNormals();const grassBladeMat=new THREE.MeshStandardMaterial({color:'#c2d2a2',roughness:1,side:THREE.DoubleSide});const blades=new THREE.InstancedMesh(bladeGeo,grassBladeMat,6500);const dummy=new THREE.Object3D();let seed=472;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}let bi=0;for(let i=0;i<12000&&bi<6500;i++){let x=(rand()-.5)*74,z=(rand()-.5)*74;if(Math.abs(x)<3||Math.hypot(x,z+30)<5||obstacles.some(([a,b,w,h])=>Math.abs(x-a)<w&&Math.abs(z-b)<h))continue;dummy.position.set(x,groundY(x,z),z);dummy.rotation.set((rand()-.5)*.5,rand()*6.28,(rand()-.5)*.5);dummy.scale.setScalar(.45+rand()*.95);dummy.updateMatrix();blades.setMatrixAt(bi,dummy.matrix);blades.setColorAt(bi,new THREE.Color().setHSL(.22+rand()*.09,.38,.28+rand()*.19));bi++}blades.count=bi;blades.receiveShadow=true;scene.add(blades);
+const bladeGeo=new THREE.BufferGeometry();bladeGeo.setAttribute('position',new THREE.Float32BufferAttribute([-.045,0,0,.045,0,0,.05,.25,0,-.045,0,0,.05,.25,0,.10,.44,0,0,0,-.045,0,0,.045,0,.25,.05,0,0,-.045,0,.25,.05,0,.44,.10],3));bladeGeo.computeVertexNormals();const grassBladeMat=new THREE.MeshStandardMaterial({color:'#c2d2a2',roughness:1,side:THREE.DoubleSide});const blades=new THREE.InstancedMesh(bladeGeo,grassBladeMat,6500);const dummy=new THREE.Object3D();let seed=472;function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}let bi=0;for(let i=0;i<12000&&bi<6500;i++){let x=(rand()-.5)*74,z=(rand()-.5)*74;if(Math.abs(x)<3||Math.hypot(x,z+30)<5||Math.hypot(x-peaceX,z-peaceZ)<7||Math.abs(z+10)<1.8&&x<0&&x>-40||obstacles.some(([a,b,w,h])=>Math.abs(x-a)<w&&Math.abs(z-b)<h))continue;dummy.position.set(x,groundY(x,z),z);dummy.rotation.set((rand()-.5)*.5,rand()*6.28,(rand()-.5)*.5);dummy.scale.setScalar(.45+rand()*.95);dummy.updateMatrix();blades.setMatrixAt(bi,dummy.matrix);blades.setColorAt(bi,new THREE.Color().setHSL(.22+rand()*.09,.38,.28+rand()*.19));bi++}blades.count=bi;blades.receiveShadow=true;scene.add(blades);
 const nearBark=new THREE.InstancedMesh(new THREE.CylinderGeometry(.17,.32,3.5,8),bark,nearTrees.length),nearCrown=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1,2),leafM[1],nearTrees.length*5);
 nearTrees.forEach(([x,z,s],i)=>{let h=groundY(x,z);dummy.position.set(x,h+1.75*s,z);dummy.rotation.set(0,0,Math.sin(x)*.06);dummy.scale.setScalar(s);dummy.updateMatrix();nearBark.setMatrixAt(i,dummy.matrix);for(let j=0;j<5;j++){let a=i*2.4+j*2.4;dummy.position.set(x+Math.cos(a)*.9*s,h+(3.1+j*.38)*s,z+Math.sin(a)*.9*s);dummy.rotation.set(0,a,0);dummy.scale.set((1.48-j*.11)*s,(1.32-j*.09)*s,(1.48-j*.11)*s);dummy.updateMatrix();nearCrown.setMatrixAt(i*5+j,dummy.matrix);nearCrown.setColorAt(i*5+j,new THREE.Color().setHSL(.24+rand()*.07,.4,.31+rand()*.16))}});nearBark.castShadow=true;nearCrown.castShadow=true;nearCrown.receiveShadow=true;scene.add(nearBark,nearCrown);
 const blossoms=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.13,0),mat('#ffffff'),420);let fi=0;for(let i=0;i<850&&fi<420;i++){let x=(rand()-.5)*76,z=(rand()-.5)*76;if(Math.abs(x)<3||Math.hypot(x,z+30)<5||obstacles.some(([a,b,w,h])=>Math.abs(x-a)<w&&Math.abs(z-b)<h))continue;dummy.position.set(x,groundY(x,z)+.19,z);dummy.rotation.set(0,rand()*6.28,0);dummy.scale.set(1,.65,1);dummy.updateMatrix();blossoms.setMatrixAt(fi,dummy.matrix);blossoms.setColorAt(fi,flowerM[fi%3].color);fi++}blossoms.count=fi;scene.add(blossoms);
@@ -163,7 +211,7 @@ const dark=mat('#493d30'),trim=mat('#c3a477'),glass=mat('#e8c78a');
 for(let z of [-21,-10,1,14])for(let x of [-3.8,3.8]){box(.17,2.2,.17,wood,x,1.1,z);box(.48,.14,.48,dark,x,2.2,z);box(.31,.42,.31,glow,x,2.45,z);box(.48,.13,.48,dark,x,2.73,z);}
 const motes=new THREE.BufferGeometry();const mp=new Float32Array(90*3);for(let i=0;i<90;i++){let a=rand()*6.28,r=rand()*4;mp[i*3]=Math.cos(a)*r;mp[i*3+1]=.6+rand()*3;mp[i*3+2]=-30+Math.sin(a)*r}motes.setAttribute('position',new THREE.BufferAttribute(mp,3));const sparks=new THREE.Points(motes,new THREE.PointsMaterial({color:0xafffe0,size:.075,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(sparks);
 // Outlying woodland and landmarks. Instanced foliage keeps the larger map affordable.
-const farTrunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.19,.35,3.6,7),bark,340),farLeaves=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.65,1),leafM[1],1020);let ti=0;for(let i=0;i<1500&&ti<340;i++){let x=(rand()-.5)*208,z=(rand()-.5)*208;if((z>23&&z<43&&Math.abs(x)<13)||Math.hypot(x,z)<40||Math.abs(x)<5||Math.abs(z-45)<5||Math.abs(x-65)<5||((x-65)/21)**2+((z+17)/16)**2<1||Math.hypot(x+72,z-68)<8||Math.abs(z+56)<5)continue;let s=.65+rand()*.9;dummy.position.set(x,groundY(x,z)+1.8*s,z);dummy.rotation.set(0,rand()*6.28,0);dummy.scale.setScalar(s);dummy.updateMatrix();farTrunks.setMatrixAt(ti,dummy.matrix);for(let j=0;j<3;j++){let a=j*2.4+i;dummy.position.set(x+Math.cos(a)*.55*s,groundY(x,z)+(3.1+j*.65)*s,z+Math.sin(a)*.55*s);dummy.scale.set(s,s*1.35,s);dummy.updateMatrix();farLeaves.setMatrixAt(ti*3+j,dummy.matrix);farLeaves.setColorAt(ti*3+j,new THREE.Color().setHSL(.28+rand()*.08,.35,.3+rand()*.18))}obstacles.push([x,z,.45*s,.45*s]);ti++}farTrunks.count=ti;farLeaves.count=ti*3;scene.add(farTrunks,farLeaves);
+const farTrunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.19,.35,3.6,7),bark,340),farLeaves=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.65,1),leafM[1],1020);let ti=0;for(let i=0;i<1500&&ti<340;i++){let x=(rand()-.5)*208,z=(rand()-.5)*208;if(peaceClearing(x,z)||(z>23&&z<43&&Math.abs(x)<13)||Math.hypot(x,z)<40||Math.abs(x)<5||Math.abs(z-45)<5||Math.abs(x-65)<5||((x-65)/21)**2+((z+17)/16)**2<1||Math.hypot(x+72,z-68)<8||Math.abs(z+56)<5)continue;let s=.65+rand()*.9;dummy.position.set(x,groundY(x,z)+1.8*s,z);dummy.rotation.set(0,rand()*6.28,0);dummy.scale.setScalar(s);dummy.updateMatrix();farTrunks.setMatrixAt(ti,dummy.matrix);for(let j=0;j<3;j++){let a=j*2.4+i;dummy.position.set(x+Math.cos(a)*.55*s,groundY(x,z)+(3.1+j*.65)*s,z+Math.sin(a)*.55*s);dummy.scale.set(s,s*1.35,s);dummy.updateMatrix();farLeaves.setMatrixAt(ti*3+j,dummy.matrix);farLeaves.setColorAt(ti*3+j,new THREE.Color().setHSL(.28+rand()*.08,.35,.3+rand()*.18))}obstacles.push([x,z,.45*s,.45*s]);ti++}farTrunks.count=ti;farLeaves.count=ti*3;scene.add(farTrunks,farLeaves);
 // Keep trunks and crowns together. The source arrays retain stable tree order.
 function woodlandCuller(){
  const bounds=[],view=new THREE.Frustum(),clip=new THREE.Matrix4();
@@ -319,9 +367,89 @@ stallSites.forEach(([x,z],i)=>marketStall(x,z,i));
 const seats=[{x:lookoutX,z:lookoutZ-2.8,y:lookoutY+.665,label:'Northern Lookout'}];
 function makeBench(x,z,label){let h=groundY(x,z),start=scene.children.length;box(2.25,.16,.60,wood,x,h+.58,z);box(2.25,.32,.12,wood,x,h+1.03,z-.28);for(let dx of [-.84,.84]){box(.18,.58,.48,stone,x+dx,h+.29,z);box(.12,.58,.12,wood,x+dx,h+.86,z-.28)}batchStatic(scene.children.slice(start));seats.push({x,z,y:h+.66,label});obstacles.push([x,z,1.20,.37])}
 makeBench(-5.1,37,'Market Square');makeBench(53,-4,'Eastern Lake');
+// Darra's Peace: a real walkable garden hamlet, west of Spring Village.
+trail([[0,-10],[-10,-10],[-19,-10],[-25,-10],[-32,-10],[-39,-10]],3.4);
+trail([[-32,-4],[-32,-7],[-28.7,-12],[-32,-19]],2.1);
+trail([[-32,-4],[-32,-7],[-35.3,-12],[-32,-19]],2.1);
+const peaceY=groundY(peaceX,peaceZ),peacePoolZ=-14,peacePoolY=groundY(peaceX,peacePoolZ);
+const peaceTile=new THREE.MeshStandardMaterial({color:'#a5b4a7',map:masonryTex,roughness:.94});
+const copper=mat('#8d7247'),patina=mat('#426d62');
+function buildPeace(){
+ let n=scene.children.length;
+ // Circular mosaic courtyard and terraced octagonal water garden.
+ const paving=mesh(new THREE.CircleGeometry(6.4,48),plazaMat,peaceX,peaceY+.055,peaceZ);
+ paving.rotation.x=-Math.PI/2;paving.scale.set(1,.83,1);paving.castShadow=false;
+ mesh(new THREE.CylinderGeometry(1.86,2.02,.20,32),peaceTile,peaceX,peacePoolY+.10,peacePoolZ);
+ mesh(new THREE.CylinderGeometry(1.56,1.56,.045,32),water,peaceX,peacePoolY+.235,peacePoolZ).castShadow=false;
+ const rim=mesh(new THREE.TorusGeometry(1.68,.135,10,40),stone,peaceX,peacePoolY+.30,peacePoolZ);rim.rotation.x=Math.PI/2;
+ mesh(new THREE.CylinderGeometry(.19,.35,.69,15),stone,peaceX,peacePoolY+.59,peacePoolZ);
+ mesh(new THREE.CylinderGeometry(.66,.24,.25,24),peaceTile,peaceX,peacePoolY+1.00,peacePoolZ);
+ const upper=mesh(new THREE.TorusGeometry(.59,.08,8,32),copper,peaceX,peacePoolY+1.15,peacePoolZ);upper.rotation.x=Math.PI/2;
+ mesh(new THREE.CylinderGeometry(.53,.53,.035,24),water,peaceX,peacePoolY+1.10,peacePoolZ);
+ ball(.12,copper,peaceX,peacePoolY+1.31,peacePoolZ);
+ obstacles.push([peaceX,peacePoolZ,2.02,2.02]);
+ // Eight-sided pavilion with tapering carved pillars and arched openings.
+ const pavilionZ=-23,pavilionY=groundY(peaceX,pavilionZ),r=3.35;
+ mesh(new THREE.CylinderGeometry(3.90,4.08,.18,8),peaceTile,peaceX,pavilionY+.09,pavilionZ);
+ const columns=[];
+ for(let i=0;i<8;i++){
+  const a=i*Math.PI/4+Math.PI/8,x=peaceX+Math.cos(a)*r,z=pavilionZ+Math.sin(a)*r;
+  columns.push([x,z]);mesh(new THREE.CylinderGeometry(.27,.40,.19,12),stone,x,pavilionY+.25,z);
+  mesh(new THREE.CylinderGeometry(.145,.20,2.35,12),frameWood,x,pavilionY+1.51,z);
+  mesh(new THREE.CylinderGeometry(.29,.17,.26,12),copper,x,pavilionY+2.8,z);
+  obstacles.push([x,z,.43,.43]);
+ }
+ for(let i=0;i<8;i++){
+  const a=columns[i],b=columns[(i+1)%8],pts=[];
+  for(let j=0;j<=14;j++){const t=j/14;pts.push(new THREE.Vector3(THREE.MathUtils.lerp(a[0],b[0],t),pavilionY+2.62+.72*Math.sin(Math.PI*t),THREE.MathUtils.lerp(a[1],b[1],t)))}
+  const arch=mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),14,.11,8,false),frameWood,0,0,0);arch.castShadow=true;
+ }
+ const dome=[[0,0],[4.05,0],[4.16,.09],[3.88,.28],[3.52,.40],[3.05,.77],[2.65,1.16],[2.13,1.62],[1.50,1.98],[.80,2.18],[.32,2.20],[0,2.20]].map(([r,y])=>new THREE.Vector2(r,y));
+ mesh(new THREE.LatheGeometry(dome,48),patina,peaceX,pavilionY+3.50,pavilionZ);
+ const frieze=mesh(new THREE.TorusGeometry(3.93,.11,8,48),copper,peaceX,pavilionY+3.56,pavilionZ);frieze.rotation.x=Math.PI/2;
+ mesh(new THREE.CylinderGeometry(.10,.21,.66,10),copper,peaceX,pavilionY+5.99,pavilionZ);ball(.16,copper,peaceX,pavilionY+6.40,pavilionZ);
+ // Low planters, rounded shrubs, earthenware and lanterns at the corners.
+ const planterM=mat('#897153'),terra=mat('#9a5d42'),pink=mat('#dda6ad'),cream=mat('#e5cb91');
+ for(let i=0;i<6;i++){
+  let a=i*Math.PI/3+.22,x=peaceX+Math.cos(a)*5.0,z=peaceZ+Math.sin(a)*4.35;
+  if(i===0||i===3||i===4)continue;
+  let y=groundY(x,z);mesh(new THREE.CylinderGeometry(.47,.34,.38,16),planterM,x,y+.19,z);
+  const shrub=mesh(new THREE.IcosahedronGeometry(.54,2),leafM[(i+1)%3],x,y+.61,z);shrub.scale.set(1,.74,1);
+  for(let k=0;k<7;k++){let b=k*2.4;ball(.075,k%2?pink:cream,x+Math.cos(b)*.38,y+.74+.09*Math.cos(k),z+Math.sin(b)*.37);}
+  obstacles.push([x,z,.49,.49]);
+ }
+ for(const [x,z] of [[-29,-20],[-35,-20],[-43,-10],[-22,-7]]){
+  const y=groundY(x,z);mesh(new THREE.CylinderGeometry(.10,.16,1.9,10),frameWood,x,y+.95,z);
+  mesh(new THREE.CylinderGeometry(.29,.19,.12,10),copper,x,y+1.9,z);
+  mesh(new THREE.CylinderGeometry(.17,.20,.34,10),windowAmber,x,y+2.12,z);
+  mesh(new THREE.ConeGeometry(.30,.28,10),copper,x,y+2.42,z);
+  obstacles.push([x,z,.22,.22]);
+ }
+ for(const [x,z] of [[-25.8,-15.2],[-38.3,-15.1],[-40.1,1.1],[-24.3,1.1]]){
+  const y=groundY(x,z),profile=[[0,0],[.22,0],[.32,.15],[.34,.36],[.22,.52],[.19,.58],[.24,.61]].map(([r,h])=>new THREE.Vector2(r,h));
+  mesh(new THREE.LatheGeometry(profile,16),terra,x,y,z);
+  obstacles.push([x,z,.35,.35]);
+ }
+ batchStatic(scene.children.slice(n));
+}
+buildPeace();
+makeBench(-36,-6.5,'Darra’s Peace');makeBench(-28,-6.5,'Darra’s Peace');
+makeBench(-32,-18.6,'Darra’s Peace pavilion');
+const peaceSignTex=paintedTexture(256,(g,n)=>{g.fillStyle='#6c5139';g.fillRect(0,0,n,n);g.strokeStyle='#d8bc82';g.lineWidth=6;g.strokeRect(9,9,n-18,n-18);g.fillStyle='#f2dca6';g.textAlign='center';g.font='bold 35px serif';g.fillText('DARRA’S',128,86);g.fillText('PEACE',128,130);g.font='66px serif';g.fillText('◀',128,209)});
+let signX=-5.4,signZ=-8.2,signY=groundY(signX,signZ);
+mesh(new THREE.CylinderGeometry(.13,.20,2.1,10),frameWood,signX,signY+1.05,signZ);
+mesh(new THREE.PlaneGeometry(1.40,1.12),new THREE.MeshStandardMaterial({map:peaceSignTex,side:THREE.DoubleSide,roughness:.9}),signX,signY+1.92,signZ+.16);
+obstacles.push([signX,signZ,.24,.24]);
+const peaceDrops=new THREE.InstancedMesh(new THREE.SphereGeometry(.038,7,5),new THREE.MeshBasicMaterial({color:0xd3f3ec,transparent:true,opacity:.72}),36);peaceDrops.frustumCulled=false;scene.add(peaceDrops);
+function animatePeaceWater(sec){
+ peaceDrops.visible=Math.hypot(player.position.x-peaceX,player.position.z-peacePoolZ)<54;
+ if(!peaceDrops.visible)return;
+ for(let i=0;i<36;i++){let a=(i%6)*Math.PI/3,p=(sec*.83+Math.floor(i/6)/6)%1,r=.08+p*1.34;dummy.position.set(peaceX+r*Math.cos(a),peacePoolY+1.3+.31*Math.sin(Math.PI*p)-1.06*p*p,peacePoolZ+r*Math.sin(a));dummy.rotation.set(0,0,0);dummy.scale.set(.8,1.5,.8);dummy.updateMatrix();peaceDrops.setMatrixAt(i,dummy.matrix)}peaceDrops.instanceMatrix.needsUpdate=true;
+}
+
 obstacles.push([lookoutX,lookoutZ-2.8,1.2,.38]);
 // Original stylised human characters. Front is +Z; all joints have local pivots.
-const characterGeo={sphere:new THREE.SphereGeometry(1,16,12),small:new THREE.SphereGeometry(1,10,8),box:new THREE.BoxGeometry(1,1,1),capsule:new THREE.CapsuleGeometry(1,2,5,10),cylinder:new THREE.CylinderGeometry(1,1,1,12)};
+const characterGeo={sphere:new THREE.SphereGeometry(1,22,16),small:new THREE.SphereGeometry(1,10,8),box:new THREE.BoxGeometry(1,1,1),capsule:new THREE.CapsuleGeometry(1,2,6,14),cylinder:new THREE.CylinderGeometry(1,1,1,16)};
 const characterMats=new Map();function charMat(hex){if(!characterMats.has(hex))characterMats.set(hex,new THREE.MeshStandardMaterial({color:hex,roughness:.92}));return characterMats.get(hex)}
 function humanoid(spec){
  const root=new THREE.Group(),rig=new THREE.Group();root.add(rig);scene.add(root);
@@ -333,31 +461,31 @@ function humanoid(spec){
  const block=(p,m,x,y,z,a,b,d,rx=0,ry=0,rz=0)=>piece(p,characterGeo.box,m,x,y,z,a,b,d,rx,ry,rz);
  const torso=node(rig,0,1.02,0);
  // Curved waist, chest and shoulders, using a hand-shaped surface of revolution.
- const profile=[[0,-.13],[.31,-.13],[.35,.02],[.25,.16],[.27,.32],[.36,.51],[.34,.62],[.20,.69],[0,.70]].map(([r,y])=>new THREE.Vector2(r,y));
- piece(torso,new THREE.LatheGeometry(profile,16),cloth,0,0,0,1,1,.65);
+ const profile=[[0,-.13],[.27,-.13],[.31,-.03],[.29,.06],[.255,.15],[.265,.26],[.30,.38],[.345,.49],[.33,.58],[.28,.65],[.16,.69],[0,.70]].map(([r,y])=>new THREE.Vector2(r,y));
+ piece(torso,new THREE.LatheGeometry(profile,22),cloth,0,0,0,1,1,.65);
  ell(torso,accent,0,.64,0,.24,.10,.19);
  ell(torso,skin,0,.73,0,.13,.13,.12);
  // Lower coat hem, fabric trim and leather belt.
  const hemProfile=[[0,-.35],[.38,-.35],[.37,-.26],[.30,.05],[.28,.12],[0,.12]].map(([r,y])=>new THREE.Vector2(r,y));
- const hem=node(torso,0,0,0);piece(hem,new THREE.LatheGeometry(hemProfile,16),cloth,0,0,0,1,1,.69);
+ const hem=node(torso,0,0,0);piece(hem,new THREE.LatheGeometry(hemProfile,22),cloth,0,0,0,1,1,.69);
  piece(hem,new THREE.CylinderGeometry(.378,.384,.055,16),accent,0,-.325,0,1,1,.69);
  piece(torso,new THREE.CylinderGeometry(.299,.305,.10,16),leather,0,.09,0,1,1,.75);
  block(torso,gold,0,.09,.235,.16,.12,.045);block(torso,leather,0,.09,.263,.083,.06,.015);
- block(torso,accent,0,.39,.208,.055,.35,.025,0,0,-.18);
+ block(torso,accent,0,.39,.208,.055,.35,.025,0,0,-.18);for(let side of [-1,1]){block(torso,accent,side*.09,.37,.205,.025,.36,.021,0,0,side*.15);block(hem,accent,side*.15,-.13,.214,.024,.29,.022,0,0,side*.12)}
  for(let i=0;i<3;i++)ell(torso,gold,.045,.31+i*.095,.223,.025,.025,.018);
  const head=node(torso,0,.83,0);
- ell(head,skin,0,.13,0,.245,.29,.218);
- ell(head,skin,0,.015,.038,.188,.155,.181);
+ ell(head,skin,0,.13,0,.230,.283,.212);
+ ell(head,skin,0,.015,.036,.178,.145,.17);
  for(let s of [-1,1]){
    ell(head,skin,s*.239,.12,-.005,.055,.09,.052);
-   ell(head,white,s*.097,.17,.19,.074,.053,.031);
-   ell(head,iris,s*.096,.17,.215,.036,.038,.012);
-   ell(head,pupil,s*.096,.17,.224,.020,.025,.007);
-   ell(head,white,s*.105,.187,.23,.009,.009,.004);
-   piece(head,characterGeo.capsule,hair,s*.10,.247,.199,.018,.038,.016,0,0,s*.17+Math.PI/2);
+   ell(head,hair,s*.091,.167,.191,.066,.037,.021);ell(head,white,s*.091,.166,.205,.053,.024,.015);
+   ell(head,iris,s*.091,.166,.218,.023,.024,.009);
+   ell(head,pupil,s*.091,.166,.224,.012,.017,.005);
+   ell(head,white,s*.096,.176,.229,.006,.006,.003);
+   piece(head,characterGeo.capsule,hair,s*.092,.226,.191,.013,.030,.010,0,0,s*.13+Math.PI/2);
  }
- ell(head,skin,0,.105,.225,.047,.062,.06);ell(head,skin,0,.07,.247,.052,.030,.04);
- ell(head,mouth,0,-.018,.202,.065,.012,.015);
+ ell(head,skin,0,.108,.218,.036,.071,.049);ell(head,skin,0,.059,.244,.049,.029,.037);
+ ell(head,mouth,0,-.015,.197,.057,.009,.010);ell(head,skin,0,-.04,.198,.048,.015,.014);
  // Hair, cap or scarf silhouettes; keep the face unobstructed.
  if(spec.hat==='cap'){
    piece(head,new THREE.CylinderGeometry(.255,.265,.13,16),accent,0,.335,-.008,1,1,.88);
@@ -373,13 +501,13 @@ function humanoid(spec){
    for(let i=0;i<4;i++){let o=ell(head,hair,-.15+i*.084,.344-i*.018,.105,.105,.09,.13);o.rotation.z=-.42;}
    for(let s of [-1,1])ell(head,hair,s*.215,.17,-.07,.044,.11,.115);
  }
- if(spec.beard){ell(head,hair,0,-.045,.10,.17,.12,.16);ell(head,hair,0,.018,.20,.11,.025,.05);}
+ if(spec.beard){ell(head,hair,0,-.06,.10,.161,.103,.145);for(const side of [-1,1]){ell(head,hair,side*.125,.005,.119,.045,.086,.100);ell(head,hair,side*.045,.012,.199,.060,.015,.029)}}
  const arms=[],legs=[];
  for(let s of [-1,1]){
    const shoulder=node(torso,s*.335,.52,0);ell(shoulder,cloth,0,0,0,.135,.145,.135);
    cap(shoulder,cloth,s*.018,-.145,0,.102,.091,.106);
    const elbow=node(shoulder,s*.015,-.30,0);cap(elbow,cloth,0,-.115,0,.086,.077,.092);
-   piece(elbow,characterGeo.cylinder,accent,0,-.222,0,.094,.065,.096);
+   piece(elbow,characterGeo.cylinder,accent,0,-.222,0,.094,.065,.096);piece(elbow,characterGeo.cylinder,gold,0,-.245,0,.094,.012,.096);
    ell(elbow,skin,0,-.292,.008,.077,.102,.068);
    ell(elbow,skin,-s*.058,-.267,.037,.032,.050,.034);
    arms.push({shoulder,elbow,side:s});
@@ -387,7 +515,7 @@ function humanoid(spec){
    const knee=node(hip,0,-.42,0);cap(knee,pants,0,-.135,0,.103,.080,.104);
    cap(knee,leather,0,-.245,0,.112,.060,.113);
    const foot=node(knee,0,-.36,0);ell(foot,leather,0,-.043,.071,.127,.106,.211);
-   ell(foot,leather,0,-.116,.074,.129,.032,.214);
+   ell(foot,leather,0,-.116,.074,.129,.032,.214);piece(knee,characterGeo.cylinder,accent,0,-.19,0,.111,.025,.113);
    legs.push({hip,knee,foot,side:s});
  }
  let cape=null;
@@ -429,12 +557,16 @@ function animateHuman(h,speed,dt,time){
  h.head.rotation.y=Math.sin(time*.63)*.10*(1-w);h.head.rotation.x=-.018+Math.sin(time*1.8)*.018*(1-w);
  if(h.cape)h.cape.rotation.x=.045+Math.sin(time*3.1)*.045+run*.12;
 }
-const villagers=[{...humanoid({role:'villager',cloth:'#975e3c',accent:'#d7b47e',skin:'#bc906b',hair:'#352c27',beard:true,hat:'cap',scale:.96}),x:-3,z:7,rx:.9,rz:7,s:.27},{...humanoid({role:'villager',cloth:'#38746b',accent:'#c3a58d',skin:'#c79b78',hair:'#322822',hat:'scarf',scale:.93}),x:2.8,z:-14,rx:.8,rz:7,s:.22},{...humanoid({role:'villager',cloth:'#786286',accent:'#c6b382',skin:'#a67e59',hair:'#322a25',hat:'cap',scale:1.02}),x:62,z:2,rx:1.8,rz:3,s:.24}];
+const villagers=[{...humanoid({role:'villager',cloth:'#975e3c',accent:'#d7b47e',skin:'#bc906b',hair:'#352c27',beard:true,hat:'cap',scale:.96}),x:-3,z:7,rx:.9,rz:7,s:.27},{...humanoid({role:'villager',cloth:'#38746b',accent:'#c3a58d',skin:'#c79b78',hair:'#322822',hat:'scarf',scale:.93}),x:2.8,z:-14,rx:.8,rz:7,s:.22},{...humanoid({role:'villager',cloth:'#786286',accent:'#c6b382',skin:'#a67e59',hair:'#322a25',hat:'cap',scale:1.02}),x:62,z:2,rx:1.8,rz:3,s:.24},
+ {...humanoid({role:'villager',cloth:'#6a704e',accent:'#dfbd7c',skin:'#ae805e',hair:'#3b2f24',hat:'cap',beard:true,scale:1.02}),x:-19.5,z:-10,rx:3.0,rz:.60,s:.31},
+ {...humanoid({role:'villager',cloth:'#89504a',accent:'#d5bfa4',skin:'#c29571',hair:'#46362a',hat:'scarf',scale:.96}),x:-32,z:-8.2,rx:3.0,rz:.55,s:.26},
+ {...humanoid({role:'villager',cloth:'#466a6c',accent:'#cfb682',skin:'#bd9170',hair:'#8a7970',hat:'cap',beard:true,scale:1.04}),x:-34.9,z:-17.2,rx:0,rz:0,s:0},
+ {...humanoid({role:'villager',cloth:'#927146',accent:'#e6c9a2',skin:'#a97f5e',hair:'#352b26',hat:'scarf',scale:.93}),x:-3.2,z:22,rx:.8,rz:2.4,s:.28}];
 const merchants=stallSites.map(([x,z],i)=>{let h=humanoid({role:'villager',cloth:['#956342','#416c61','#7d626f'][i],accent:'#d4b98b',skin:['#ad805b','#c69b75','#b58a66'][i],hat:i===1?'scarf':'cap',beard:i!==1,scale:.96});h.g.position.set(x,groundY(x,z-1.65),z-1.65);h.g.rotation.y=0;return h});
-const chatter=[['Beautiful day in the valley.','May the mountains watch over you.'],['The spring is peaceful today.','Take your time, traveller.'],['The lake is lovely this morning.','The water is so clear.'],['Fresh fruit from the orchards!','Take a look at our baskets.'],['Welcome to the market!','A fine day for trading.'],['Come and see our wares.','Peace be with you, traveller.']];
-const talkers=[...villagers,...merchants];const bubble=document.getElementById('speechBubble'),speechPoint=new THREE.Vector3(),viewPoint=new THREE.Vector3();let speaker=-1,bubbleUntil=0,nextSpeech=4;
+const chatter=[['Beautiful day in the valley.','May the mountains watch over you.'],['The spring is peaceful today.','Take your time, traveller.'],['The lake is lovely this morning.','The water is so clear.'],['Darra’s Peace is just west of here.','Follow the shaded lane to the pavilion.'],['The flowers have opened early this year.','There is always a seat by the water.'],['Welcome to Darra’s Peace.','Our village cares for the spring and the land.'],['Good morning, traveller.','The market is lively today.'],['Fresh fruit from the orchards!','Take a look at our baskets.'],['Welcome to the market!','A fine day for trading.'],['Come and see our wares.','Peace be with you, traveller.']];
+const talkers=[...villagers,...merchants];const residentNames=['Valley farmer','Village resident','Lakeside walker','Darra’s gardener','Darra’s villager','Pavilion keeper','Market visitor','Fruit merchant','Market merchant','Merchant'];const bubble=document.getElementById('speechBubble'),speechPoint=new THREE.Vector3(),viewPoint=new THREE.Vector3();let speaker=-1,bubbleUntil=0,nextSpeech=4;
 function updateSpeech(sec){if(sec>=nextSpeech){nextSpeech=sec+7+Math.random()*7;const candidates=talkers.map((v,i)=>({i,d:v.g.position.distanceTo(player.position)})).filter(v=>v.d<14).sort((a,b)=>a.d-b.d);speaker=candidates.length?candidates[Math.floor(Math.random()*Math.min(2,candidates.length))].i:-1;if(speaker>=0){bubble.textContent=chatter[speaker][Math.floor(Math.random()*chatter[speaker].length)];bubbleUntil=sec+3.8}}
- if(speaker<0||sec>bubbleUntil||dialogOpen){bubble.style.display='none';return}const g=talkers[speaker].g;speechPoint.set(g.position.x,g.position.y+2.65*g.scale.y,g.position.z);viewPoint.copy(speechPoint).applyMatrix4(camera.matrixWorldInverse);speechPoint.project(camera);if(viewPoint.z>=0||Math.abs(speechPoint.x)>.84||Math.abs(speechPoint.y)>.82||g.position.distanceTo(player.position)>16){bubble.style.display='none';return}bubble.style.display='block';bubble.style.left=(speechPoint.x*.5+.5)*innerWidth+'px';bubble.style.top=(.5-speechPoint.y*.5)*innerHeight+'px';
+ if(speaker<0||sec>bubbleUntil||dialogOpen){bubble.style.display='none';return}const g=talkers[speaker].g;speechPoint.set(g.position.x,g.position.y+2.42*g.scale.y,g.position.z);viewPoint.copy(speechPoint).applyMatrix4(camera.matrixWorldInverse);speechPoint.project(camera);if(viewPoint.z>=0||Math.abs(speechPoint.x)>.84||Math.abs(speechPoint.y)>.82||g.position.distanceTo(player.position)>16){bubble.style.display='none';return}bubble.style.display='block';bubble.style.left=(speechPoint.x*.5+.5)*innerWidth+'px';bubble.style.top=(.5-speechPoint.y*.5)*innerHeight+'px';
 }
 const guardianHuman=humanoid({role:'guardian',cloth:'#315b68',accent:'#a6c6bb',skin:'#b99170',hair:'#d5c8b4',beard:true,hat:'cap',scale:1.04});guardianHuman.g.position.set(-5,groundY(-5,-27),-27);
 // Sheep: soft silhouettes, four legs and grazing motion.
@@ -476,15 +608,16 @@ const mapCanvas=document.getElementById('valleyMap'),mapToggle=document.getEleme
 const mapX=x=>180+x*1.45,mapZ=z=>180+z*1.45;
 function mapLine(points,color,width){mc.beginPath();points.forEach(([x,z],i)=>i?mc.lineTo(mapX(x),mapZ(z)):mc.moveTo(mapX(x),mapZ(z)));mc.strokeStyle=color;mc.lineWidth=width;mc.stroke()}
 mc.fillStyle='#263e30';mc.fillRect(0,0,360,360);for(let z=-105;z<=105;z+=5)for(let x=-105;x<=105;x+=5){let h=groundY(x,z);mc.fillStyle=h>1?'#4d6250':Math.hypot(x,z)<38?'#526b43':'#39543b';mc.fillRect(mapX(x)-3.6,mapZ(z)-3.6,7.4,7.4)}
-mapLine([[0,32],[0,17],[0,-25]],'#c4b48b',5);mc.fillStyle='#517d88';mc.beginPath();mc.ellipse(mapX(65),mapZ(-17),17*1.45,12*1.45,0,0,Math.PI*2);mc.fill();
-mc.font='bold 13px system-ui';mc.textAlign='center';for(const [x,z,label] of [[0,-30,'Spring'],[0,32,'Market'],[65,-17,'Lake'],[-72,68,'Ruins'],[-57,-55,'Lookout'],[28,10,'Meadow']]){mc.fillStyle='#f4d899';mc.beginPath();mc.arc(mapX(x),mapZ(z),4,0,Math.PI*2);mc.fill();mc.fillStyle='#fff1d1';mc.fillText(label,mapX(x),mapZ(z)-8)}
+mapLine([[0,32],[0,17],[0,-25]],'#c4b48b',5);mapLine([[0,-10],[-19,-10],[-32,-10],[-39,-10]],'#c4b48b',4);mc.fillStyle='#517d88';mc.beginPath();mc.ellipse(mapX(65),mapZ(-17),17*1.45,12*1.45,0,0,Math.PI*2);mc.fill();
+mc.font='bold 13px system-ui';mc.textAlign='center';for(const [x,z,label] of [[0,-30,'Spring'],[0,32,'Market'],[65,-17,'Lake'],[-72,68,'Ruins'],[-57,-55,'Lookout'],[28,10,'Meadow'],[-32,-10,'Darra’s Peace']]){mc.fillStyle='#f4d899';mc.beginPath();mc.arc(mapX(x),mapZ(z),4,0,Math.PI*2);mc.fill();mc.fillStyle='#fff1d1';mc.fillText(label,mapX(x),mapZ(z)-8)}
 mc.fillStyle='#fff1d1';mc.fillText('N ↑',180,16);let nextMap=0;
 function drawMap(sec){if(mapCanvas.hidden||sec<nextMap)return;nextMap=sec+.15;mapCtx.drawImage(mapBase,0,0);mapCtx.save();mapCtx.translate(mapX(player.position.x),mapZ(player.position.z));mapCtx.rotate(-player.rotation.y+Math.PI);mapCtx.fillStyle='#fff';mapCtx.strokeStyle='#263e30';mapCtx.lineWidth=2;mapCtx.beginPath();mapCtx.moveTo(0,-9);mapCtx.lineTo(6,7);mapCtx.lineTo(0,4);mapCtx.lineTo(-6,7);mapCtx.closePath();mapCtx.fill();mapCtx.stroke();mapCtx.restore()}
 mapToggle.onclick=()=>{mapCanvas.hidden=!mapCanvas.hidden;mapToggle.setAttribute('aria-expanded',String(!mapCanvas.hidden));nextMap=0;drawMap(performance.now()*.001)};
+function nearestResident(){let best=-1,d=3.5;talkers.forEach((v,i)=>{if(!v.g.visible)return;let dist=Math.hypot(player.position.x-v.g.position.x,player.position.z-v.g.position.z);if(dist<d){best=i;d=dist}});return best}
 function nearestSeat(){let best=null,d=2.4;for(const s of seats){let dist=Math.hypot(player.position.x-s.x,player.position.z-(s.z+.65));if(dist<d){d=dist;best=s}}return best}
 function poseSeated(time){let h=playerHuman;h.weight=0;h.rig.position.y=Math.sin(time*2)*.008;h.torso.rotation.set(.035,0,0);for(let L of h.legs){L.hip.rotation.x=-Math.PI/2;L.knee.rotation.x=Math.PI/2;L.foot.rotation.x=0}for(let A of h.arms){A.shoulder.rotation.x=-.35;A.shoulder.rotation.z=A.side*.07;A.elbow.rotation.x=-.60}h.head.rotation.y=Math.sin(time*.6)*.10;if(h.cape)h.cape.rotation.x=.12}
 function interact(){if(dialogOpen){talk();return}if(seated){let s=seated;seated=null;player.position.set(s.x,groundY(s.x,s.z+1.15)+.015,s.z+1.15);vx=vz=0;resetInputs();return}let s=nearestSeat();if(s){seated=s;player.position.set(s.x,s.y-.83,s.z+.04);player.rotation.y=0;vx=vz=0;resetInputs();return}talk()}
-function talk(){let dist=Math.hypot(player.position.x+5,player.position.z+27),spring=Math.hypot(player.position.x,player.position.z+30);if(dialogOpen){dialog.style.display='none';dialogOpen=false;return}if(dist<5){dialog.innerHTML='<b>Guardian of the Spring</b><p>Welcome, traveler. Azadia’s magic grows from the love its people give the land. But lately, the spring has grown quiet. Will you listen?</p><small>Tap Speak to close</small>';dialog.style.display='block';dialogOpen=true;document.getElementById('quest').textContent='Quest complete: You met the Guardian ✨';done=true}else if(spring<6){dialog.innerHTML='<b>The Whispering Spring</b><p>The water glows with ancient magic. A guardian stands nearby, waiting to speak with you.</p>';dialog.style.display='block';dialogOpen=true}else{dialog.innerHTML='<b>Explore Azadia</b><p>Follow the path toward the glowing spring. Look for the guardian beside it.</p>';dialog.style.display='block';dialogOpen=true}}action.onclick=interact;
+function talk(){let dist=Math.hypot(player.position.x+5,player.position.z+27),spring=Math.hypot(player.position.x,player.position.z+30);if(dialogOpen){dialog.style.display='none';dialogOpen=false;return}if(dist<5){dialog.innerHTML='<b>Guardian of the Spring</b><p>Welcome, traveler. Azadia’s magic grows from the love its people give the land. But lately, the spring has grown quiet. Will you listen?</p><small>Tap Speak to close</small>';dialog.style.display='block';dialogOpen=true;document.getElementById('quest').textContent='Quest complete: You met the Guardian ✨';done=true}else if(spring<6){dialog.innerHTML='<b>The Whispering Spring</b><p>The water glows with ancient magic. A guardian stands nearby, waiting to speak with you.</p>';dialog.style.display='block';dialogOpen=true}else{const i=nearestResident();if(i>=0){dialog.innerHTML='<b>'+residentNames[i]+'</b><p>'+chatter[i].join(' ')+'</p><small>Tap Close to continue exploring</small>'}else{dialog.innerHTML='<b>Explore Azadia</b><p>Follow the path toward the glowing spring, or head west from the village to Darra’s Peace.</p>'}dialog.style.display='block';dialogOpen=true}}action.onclick=interact;
  // Gentle procedural soundscape, no downloads or paid audio. Opt-in to comply with mobile autoplay.
  const soundButton=document.getElementById('sound'),volume=document.getElementById('volume');volume.oninput=()=>{if(audio&&soundOn)audio.master.gain.setTargetAtTime(Number(volume.value)/100,audio.ctx.currentTime,.12)};let audio=null,soundOn=false,nextBird=0,stepTravel=0;
  function initAudio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('Web Audio unsupported');const ctx=new AC(),master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);let buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),arr=buffer.getChannelData(0);let lastNoise=0;for(let i=0;i<arr.length;i++){lastNoise=.96*lastNoise+.14*(Math.random()*2-1);lastNoise=Math.max(-1,Math.min(1,lastNoise));arr[i]=lastNoise*.65}
@@ -493,16 +626,16 @@ function talk(){let dist=Math.hypot(player.position.x+5,player.position.z+27),sp
  soundButton.onclick=async()=>{try{if(!audio)audio=initAudio();if(!soundOn){await audio.ctx.resume();soundOn=true;audio.master.gain.setTargetAtTime(Number(volume.value)/100,audio.ctx.currentTime,.12);volume.hidden=false;soundButton.textContent='Sound: On'}else{soundOn=false;volume.hidden=true;audio.master.gain.setTargetAtTime(0,audio.ctx.currentTime,.08);soundButton.textContent='Sound: Off'}soundButton.setAttribute('aria-pressed',String(soundOn))}catch(e){soundButton.textContent='Sound unavailable';soundOn=false}};
  function chirp(){let ctx=audio.ctx;for(let i=0;i<3;i++){let t=ctx.currentTime+i*.12,o=ctx.createOscillator(),g=ctx.createGain();o.type='sine';o.frequency.setValueAtTime(1700+Math.random()*500,t);o.frequency.exponentialRampToValueAtTime(2500+Math.random()*500,t+.065);o.frequency.exponentialRampToValueAtTime(1500,t+.13);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.035,t+.025);g.gain.exponentialRampToValueAtTime(.001,t+.13);o.connect(g);g.connect(audio.master);o.start(t);o.stop(t+.14)}}
  function footstep(){let ctx=audio.ctx,o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type='triangle';o.frequency.setValueAtTime(85+Math.random()*20,t);o.frequency.exponentialRampToValueAtTime(38,t+.08);g.gain.setValueAtTime(.023,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g);g.connect(audio.master);o.start();o.stop(t+.10)}
- function soundTick(sec,dt,moving){if(!soundOn||!audio||audio.ctx.state!=='running'||document.hidden)return;let d=Math.min(Math.hypot(player.position.x,player.position.z-32),Math.hypot(player.position.x,player.position.z+30),Math.max(0,Math.hypot(player.position.x-65,player.position.z+17)-12));let t=audio.ctx.currentTime;audio.wind.gain.setTargetAtTime(.14+.04*Math.sin(sec*.28),t,.25);audio.waterGain.gain.setTargetAtTime(.24*Math.max(0,1-d/17)**2,t,.22);if(sec>nextBird){chirp();nextBird=sec+5+Math.random()*12}stepTravel+=moving*dt;if(stepTravel>.86){footstep();stepTravel=0}}
+ function soundTick(sec,dt,moving){if(!soundOn||!audio||audio.ctx.state!=='running'||document.hidden)return;let d=Math.min(Math.hypot(player.position.x-peaceX,player.position.z-peacePoolZ),Math.hypot(player.position.x,player.position.z-32),Math.hypot(player.position.x,player.position.z+30),Math.max(0,Math.hypot(player.position.x-65,player.position.z+17)-12));let t=audio.ctx.currentTime;audio.wind.gain.setTargetAtTime(.14+.04*Math.sin(sec*.28),t,.25);audio.waterGain.gain.setTargetAtTime(.24*Math.max(0,1-d/17)**2,t,.22);if(sec>nextBird){chirp();nextBird=sec+5+Math.random()*12}stepTravel+=moving*dt;if(stepTravel>.86){footstep();stepTravel=0}}
  document.addEventListener('visibilitychange',()=>{if(audio){if(document.hidden)audio.ctx.suspend().catch(()=>{});else if(soundOn)audio.ctx.resume().catch(()=>{})}});
  document.getElementById('begin').onclick=()=>{document.getElementById('start').remove()};camera.position.set(0,4.1,23.5);const camGoal=new THREE.Vector3();let last=performance.now(),vx=0,vz=0,phase=0;function clear(x,z){return !obstacles.some(([a,b,w,h])=>Math.abs(x-a)<w&&Math.abs(z-b)<h)&&Math.hypot(x,z+30)>4.5&&((x-65)/17)**2+((z+17)/12)**2>1.04;}function loop(t){requestAnimationFrame(loop);let dt=Math.min((t-last)/1000,.04);last=t;let x=joyX+(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),z=-joyY+(keys.w||keys.arrowup?1:0)-(keys.s||keys.arrowdown?1:0),l=Math.hypot(x,z);let speed=l>.12?(keys.shift||l>.88?6:4.3):0;let norm=Math.max(1,l);let tx=(x*Math.cos(yaw)-z*Math.sin(yaw))/norm*speed,tz=(-x*Math.sin(yaw)-z*Math.cos(yaw))/norm*speed;let blend=1-Math.exp(-dt*14);vx+=(tx-vx)*blend;vz+=(tz-vz)*blend;let oldX=player.position.x,oldZ=player.position.z;let nx=THREE.MathUtils.clamp(player.position.x+vx*dt,-105,105),nz=THREE.MathUtils.clamp(player.position.z+vz*dt,-105,105);if(!seated){if(clear(nx,player.position.z))player.position.x=nx;if(clear(player.position.x,nz))player.position.z=nz;player.position.y=groundY(player.position.x,player.position.z)+.015;}else{vx=vz=0;}let dx=player.position.x-oldX,dz=player.position.z-oldZ,moving=dt>0?Math.hypot(dx,dz)/dt:0;if(moving>.15){let target=Math.atan2(dx,dz);let delta=Math.atan2(Math.sin(target-player.rotation.y),Math.cos(target-player.rotation.y));player.rotation.y+=delta*blend;}if(seated)poseSeated(t*.001);else animateHuman(playerHuman,moving,dt,t*.001);let actionLabel=dialogOpen?'Close':seated?'Stand':nearestSeat()?'Sit':'Speak';if(action.textContent!==actionLabel)action.textContent=actionLabel;
 ripples.forEach((r,i)=>{let p=(t*.00035+i/4)%1;r.scale.setScalar(.3+p*3);r.material.opacity=(1-p)*.35;});crystal.rotation.y+=dt;crystal.position.y=1.65+Math.sin(t*.002)*.16;sparks.rotation.y=0;for(let i=0;i<90;i++){mp[i*3+1]+=(.12+(i%5)*.04)*dt;if(mp[i*3+1]>4)mp[i*3+1]=.55;}motes.attributes.position.needsUpdate=true;let sec=t*.001;soundTick(sec,dt,moving);for(let i=0;i<54;i++){let a=(i%9)/9*Math.PI*2,p=(sec*.85+Math.floor(i/9)/6)%1;let r=.16+p*1.12;dummy.position.set(Math.cos(a)*r,fountainY+1.65+.40*Math.sin(p*Math.PI)-1.30*p*p,32+Math.sin(a)*r);dummy.rotation.set(0,0,0);dummy.scale.set(.75,1.6,.75);dummy.updateMatrix();fountainDrops.setMatrixAt(i,dummy.matrix)}fountainDrops.instanceMatrix.needsUpdate=true;skyMat.uniforms.clock.value=sec;waterTex.offset.set((sec*.012)%1,(sec*.006)%1);for(let i=0;i<44;i++){let [x,z,w,p]=glintData[i];dummy.position.set(x+.25*Math.sin(sec*.45+p),.054,z);dummy.rotation.set(-Math.PI/2,0,.15*Math.sin(p));dummy.scale.set(w*(.7+.3*Math.sin(sec+p)),.09,1);dummy.updateMatrix();glints.setMatrixAt(i,dummy.matrix)}glints.instanceMatrix.needsUpdate=true;
-for(let v of villagers){let a=sec*v.s;let x=v.x+Math.cos(a)*v.rx,z=v.z+Math.sin(a)*v.rz;v.g.position.set(x,groundY(x,z),z);v.g.rotation.y=Math.atan2(-Math.sin(a)*v.rx,Math.cos(a)*v.rz);animateHuman(v,Math.hypot(Math.sin(a)*v.rx*v.s,Math.cos(a)*v.rz*v.s),dt,sec+v.x)}
-for(let i=0;i<merchants.length;i++)animateHuman(merchants[i],0,dt,sec+i*2);let gx=player.position.x+5,gz=player.position.z+27;if(Math.hypot(gx,gz)<12){let target=Math.atan2(gx,gz),diff=Math.atan2(Math.sin(target-guardianHuman.g.rotation.y),Math.cos(target-guardianHuman.g.rotation.y));guardianHuman.g.rotation.y+=diff*(1-Math.exp(-dt*3));}animateHuman(guardianHuman,0,dt,sec);
+for(let v of villagers){let a=sec*v.s;let x=v.x+Math.cos(a)*v.rx,z=v.z+Math.sin(a)*v.rz;v.g.position.set(x,groundY(x,z),z);v.g.visible=Math.hypot(x-player.position.x,z-player.position.z)<52;if(v.s)v.g.rotation.y=Math.atan2(-Math.sin(a)*v.rx,Math.cos(a)*v.rz);else v.g.rotation.y=.65;if(v.g.visible)animateHuman(v,Math.hypot(Math.sin(a)*v.rx*v.s,Math.cos(a)*v.rz*v.s),dt,sec+v.x)}
+for(let i=0;i<merchants.length;i++){const m=merchants[i];m.g.visible=m.g.position.distanceToSquared(player.position)<52*52;if(m.g.visible)animateHuman(m,0,dt,sec+i*2)}let gx=player.position.x+5,gz=player.position.z+27;if(Math.hypot(gx,gz)<12){let target=Math.atan2(gx,gz),diff=Math.atan2(Math.sin(target-guardianHuman.g.rotation.y),Math.cos(target-guardianHuman.g.rotation.y));guardianHuman.g.rotation.y+=diff*(1-Math.exp(-dt*3));}animateHuman(guardianHuman,0,dt,sec);
 for(let s of sheep){let a=sec*.13+s.phase,x=s.x+Math.cos(a)*1.1,z=s.z+Math.sin(a)*.8;s.g.position.set(x,groundY(x,z),z);s.g.rotation.y=Math.atan2(-Math.sin(a)*1.1,Math.cos(a)*.8);s.head.position.y=.57+.15*Math.sin(sec*.8+s.phase)}
 for(let b of birds){let a=sec*.17+b.phase;b.g.position.set(Math.cos(a)*31,12+Math.sin(a*2+b.phase)*2,Math.sin(a)*31-10);b.g.rotation.y=Math.atan2(-Math.sin(a),Math.cos(a));b.wings.forEach((w,i)=>w.rotation.z=Math.sin(sec*8+b.phase)*(i?1:-1)*.55)}
-const px=player.position.x,pz=player.position.z,py=player.position.y;let region=Math.hypot(px,pz+30)<10?'The Whispering Spring':Math.hypot(px,pz-32)<11?'Market Square':Math.hypot(px-65,pz+17)<25?'Eastern Lake':Math.hypot(px+72,pz-68)<18?'Western Ruins':Math.hypot(px+57,pz+55)<17?'Northern Lookout':Math.hypot(px-28,pz-10)<15?'Shepherd’s Meadow':Math.hypot(px,pz)<38?'Spring Village':'The Valley Woodlands';if(document.getElementById('region').textContent!==region)document.getElementById('region').textContent=region;
-let distance=6.5*Math.cos(pitch);for(let d=.6;d<distance;d+=.25){let cx=px+Math.sin(yaw)*d,cz=pz+Math.cos(yaw)*d;if(houseSites.some(([x,z])=>Math.abs(cx-x)<3.15&&Math.abs(cz-z)<3.1)){distance=Math.max(.5,d-.45);break}}camGoal.set(px+Math.sin(yaw)*distance,Math.max(py+1.65+distance*Math.tan(pitch),groundY(px+Math.sin(yaw)*distance,pz+Math.cos(yaw)*distance)+.8),pz+Math.cos(yaw)*distance);camera.position.lerp(camGoal,1-Math.exp(-dt*(distance<3?24:9)));camera.lookAt(px,py+1.45,pz);camera.updateMatrixWorld();sky.position.copy(camera.position);gardenFlight(sec);lakeLife(sec);updateSpeech(sec);drawMap(sec);updateWoodland();renderer.render(scene,camera)}requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const px=player.position.x,pz=player.position.z,py=player.position.y;let region=Math.hypot(px-peaceX,pz-peaceZ)<16?'Darra’s Peace':Math.hypot(px,pz+30)<10?'The Whispering Spring':Math.hypot(px,pz-32)<11?'Market Square':Math.hypot(px-65,pz+17)<25?'Eastern Lake':Math.hypot(px+72,pz-68)<18?'Western Ruins':Math.hypot(px+57,pz+55)<17?'Northern Lookout':Math.hypot(px-28,pz-10)<15?'Shepherd’s Meadow':Math.hypot(px,pz)<38?'Spring Village':'The Valley Woodlands';if(document.getElementById('region').textContent!==region)document.getElementById('region').textContent=region;
+let distance=6.5*Math.cos(pitch);for(let d=.6;d<distance;d+=.25){let cx=px+Math.sin(yaw)*d,cz=pz+Math.cos(yaw)*d;if(houseSites.some(([x,z])=>Math.abs(cx-x)<3.15&&Math.abs(cz-z)<3.1)||(Math.hypot(px-peaceX,pz+23)>4.4&&Math.hypot(cx-peaceX,cz+23)<4.3)){distance=Math.max(.5,d-.45);break}}camGoal.set(px+Math.sin(yaw)*distance,Math.max(py+1.65+distance*Math.tan(pitch),groundY(px+Math.sin(yaw)*distance,pz+Math.cos(yaw)*distance)+.8),pz+Math.cos(yaw)*distance);camera.position.lerp(camGoal,1-Math.exp(-dt*(distance<3?24:9)));camera.lookAt(px,py+1.45,pz);camera.updateMatrixWorld();sky.position.copy(camera.position);gardenFlight(sec);lakeLife(sec);animatePeaceWater(sec);updateSpeech(sec);drawMap(sec);updateWoodland();renderer.render(scene,camera)}requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 clearTimeout(window.azBootTimer);document.getElementById('begin').disabled=false;document.getElementById('begin').textContent='Enter Azadia';document.getElementById('bootStatus').textContent='';
 }catch(error){clearTimeout(window.azBootTimer);console.error(error);window.azBootFail('Azadia could not start. Check your connection and whether your browser supports WebGL 2, then retry.');}
 </script></body></html>

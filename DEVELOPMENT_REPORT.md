@@ -1,6 +1,23 @@
 # Azadia Development Report
 
-## Latest review · 19 December 2026 · v0.15 “Blossom Pavilion”
+## Latest review · 20 December 2026 · v0.15.1 “Blossom Pavilion”
+
+At today’s live check, the [deployed HTML](https://rkmfc.github.io/Azadia/) matched [game commit `991e195`](https://github.com/RKMfC/Azadia/blob/991e1959cb2370d87af9ee0b1327c3ad3dd10cf3/index.html) byte-for-byte. Current `main` has the same game blob `e3297c0`. Module syntax passed; phone play remains unverified.
+
+### Next visible patch · One courtyard-facing cottage
+
+Start with the existing tall cottage at **(−25, −18), house index 7**, in Darra’s Peace. On the courtyard-facing **+z** side, replace the open balcony rail with a shallow covered timber bay and a narrow lattice. Reuse the floor, braces and timber; a short slate hood can make the projection readable at walking distance. Keep the new front within `z + 3.10` (the existing footprint) and add the pieces before the terrain-height transform and static batching. No imported assets, interiors or new collision system. **Small fallback:** add only the lattice to this balcony. Compare the same courtyard view before and after, then walk past both ends to check the camera. [House builder](https://github.com/RKMfC/Azadia/blob/991e1959cb2370d87af9ee0b1327c3ad3dd10cf3/index.html#L161-L198) · [INTACH’s Kashmiri balcony and lattice reference](https://youngintach.org/files/architectural_monuments26.pdf#page=1) (visual reference only).
+
+### AZ-04 · Centre improved; one near-post case still needs playtesting
+
+- **Centre:** the developer’s software-WebGL test reports the player visible head to feet at the old maximum-pitch repro. Independent isolated execution of the updated functions produced a 2.75-unit horizontal boom and camera height about 2.03 units above the base for an elevated centre goal. The walking surface rises 0.18 units at centre to meet the slab.
+- **East post:** at **(−28.473, −21.718)**, just outside the post’s player collider, point the camera toward **−x** (yaw `−π/2`) at low pitch. The isolated function reduced the horizontal boom to **0.05 units**. This is a source-level edge case, not a visually confirmed failure. Walk past the post while orbiting, then go through the arch and sit/stand. **Pass:** no abrupt snap, snag or floor dip; the player remains readable or fades predictably. If disruptive, test a nearby clear camera angle or fade the obstructing post briefly instead of forcing a minimum boom through it. [Floor and camera functions](https://github.com/RKMfC/Azadia/blob/991e1959cb2370d87af9ee0b1327c3ad3dd10cf3/index.html#L376-L404)
+
+Keep the cottage-eaves, portrait/landscape movement and phone frame-time checks open. The near-post case need not block the small visual patch unless it disrupts actual play.
+
+---
+
+## Previous review · 19 December 2026 · v0.15 “Blossom Pavilion”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `301bb60`](https://github.com/RKMfC/Azadia/blob/301bb6098bd7108a9cdd833f0468fd14661d6dcd/index.html) and the `main` game blob `e04250d` byte-for-byte. The module passed a syntax check. Reviewed the v0.14 hamlet as included in v0.15. The checks below are source-level; the developer's software-WebGL views used a test camera. Real phone traversal and frame times remain unverified.
 

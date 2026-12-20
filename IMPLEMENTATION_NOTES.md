@@ -64,3 +64,7 @@ Local Chromium software WebGL, Three r170, Balanced 600×300. Test-only camera o
 ## 19 December 2026 · v0.15 Blossom Pavilion
 Game 301bb6098bd7108a9cdd833f0468fd14661d6dcd. Extends v0.14 Darra’s Peace with original seeded rose geometry around eight arches and 36 instanced petals. Two batches, no external assets or dependencies. Camera distance gates at 80 units for roses and 32 for petal animation. No collision changes.
 Local Chromium software WebGL, Three r170, 680×360. Entered village, checked petals inactive at spawn and active with test camera at (-32,2,-14). Inspected pavilion screenshot, central arch visually clear. No observed JS errors. Verified committed game content. QA check visibility transitions, walk around the bench through all entrances and profile on phones. No physical device or deployment verification.
+
+## 20 December 2026 · v0.15.1 Blossom Pavilion · AZ-04
+991e1959cb2370d87af9ee0b1327c3ad3dd10cf3. Lower and shorten camera inside, check smoothed sightline against posts and exterior roof, follow octagonal slab height. Original code, no external assets.
+Local Chromium software WebGL 640×330, Three r170. Harness sampled 360 centre yaw directions with elevated goals, maximum corrected height 2.037 above base, minimum endpoint to post centre 0.60. Floor offset 0.18. Rendered player at (-32,-23), yaw 0, pitch 0.9 visible head to feet. Game blob verified. QA needed at arches, seated transitions, cottage eaves and on phones. Near posts camera may pull very close. Deployment unverified.

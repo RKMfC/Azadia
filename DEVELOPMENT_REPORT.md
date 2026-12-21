@@ -1,6 +1,22 @@
 # Azadia Development Report
 
-## Latest review · 20 December 2026 · v0.15.1 “Blossom Pavilion”
+## Latest review · 21 December 2026 · v0.17 “Eastern Lake Shikara”
+
+The [live build](https://rkmfc.github.io/Azadia/) matched [game commit `493b9b9`](https://github.com/RKMfC/Azadia/blob/493b9b9cfbcd5f2039249e75d5b0bfafd92e51c6/index.html) byte-for-byte (blob `6f2aa76`); both scripts passed syntax checks. The live startup screen showed v0.17. In cloud Chrome, Three.js loaded but WebGL context creation failed with graphics disabled; Retry returned to the same readable error. This verifies the error path in that environment, not a new game regression or a successful handset launch.
+
+### Next playable patch · Give the eastern shore one thing to discover
+
+The [market-to-lake trail](https://github.com/RKMfC/Azadia/blob/493b9b9cfbcd5f2039249e75d5b0bfafd92e51c6/index.html#L276-L278) ends at (65, −5), inside the no-walking ellipse: its normalized value is 1.00 versus the required >1.04. Put one **Look** point near (63, −4), where the lake test is 1.19. Check the actual approach and sightline before fixing the position. Reuse the [action button and dialogue](https://github.com/RKMfC/Azadia/blob/493b9b9cfbcd5f2039249e75d5b0bfafd92e51c6/index.html#L772-L787); keep Close, Stand, Sit and nearby conversation ahead of Look. Show one line about the boat without adding boarding, camera control or quest state. **Pass:** walk there from the market without touching water, find Look only near the point, see the boat from the normal camera, and tap Close to resume walking. **Smaller fallback:** draw the existing trail on the cached minimap with an endpoint short of the water. [Current minimap](https://github.com/RKMfC/Azadia/blob/493b9b9cfbcd5f2039249e75d5b0bfafd92e51c6/index.html#L762-L770)
+
+### Review results and priorities
+
+- **v0.16 cottage: previous visual brief implemented.** The [courtyard-facing hood and timber lattice](https://github.com/RKMfC/Azadia/blob/493b9b9cfbcd5f2039249e75d5b0bfafd92e51c6/index.html#L193-L210) are on cottage index 7, anchored and batched with the rest of the facade. The rotated hood extends about +3.06 scene units, inside the +3.10 movement footprint on that side. That does not clear the camera: walk past both ends at high pitch, then check lattice readability at walking distance. Keep the existing AZ-04 pavilion near-post check open.
+- **v0.17 boat: no overlap fix indicated by the source checks.** Isolated execution of [the boat builder](https://github.com/RKMfC/Azadia/blob/493b9b9cfbcd5f2039249e75d5b0bfafd92e51c6/index.html#L338-L391) counted one mesh and 748 triangles, with no extra texture download. The horizontal check against seeded lily centres and reed roots found no approximate hull overlap in the sampled yaw range. The rocking update stops past 75 units from the camera and resumes at the current time phase; do not tune it unless a visible jump is reproduced. Walk the real shore around (54, −6), (56, −6) and (63, −4); orbit from the normal third-person view in portrait and landscape. Check hull waterline, canopy silhouette and whether a near-shore rock hides the boat. Developer test-camera views are not a substitute.
+- **Mobile QA remains open.** First verify cold launch, two-finger movement/look and camera clearance on a physical phone. For any performance tweak, keep the same device, Balanced quality and market-to-lake route; compare median and p95 frame times across three warmed runs. No new asset dependency is needed for the shore patch.
+
+---
+
+## Previous review · 20 December 2026 · v0.15.1 “Blossom Pavilion”
 
 At today’s live check, the [deployed HTML](https://rkmfc.github.io/Azadia/) matched [game commit `991e195`](https://github.com/RKMfC/Azadia/blob/991e1959cb2370d87af9ee0b1327c3ad3dd10cf3/index.html) byte-for-byte. Current `main` has the same game blob `e3297c0`. Module syntax passed; phone play remains unverified.
 

@@ -1,6 +1,25 @@
 # Azadia Development Report
 
-## Latest review · 21 December 2026 · v0.17 “Eastern Lake Shikara”
+## Latest review · 22 December 2026 · v0.20 “Lakeside Waymarker”
+
+The [deployed HTML](https://rkmfc.github.io/Azadia/) matched [game commit `3e3bab3`](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html) byte-for-byte (blob `90cbe4a`); both scripts passed syntax checks. Reviewed v0.18–v0.20 together. These interaction and surface tests ran against source functions, not a rendered phone session.
+
+### Next small playable patch · Make Northern Lookout a usable destination
+
+1. **Fix the platform surface if the visual repro confirms it (AZ-06).** The [lookout platform](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html#L469-L474) has top height 3.198 at (−57, −55). The current walking origin is 2.863, or **0.335 units below** its top; after using Stand at (−57, −56.65), the difference is **0.346**. Near the east/west edges the difference approaches 0.40. The [walking-height helper](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html#L523-L529) handles the pavilion but not the lookout, and [Stand](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html#L852) uses bare ground. Walk up via the trail, then cross the platform in both directions and sit/stand. If feet sink or the transition is abrupt, extend the existing walking-height helper for the lookout (plateau at `lookoutY+.35`, short edge blend to surrounding terrain, keep pavilion behavior); use that helper on Stand as well. Check visually that the bench still fits its surface and character pose. **Pass:** feet remain on the stone and the approach and exit feel smooth without changing other terrain.
+2. **Small visible improvement:** draw the existing northern route from (0, −35) through (0, −55), (−24, −56), (−43, −55) to (−56, −55) on the [cached map](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html#L838-L846). Keep the spring's blocked pool out of the indicated walking route; don't imply a straight crossing. Check a normal walk from the village to the lookout and back. No new content system or downloaded assets required. The map line alone is a useful fallback if platform work needs a longer test.
+
+### Eastern Lake recommendations: implemented, awaiting handset play
+
+- **Trail and Look (v0.18):** trail ends at (63, −2.5), 1.5 units from Look; centre (63, −4) passes the lake exclusion test (1.187 > 1.04). Executed the actual [Look/interaction functions](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html#L848-L853) in isolation: Look opened the shikara dialogue, Close stayed stable when the walker approached, then Speak appeared after closing and Look returned when the walker moved away. The walker passes within conversation radius during about 14% of its 26.18-second loop (closest 3.12 units). This is intentional priority, not a regression. Test one full loop in normal play, including leaving the Look radius.
+- **Duck family (v0.19):** [two instanced batches](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html#L393-L440), four ducks and four wakes, eight matrix writes per active frame; skip them beyond 45 camera units. Observe the approach and departure from the lake in Balanced quality. Only change the distance gate if movement or visibility pops are actually distracting. No phone performance claim.
+- **Waymarker (v0.20):** the [timber sign](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html#L443-L465) faces +z on the dry-land approach. Its 256×96 canvas is generated locally. Check lettering at normal walking zoom in portrait, pass both post ends and orbit toward the lake. The lookout is now the better next destination than stacking more lake features.
+
+Keep AZ-04 courtyard/pavilion camera checks and cold launch/two-finger controls on an actual phone open. Capture warmed median and p95 frame times before introducing heavier scenery. No new external asset needed for this patch.
+
+---
+
+## Previous review · 21 December 2026 · v0.17 “Eastern Lake Shikara”
 
 The [live build](https://rkmfc.github.io/Azadia/) matched [game commit `493b9b9`](https://github.com/RKMfC/Azadia/blob/493b9b9cfbcd5f2039249e75d5b0bfafd92e51c6/index.html) byte-for-byte (blob `6f2aa76`); both scripts passed syntax checks. The live startup screen showed v0.17. In cloud Chrome, Three.js loaded but WebGL context creation failed with graphics disabled; Retry returned to the same readable error. This verifies the error path in that environment, not a new game regression or a successful handset launch.
 

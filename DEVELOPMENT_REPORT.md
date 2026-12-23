@@ -1,6 +1,23 @@
 # Azadia Development Report
 
-## Latest review · 22 December 2026 · v0.20 “Lakeside Waymarker”
+## Latest review · 23 December 2026 · v0.21 “Northern Lookout”
+
+[Deployed HTML](https://rkmfc.github.io/Azadia/) matched [game commit `477bcf1`](https://github.com/RKMfC/Azadia/blob/477bcf149c06201a620bd10825c6d981ec668e26/index.html) byte-for-byte (blob `e256c0b`); both scripts passed syntax checks. First cache-busted request returned 503; the ordinary URL subsequently returned matching HTML. This alone does not establish a general outage. Tests below execute the source functions independently, not physical handset play.
+
+### AZ-06 · Interior and Stand fixed in source; check the rim in play
+
+- The [raised bench and deck](https://github.com/RKMfC/Azadia/blob/477bcf149c06201a620bd10825c6d981ec668e26/index.html#L469-L476) now use the same deck datum, and [walkingHeight](https://github.com/RKMfC/Azadia/blob/477bcf149c06201a620bd10825c6d981ec668e26/index.html#L525-L533) accounts for the lookout. Exact-function execution gives a top of 3.198 and player origin 3.213 at centre, and at the Stand point (−57, −56.65). Actual isolated [Sit/Stand handler](https://github.com/RKMfC/Azadia/blob/477bcf149c06201a620bd10825c6d981ec668e26/index.html#L855-L857) selected the bench, reset both velocity axes on each interaction, and returned to the intended deck height. The previous 0.335/0.346-unit penetration is resolved in these source tests.
+- **Remaining edge check:** along the eastern approach (z = −55), at radius 4.45, the walking origin is 3.052 while terrain is 2.763. This is about **0.29 above bare terrain**, outside the cylinder's largest radius of 4.4. At radius 4.95, the origin is back to terrain +0.015. The smoothing is intentional, but the intervening band has no matching visible ramp. Walk slowly across it and look at the feet in profile. If the player visibly floats, add a low stone/earth apron whose profile follows the existing transition, or align the height blend with a revised visible rim. Don't undo the interior fix. Check entry/exit from two sides plus Sit/Stand and orbit. Pass: no obvious hovering, sinking or step snap.
+
+### Next small playable patch · Connect the northern route visibly
+
+The [cached minimap](https://github.com/RKMfC/Azadia/blob/477bcf149c06201a620bd10825c6d981ec668e26/index.html#L843-L851) now correctly shares `lookoutTrail`; it leaves a gap from (0, −25) to (0, −35) rather than drawing a false path through the spring's 4.5-unit no-walking radius. For the next visible improvement, walk this route from Spring Village as a first-time player. If the approach is unclear, add a small original timber direction sign or short dry side trail around the spring, using the existing trail and waymarker materials. Check the actual obstacle clearance and both travel directions before drawing a matching map segment. **Smaller fallback:** one dry-side marker only, no new system. Once the route is readable, the existing lookout can support a pleasant scenic rest without adding quests.
+
+Mobile cold launch, two-finger camera/movement, pavilion near-post camera and warmed frame-time checks remain open. Keep test scope small; no new asset download is required.
+
+---
+
+## Previous review · 22 December 2026 · v0.20 “Lakeside Waymarker”
 
 The [deployed HTML](https://rkmfc.github.io/Azadia/) matched [game commit `3e3bab3`](https://github.com/RKMfC/Azadia/blob/3e3bab3fd80e3897c4f5fb924ef305356e920c50/index.html) byte-for-byte (blob `90cbe4a`); both scripts passed syntax checks. Reviewed v0.18–v0.20 together. These interaction and surface tests ran against source functions, not a rendered phone session.
 

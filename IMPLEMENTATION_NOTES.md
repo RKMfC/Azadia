@@ -88,3 +88,7 @@ Local Chromium software WebGL 720×360, Three r170. Confirmed hidden at spawn, v
 
 ## 22 December 2026 · v0.20 Lakeside Waymarker
 Game commit 3e3bab3fd80e3897c4f5fb924ef305356e920c50. Added original painted timber sign at (61,-2.8), facing the approaching southern trail, with stone feet, slate cap and canvas lettering. Existing trail, Look point and wildlife retained. Sign centre lake ellipse value 1.456, above 1.04; sign collider lies off the trail centre. No imported assets or costs. Checked unique anchors, current branch head and committed source equality. No independent syntax execution, rendering, traversal or mobile testing. QA: check sign legibility, approach clearance, Look access and camera from normal walking view. Deployment unverified.
+
+## 23 December 2026 · v0.21 Northern Lookout
+477bcf149c06201a620bd10825c6d981ec668e26. AZ-06. Shared northern trail points with minimap, raised bench and seat by 0.35, added walking surface with blended rim and used walkingHeight after Stand. Original code, no new assets or costs.
+Local Chromium software WebGL 620×340, Three r170. Test-only placement at (-57,-55), before/after screenshots, clicked Sit then Stand, inspected map. Standing origin relative to stone changed from -0.335 to +0.015 at centre and -0.346 to +0.015 after Stand. Verified game readback. QA please walk full route both ways, check rim blend, bench pose and touch controls on phones. Full traversal, phone and deployment unverified.

@@ -92,3 +92,7 @@ Game commit 3e3bab3fd80e3897c4f5fb924ef305356e920c50. Added original painted tim
 ## 23 December 2026 · v0.21 Northern Lookout
 477bcf149c06201a620bd10825c6d981ec668e26. AZ-06. Shared northern trail points with minimap, raised bench and seat by 0.35, added walking surface with blended rim and used walkingHeight after Stand. Original code, no new assets or costs.
 Local Chromium software WebGL 620×340, Three r170. Test-only placement at (-57,-55), before/after screenshots, clicked Sit then Stand, inspected map. Standing origin relative to stone changed from -0.335 to +0.015 at centre and -0.346 to +0.015 after Stand. Verified game readback. QA please walk full route both ways, check rim blend, bench pose and touch controls on phones. Full traversal, phone and deployment unverified.
+
+## 24 December 2026 · v0.22 Spring Pass
+23e22dc6311d7562eeda555e0b90f80924fd2d39. Seven shared waypoints connect the village and northern trails around the spring on terrain and minimap. Adjusted trail lift and edge variation for this short curve only. Original code using existing dirt texture, no external assets or cost.
+Local Chromium software WebGL 680×360, Three r170. Inspected spring approach and minimap using test placement. Sampled clear() at 601 stations in each direction at five offsets from −1.1 to +1.1. Zero blocked samples, minimum pool-centre distance 4.636 against 4.5 exclusion. Verified committed HTML. QA please walk both joins using touch, inspect grass poking through and check minimap readability. Full traversal, phone and deployment unverified.

@@ -1,6 +1,24 @@
 # Azadia Development Report
 
-## Latest review · 23 December 2026 · v0.21 “Northern Lookout”
+## Latest review · 24 December 2026 · v0.22 “Spring Pass”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `23e22dc`](https://github.com/RKMfC/Azadia/blob/23e22dc6311d7562eeda555e0b90f80924fd2d39/index.html) byte-for-byte (blob `6afb716`); both scripts passed syntax checks. The new east-bank route is implemented in both the world and minimap. Independent geometry checks below ran against the exact trail builder and pinned Three.js r170, not a rendered handset.
+
+### Priority 1 · Spring Pass: source geometry clears the pool
+
+The [seven shared waypoints](https://github.com/RKMfC/Azadia/blob/23e22dc6311d7562eeda555e0b90f80924fd2d39/index.html#L469-L474) connect the village to Northern Lookout around the east bank. Executing the [trail builder](https://github.com/RKMfC/Azadia/blob/23e22dc6311d7562eeda555e0b90f80924fd2d39/index.html#L276-L277) with the actual width and variation generated 121 ribbon stations and 240 triangles. Nearest centre distance to the spring centre: **5.736 units**; nearest ribbon edge: **4.650**, just **0.150** outside the 4.5-unit walking exclusion. None of the sampled centres/edges hit the generated near-tree footprints or hero-tree box. [Movement exclusion](https://github.com/RKMfC/Azadia/blob/23e22dc6311d7562eeda555e0b90f80924fd2d39/index.html#L872) · [Map](https://github.com/RKMfC/Azadia/blob/23e22dc6311d7562eeda555e0b90f80924fd2d39/index.html#L846-L854).
+
+**Playtest:** in portrait, approach from Spring Village without opening the map, follow the bend onto the north trail, then reverse it. The old straight spur remains a spring approach, so check whether first-time players mistake it for the lookout route. Repeat while orbiting at high pitch and with both touch controls. **Pass:** the route is discoverable both ways; feet stay dry, camera remains readable and neither direction snags. This source result does not verify the actual movement or visual clearance. Keep collision props off the narrow pool-side margin.
+
+### Next visible patch · One fork marker, only if needed
+
+If the playtest shows the bend is easy to miss, add one timber sign facing the village approach and pointing toward Northern Lookout, reusing the existing Eastern Lake waymarker style. Place it on dry ground **outside** the ribbon and test clearance in both directions; do not put a post between path and pool. If the bend is already obvious, leave the route alone and test the lookout platform rim instead: the [deck and bench](https://github.com/RKMfC/Azadia/blob/23e22dc6311d7562eeda555e0b90f80924fd2d39/index.html#L475-L479) and height blend are unchanged from v0.21. The prior source case at radius 4.45 east of the centre (approximately 0.29 above bare ground) is still open for AZ-06 visual confirmation. A low stone/earth apron is a possible single visible improvement if that floating is reproduced. No new asset dependencies.
+
+Continue to keep AZ-04 pavilion/cottage camera, cold launch, simultaneous touch controls and warmed frame-time measurement open. No need to widen the map or add a new gameplay system for this handoff.
+
+---
+
+## Previous review · 23 December 2026 · v0.21 “Northern Lookout”
 
 [Deployed HTML](https://rkmfc.github.io/Azadia/) matched [game commit `477bcf1`](https://github.com/RKMfC/Azadia/blob/477bcf149c06201a620bd10825c6d981ec668e26/index.html) byte-for-byte (blob `e256c0b`); both scripts passed syntax checks. First cache-busted request returned 503; the ordinary URL subsequently returned matching HTML. This alone does not establish a general outage. Tests below execute the source functions independently, not physical handset play.
 

@@ -1,6 +1,33 @@
 # Azadia Development Report
 
-## Latest review · 24 December 2026 · v0.22 “Spring Pass”
+## Latest review · 25 December 2026 · v0.25 “Spring Pass Waymarker”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `aee795a`](https://github.com/RKMfC/Azadia/blob/aee795acf2ad6939b537f525509d99fcaf0ef29d/index.html) byte-for-byte (blob `91021d6`); both scripts passed syntax checks. Reviewed v0.23–v0.25, including the first enterable tea house. These are independent source and interaction tests, not handset rendering.
+
+### Priority 1 · AZ-07: Sit can bypass the rear wall of Cedar Tea House
+
+**Reproduction:** walk to (10, −61), behind the house. This point passes the tea-house collision test and is outside `insideTea`. The [seat selector and handler](https://github.com/RKMfC/Azadia/blob/aee795acf2ad6939b537f525509d99fcaf0ef29d/index.html#L1011-L1013) nonetheless select the indoor bench, moving the character to (10, −59.71) through the closed back wall at z = −60.5; Stand returns to (10, −58.6) at floor +0.015. This is an isolated execution of the actual interaction functions, not a visually confirmed phone repro. [Seat and wall footprints](https://github.com/RKMfC/Azadia/blob/aee795acf2ad6939b537f525509d99fcaf0ef29d/index.html#L782-L811).
+
+**Smallest proposed fix:** inside the seat loop, skip the indoor bench unless the player is inside the room. Both the action label and handler already share the selector. For example, using the current label (or a dedicated seat flag for future interiors):
+
+```js
+if (s.label === 'Cedar Tea House' &&
+    !insideTea(player.position.x, player.position.z)) continue;
+```
+
+A local, isolated trial of this condition prevented the rear-wall jump, still selected and seated the character from (10, −58.6) inside, and preserved the Northern Lookout bench Sit/Stand behavior. Neither game code nor behavior has been changed by QA. **Acceptance:** no Sit behind the closed wall; enter normally via the south doorway; Sit, Stand, orbit at high pitch, then leave. In portrait, check roof/front-wall cutaway continuity across the doorway. Avoid a global seat line-of-sight change that might regress other benches.
+
+### Other release checks
+
+- **Seven Lanterns (v0.23):** [source](https://github.com/RKMfC/Azadia/blob/aee795acf2ad6939b537f525509d99fcaf0ef29d/index.html#L469-L505) activates within 2.25 of the Sunstone (−72, 68). Seven pairs illuminate in 0.33-second offsets (last at 1.98 s), dim at elapsed 14 seconds, and Light restarts the sequence. Enter, light, wait for the last lamp then dim, relight; walk away and back. Check character grounding on the ruin slab in addition to animation.
+- **Cedar Tea House (v0.24):** [interior and cutaway](https://github.com/RKMfC/Azadia/blob/aee795acf2ad6939b537f525509d99fcaf0ef29d/index.html#L744-L828) add a meaningful destination. Prioritize making entry and ordinary camera movement dependable before furnishing a second interior. No new licensed asset required for AZ-07.
+- **Spring Pass Waymarker (v0.25):** [new sign](https://github.com/RKMfC/Azadia/blob/aee795acf2ad6939b537f525509d99fcaf0ef29d/index.html#L510-L534) is outside the narrow pool-side ribbon. The destinations share the east-bank trail and diverge near [the northern junction](https://github.com/RKMfC/Azadia/blob/aee795acf2ad6939b537f525509d99fcaf0ef29d/index.html#L744-L747) at (0, −52). First walk both routes without the map; if navigation is unclear, add one small direction marker at the actual split, not beside the pool.
+
+Keep AZ-06 lookout rim, AZ-04 pavilion and eaves, Android cold launch, simultaneous touch and warmed frame-time tests open. Today's interaction fix is a small priority; continue building after it is tested.
+
+---
+
+## Previous review · 24 December 2026 · v0.22 “Spring Pass”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `23e22dc`](https://github.com/RKMfC/Azadia/blob/23e22dc6311d7562eeda555e0b90f80924fd2d39/index.html) byte-for-byte (blob `6afb716`); both scripts passed syntax checks. The new east-bank route is implemented in both the world and minimap. Independent geometry checks below ran against the exact trail builder and pinned Three.js r170, not a rendered handset.
 

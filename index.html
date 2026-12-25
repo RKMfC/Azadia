@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Azadia: The Whispering Spring</title><style>html,body{margin:0;overflow:hidden;background:#101e25;color:white;font-family:system-ui}canvas{display:block;touch-action:none}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000}h1{font-size:21px;margin:0}#quest{font-size:13px;margin-top:4px}#joy{position:fixed;bottom:25px;left:25px;width:115px;height:115px;border:2px solid #ffffff77;border-radius:50%;background:#ffffff22;touch-action:none}#nub{position:absolute;left:39px;top:39px;width:37px;height:37px;border-radius:50%;background:#ffffff99}#action{position:fixed;bottom:50px;right:25px;border:1px solid #ffe7a0;background:#685332cc;color:white;border-radius:50%;height:75px;width:75px;font-weight:bold}#dialog{position:fixed;left:10%;right:10%;bottom:155px;background:#12222ee8;border:1px solid #dfc58a;border-radius:12px;padding:15px;display:none;max-width:480px;margin:auto}#hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11px;opacity:.8;pointer-events:none}#start{position:fixed;inset:0;background:linear-gradient(#102534dd,#14271af2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5}#region{font-size:12px;color:#f3dfb5;letter-spacing:1px;margin-top:6px}#quality{position:fixed;right:12px;top:12px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;z-index:2;font-size:12px}#sound{position:fixed;right:12px;top:48px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#speechBubble{position:fixed;z-index:2;pointer-events:none;max-width:170px;transform:translate(-50%,-100%);background:#fff3db;color:#41382e;padding:7px 11px;border-radius:12px;font-size:12px;text-align:center;box-shadow:0 2px 6px #0005;display:none}#speechBubble:after{content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff3db}#mapToggle{position:fixed;right:12px;top:84px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#volume{position:fixed;right:12px;top:120px;width:92px;z-index:2;accent-color:#d6ae5e}#valleyMap{position:fixed;right:12px;top:156px;width:min(180px,42vw);height:auto;aspect-ratio:1;background:#14271aeb;border:1px solid #d6ae5e;border-radius:9px;z-index:2;pointer-events:none}#valleyMap[hidden],#volume[hidden]{display:none}#start h2{font-size:38px;margin:0 0 8px;color:#f2d99b}#start button{padding:15px 30px;border:0;border-radius:12px;background:#d6ae5e;font-size:18px;font-weight:bold;margin-top:18px}</style></head><body><div id="start"><h2>AZADIA</h2><div>The Whispering Spring · v0.23 · Seven Lanterns</div><p>Explore a living valley: mountain village, Darra’s Peace garden hamlet, eastern lake, western ruins and northern lookout.<br>Find the glowing spring and speak to its guardian.</p><button id="begin" disabled>Loading Azadia…</button><small id="bootStatus" role="status" style="max-width:360px;margin-top:12px"></small><small style="margin-top:20px">Move with the left circle · Drag the world to look around</small></div><div id="hud"><h1>✦ AZADIA</h1><div id="quest">Quest: Find the Whispering Spring</div><div id="region">Spring Village</div></div><button id="quality">Quality: Balanced</button><button id="sound" aria-pressed="false">Sound: Off</button><button id="mapToggle" aria-expanded="false">Map</button><input id="volume" type="range" min="0" max="100" value="48" aria-label="Sound volume" hidden><canvas id="valleyMap" width="360" height="360" aria-label="Valley map showing your location and landmarks" hidden></canvas><div id="speechBubble"></div><div id="joy"><div id="nub"></div></div><button id="action">Speak</button><div id="dialog"></div><div id="hint">Explore beyond the village · Push joystick fully to run · Drag to look</div><script>window.azBootFail=function(message){const b=document.getElementById('begin');b.disabled=false;b.textContent='Retry';b.onclick=()=>location.reload();document.getElementById('bootStatus').textContent=message};window.azBootTimer=setTimeout(()=>window.azBootFail('Loading is taking longer than expected. Check your connection and retry.'),25000);</script><script type="module">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Azadia: The Whispering Spring</title><style>html,body{margin:0;overflow:hidden;background:#101e25;color:white;font-family:system-ui}canvas{display:block;touch-action:none}#hud{position:fixed;top:12px;left:12px;right:12px;pointer-events:none;text-shadow:0 2px 4px #000}h1{font-size:21px;margin:0}#quest{font-size:13px;margin-top:4px}#joy{position:fixed;bottom:25px;left:25px;width:115px;height:115px;border:2px solid #ffffff77;border-radius:50%;background:#ffffff22;touch-action:none}#nub{position:absolute;left:39px;top:39px;width:37px;height:37px;border-radius:50%;background:#ffffff99}#action{position:fixed;bottom:50px;right:25px;border:1px solid #ffe7a0;background:#685332cc;color:white;border-radius:50%;height:75px;width:75px;font-weight:bold}#dialog{position:fixed;left:10%;right:10%;bottom:155px;background:#12222ee8;border:1px solid #dfc58a;border-radius:12px;padding:15px;display:none;max-width:480px;margin:auto}#hint{position:fixed;bottom:8px;left:0;right:0;text-align:center;font-size:11px;opacity:.8;pointer-events:none}#start{position:fixed;inset:0;background:linear-gradient(#102534dd,#14271af2);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:5}#region{font-size:12px;color:#f3dfb5;letter-spacing:1px;margin-top:6px}#quality{position:fixed;right:12px;top:12px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;z-index:2;font-size:12px}#sound{position:fixed;right:12px;top:48px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#speechBubble{position:fixed;z-index:2;pointer-events:none;max-width:170px;transform:translate(-50%,-100%);background:#fff3db;color:#41382e;padding:7px 11px;border-radius:12px;font-size:12px;text-align:center;box-shadow:0 2px 6px #0005;display:none}#speechBubble:after{content:'';position:absolute;left:calc(50% - 5px);bottom:-6px;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid #fff3db}#mapToggle{position:fixed;right:12px;top:84px;background:#172a2cb8;border:1px solid #b9c6b6;border-radius:7px;color:white;padding:7px;font-size:12px;z-index:2}#volume{position:fixed;right:12px;top:120px;width:92px;z-index:2;accent-color:#d6ae5e}#valleyMap{position:fixed;right:12px;top:156px;width:min(180px,42vw);height:auto;aspect-ratio:1;background:#14271aeb;border:1px solid #d6ae5e;border-radius:9px;z-index:2;pointer-events:none}#valleyMap[hidden],#volume[hidden]{display:none}#start h2{font-size:38px;margin:0 0 8px;color:#f2d99b}#start button{padding:15px 30px;border:0;border-radius:12px;background:#d6ae5e;font-size:18px;font-weight:bold;margin-top:18px}</style></head><body><div id="start"><h2>AZADIA</h2><div>The Whispering Spring · v0.24 · Cedar Tea House</div><p>Explore a living valley: mountain village, Darra’s Peace garden hamlet, eastern lake, western ruins and northern lookout.<br>Find the glowing spring and speak to its guardian.</p><button id="begin" disabled>Loading Azadia…</button><small id="bootStatus" role="status" style="max-width:360px;margin-top:12px"></small><small style="margin-top:20px">Move with the left circle · Drag the world to look around</small></div><div id="hud"><h1>✦ AZADIA</h1><div id="quest">Quest: Find the Whispering Spring</div><div id="region">Spring Village</div></div><button id="quality">Quality: Balanced</button><button id="sound" aria-pressed="false">Sound: Off</button><button id="mapToggle" aria-expanded="false">Map</button><input id="volume" type="range" min="0" max="100" value="48" aria-label="Sound volume" hidden><canvas id="valleyMap" width="360" height="360" aria-label="Valley map showing your location and landmarks" hidden></canvas><div id="speechBubble"></div><div id="joy"><div id="nub"></div></div><button id="action">Speak</button><div id="dialog"></div><div id="hint">Explore beyond the village · Push joystick fully to run · Drag to look</div><script>window.azBootFail=function(message){const b=document.getElementById('begin');b.disabled=false;b.textContent='Retry';b.onclick=()=>location.reload();document.getElementById('bootStatus').textContent=message};window.azBootTimer=setTimeout(()=>window.azBootFail('Loading is taking longer than expected. Check your connection and retry.'),25000);</script><script type="module">
 try{
 const THREE=await import('https://esm.sh/three@0.170.0');
 // Original generated textures: no asset downloads or third-party art.
@@ -226,7 +226,7 @@ const dark=mat('#493d30'),trim=mat('#c3a477'),glass=mat('#e8c78a');
 for(let z of [-21,-10,1,14])for(let x of [-3.8,3.8]){box(.17,2.2,.17,wood,x,1.1,z);box(.48,.14,.48,dark,x,2.2,z);box(.31,.42,.31,glow,x,2.45,z);box(.48,.13,.48,dark,x,2.73,z);}
 const motes=new THREE.BufferGeometry();const mp=new Float32Array(90*3);for(let i=0;i<90;i++){let a=rand()*6.28,r=rand()*4;mp[i*3]=Math.cos(a)*r;mp[i*3+1]=.6+rand()*3;mp[i*3+2]=-30+Math.sin(a)*r}motes.setAttribute('position',new THREE.BufferAttribute(mp,3));const sparks=new THREE.Points(motes,new THREE.PointsMaterial({color:0xafffe0,size:.075,transparent:true,opacity:.8,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(sparks);
 // Outlying woodland and landmarks. Instanced foliage keeps the larger map affordable.
-const farTrunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.19,.35,3.6,7),bark,340),farLeaves=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.65,1),leafM[1],1020);let ti=0;for(let i=0;i<1500&&ti<340;i++){let x=(rand()-.5)*208,z=(rand()-.5)*208;if(peaceClearing(x,z)||(z>23&&z<43&&Math.abs(x)<13)||Math.hypot(x,z)<40||Math.abs(x)<5||Math.abs(z-45)<5||Math.abs(x-65)<5||((x-65)/21)**2+((z+17)/16)**2<1||Math.hypot(x+72,z-68)<8||Math.abs(z+56)<5)continue;let s=.65+rand()*.9;dummy.position.set(x,groundY(x,z)+1.8*s,z);dummy.rotation.set(0,rand()*6.28,0);dummy.scale.setScalar(s);dummy.updateMatrix();farTrunks.setMatrixAt(ti,dummy.matrix);for(let j=0;j<3;j++){let a=j*2.4+i;dummy.position.set(x+Math.cos(a)*.55*s,groundY(x,z)+(3.1+j*.65)*s,z+Math.sin(a)*.55*s);dummy.scale.set(s,s*1.35,s);dummy.updateMatrix();farLeaves.setMatrixAt(ti*3+j,dummy.matrix);farLeaves.setColorAt(ti*3+j,new THREE.Color().setHSL(.28+rand()*.08,.35,.3+rand()*.18))}obstacles.push([x,z,.45*s,.45*s]);ti++}farTrunks.count=ti;farLeaves.count=ti*3;scene.add(farTrunks,farLeaves);
+const farTrunks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.19,.35,3.6,7),bark,340),farLeaves=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1.65,1),leafM[1],1020);let ti=0;for(let i=0;i<1500&&ti<340;i++){let x=(rand()-.5)*208,z=(rand()-.5)*208;if(peaceClearing(x,z)||(z>23&&z<43&&Math.abs(x)<13)||Math.hypot(x,z)<40||Math.abs(x)<5||Math.abs(z-45)<5||Math.abs(x-65)<5||((x-65)/21)**2+((z+17)/16)**2<1||Math.hypot(x+72,z-68)<8||Math.abs(z+56)<5)continue;if(Math.abs(x-10)<10&&Math.abs(z+55)<12)x+=21;let s=.65+rand()*.9;dummy.position.set(x,groundY(x,z)+1.8*s,z);dummy.rotation.set(0,rand()*6.28,0);dummy.scale.setScalar(s);dummy.updateMatrix();farTrunks.setMatrixAt(ti,dummy.matrix);for(let j=0;j<3;j++){let a=j*2.4+i;dummy.position.set(x+Math.cos(a)*.55*s,groundY(x,z)+(3.1+j*.65)*s,z+Math.sin(a)*.55*s);dummy.scale.set(s,s*1.35,s);dummy.updateMatrix();farLeaves.setMatrixAt(ti*3+j,dummy.matrix);farLeaves.setColorAt(ti*3+j,new THREE.Color().setHSL(.28+rand()*.08,.35,.3+rand()*.18))}obstacles.push([x,z,.45*s,.45*s]);ti++}farTrunks.count=ti;farLeaves.count=ti*3;scene.add(farTrunks,farLeaves);
 // Keep trunks and crowns together. The source arrays retain stable tree order.
 function woodlandCuller(){
  const bounds=[],view=new THREE.Frustum(),clip=new THREE.Matrix4();
@@ -563,6 +563,8 @@ const peaceTile=new THREE.MeshStandardMaterial({color:'#a5b4a7',map:masonryTex,r
 const copper=mat('#8d7247'),patina=mat('#426d62');
 const pavilionPosts=[],pavilionBase=groundY(peaceX,-23);
 function walkingHeight(x,z){
+ const teaEdge=Math.max(Math.abs(x-teaX)-3.7,Math.abs(z-teaZ)-3.1);
+ if(teaEdge<.45)return THREE.MathUtils.lerp(teaFloor,groundY(x,z),THREE.MathUtils.smoothstep(teaEdge,0,.45));
  const ruinRadius=Math.hypot(x+72,z-68);
  if(ruinRadius<5.15)return THREE.MathUtils.lerp(.245,groundY(x,z),THREE.MathUtils.smoothstep(ruinRadius,4.8,5.15));
  const ground=groundY(x,z),a=Math.abs(x-peaceX),b=Math.abs(z+23);
@@ -714,6 +716,94 @@ function pavilionRoses(){
 const driftRoses=pavilionRoses();
 makeBench(-36,-6.5,'Darra’s Peace');makeBench(-28,-6.5,'Darra’s Peace');
 makeBench(-32,-18.6,'Darra’s Peace pavilion');
+
+// Cedar Tea House. Keep each elevation separate for the cutaway camera.
+const teaX=10,teaZ=-57.5,teaFloor=groundY(teaX,teaZ)+.105;
+const teaPath=[[0,-52],[3,-52.3],[7.5,-52],[10,-53],[10,-54.6]];
+trail(teaPath,2.1,.055,.15);
+function insideTea(x,z){return Math.abs(x-teaX)<3.6&&Math.abs(z-teaZ)<3.12}
+function buildTeaHouse(){
+ const timber=frameWood,brass=mat('#d6a347'),jade=mat('#246e66');
+ const glow=new THREE.MeshBasicMaterial({color:'#ffcd73'});
+ function part(build){
+  const start=scene.children.length;build();batchStatic(scene.children.slice(start));
+  return scene.children.slice(start);
+ }
+ function slab(x,y,z,w,h,d,m){return box(w,h,d,m,teaX+x,teaFloor+y,teaZ+z)}
+ function post(x,z){slab(x,1.72,z,.22,3.44,.24,timber);slab(x,.22,z,.33,.44,.35,stone);slab(x,3.12,z,.35,.18,.35,brass)}
+ const rug=paintedTexture(256,(g,n)=>{
+  g.fillStyle='#902e32';g.fillRect(0,0,n,n);
+  for(const i of [5,12,26,30]){g.strokeStyle=i===12?'#186461':'#f1bd65';g.lineWidth=i===12?9:2;g.strokeRect(i,i,n-2*i,n-2*i)}
+  g.translate(128,128);g.rotate(Math.PI/4);
+  for(const r of [66,60,46,39,18,12]){g.fillStyle=({66:'#f4cb79',60:'#19635f',46:'#f4cb79',39:'#982732',18:'#f4cb79',12:'#19635f'})[r];g.fillRect(-r,-r,2*r,2*r)}
+ });
+ part(()=>{
+  slab(0,-.105,0,7.4,.21,6.2,wood);
+  slab(0,.009,.25,4.3,.018,3.85,new THREE.MeshLambertMaterial({map:rug}));
+  for(const sign of [-1,1]){
+   slab(2.85*sign,.42,-2.37,.85,.84,.75,timber);
+   for(let i=0;i<3;i++)slab(2.85*sign,.95+i*.21,-2.37,.63,.185,.48,i%2?brass:jade);
+  }
+  slab(0,.59,-2.25,2.55,.18,.74,wood);slab(0,1,-2.56,2.55,.62,.14,jade);
+  for(const x of [-1,1])slab(x,.27,-2.25,.18,.54,.6,timber);
+  slab(1.93,.44,.18,1.45,.12,1.12,timber);
+  for(const x of [1.38,2.48])slab(x,.22,.18,.13,.44,.85,wood);
+  const pot=ball(.235,brass,teaX+2.14,teaFloor+.72,teaZ+.15);pot.scale.y=1.13;
+  mesh(new THREE.CylinderGeometry(.085,.16,.065,12),brass,teaX+2.14,teaFloor+.98,teaZ+.15);
+  ball(.05,timber,teaX+2.14,teaFloor+1.045,teaZ+.15);
+  mesh(new THREE.TorusGeometry(.14,.027,6,14),brass,teaX+2.35,teaFloor+.75,teaZ+.15);
+  mesh(new THREE.CylinderGeometry(.042,.084,.26,10),brass,teaX+1.9,teaFloor+.8,teaZ+.15).rotation.z=.86;
+  for(const z of [-.1,.48])mesh(new THREE.CylinderGeometry(.105,.07,.14,10),jade,teaX+1.6,teaFloor+.57,teaZ+z);
+ });
+ seats.push({x:teaX,z:teaZ-2.25,y:teaFloor+.68,label:'Cedar Tea House'});
+ obstacles.push([teaX,teaZ-2.25,1.43,.54],[teaX+1.93,teaZ+.18,.9,.74]);
+ const back=part(()=>{
+  slab(0,1.7,-3,7.2,3.4,.2,plaster);
+  for(const x of [-3.45,-1.42,1.42,3.45])post(x,-2.85);
+  for(let i=-3;i<=3;i++)slab(i*.34,2.1,-2.84,.27,1.08-.06*i*i,i%2?.11:.12,i%2?jade:brass);
+ });
+ const sides=[-1,1].map(sign=>part(()=>{
+  const x=sign*3.5;
+  slab(x,.53,0,.2,1.06,6,plaster);slab(x,3,0,.2,.8,6,plaster);
+  for(const z of [-2.6,0,2.6])post(x,z);
+  for(const h of [1.06,2.6])slab(x,h,0,.32,.15,6,wood);
+  for(let i=-6;i<=6;i++)slab(x,1.8,i*.44,.085,1.55,.075,timber);
+  obstacles.push([teaX+x,teaZ,.36,3.29],[teaX+sign*2.85,teaZ-2.37,.58,.56]);
+ }));
+ const front=part(()=>{
+  for(const sign of [-1,1]){
+   slab(sign*2.4,1.7,3,2.4,3.4,.2,plaster);
+   for(const x of [1.22,3.48])post(x*sign,3.09);
+   slab(sign*2.35,1.8,3.13,1.45,1.26,.1,jade);
+   for(let j=-2;j<=2;j++)slab(sign*2.35+j*.28,1.8,3.21,.07,1.3,.08,wood);
+   for(const h of [1.14,1.8,2.45])slab(sign*2.35,h,3.22,1.55,.09,.1,wood);
+   slab(sign*1.25,2.56,3.41,.23,.45,.24,glow);
+   obstacles.push([teaX+sign*2.42,teaZ+3,1.5,.36]);
+  }
+  slab(0,3.08,3,2.45,.66,.23,timber);
+  const signTex=paintedTexture(512,g=>{g.fillStyle='#194943';g.fillRect(0,0,512,512);g.strokeStyle=g.fillStyle='#ffda8a';g.lineWidth=9;g.strokeRect(8,14,496,484);g.textAlign='center';g.scale(1,3.4);g.font='bold 62px serif';g.fillText('TEA HOUSE',256,97)});
+  slab(0,3.07,3.17,2.66,.63,.09,new THREE.MeshBasicMaterial({map:signTex}));
+ });
+ obstacles.push([teaX,teaZ-3,3.8,.34]);
+ const canopy=part(()=>{
+  slab(0,3.47,0,8.2,.18,7.3,timber);
+  const hip=mesh(new THREE.CylinderGeometry(.38,1,1.65,4).rotateY(Math.PI/4),roof,teaX,teaFloor+4.38,teaZ);
+  hip.scale.set(5.85,1,5.24);
+  slab(0,5.23,0,3.23,.12,2.9,brass);
+  mesh(new THREE.ConeGeometry(2.42,1.04,4).rotateY(Math.PI/4),jade,teaX,teaFloor+5.8,teaZ);
+  ball(.18,brass,teaX,teaFloor+6.39,teaZ);
+ });
+ function show(parts,value){for(const m of parts)m.visible=value}
+ return (x,z)=>{
+  const cut=insideTea(x,z)||Math.abs(x-teaX)<1.18&&Math.abs(z-teaZ-3)<.65;
+  show(canopy,!cut);show(front,!cut||camera.position.z<teaZ+2.8);
+  show(back,!cut||camera.position.z>teaZ-2.8);
+  show(sides[0],!cut||camera.position.x>teaX-3.25);
+  show(sides[1],!cut||camera.position.x<teaX+3.25);
+ };
+}
+const showTeaHouse=buildTeaHouse();
+
 const peaceSignTex=paintedTexture(256,(g,n)=>{g.fillStyle='#6c5139';g.fillRect(0,0,n,n);g.strokeStyle='#d8bc82';g.lineWidth=6;g.strokeRect(9,9,n-18,n-18);g.fillStyle='#f2dca6';g.textAlign='center';g.font='bold 35px serif';g.fillText('DARRA’S',128,86);g.fillText('PEACE',128,130);g.font='66px serif';g.fillText('◀',128,209)});
 let signX=-5.4,signZ=-8.2,signY=groundY(signX,signZ);
 mesh(new THREE.CylinderGeometry(.13,.20,2.1,10),frameWood,signX,signY+1.05,signZ);
@@ -887,8 +977,8 @@ const mapCanvas=document.getElementById('valleyMap'),mapToggle=document.getEleme
 const mapX=x=>180+x*1.45,mapZ=z=>180+z*1.45;
 function mapLine(points,color,width){mc.beginPath();points.forEach(([x,z],i)=>i?mc.lineTo(mapX(x),mapZ(z)):mc.moveTo(mapX(x),mapZ(z)));mc.strokeStyle=color;mc.lineWidth=width;mc.stroke()}
 mc.fillStyle='#263e30';mc.fillRect(0,0,360,360);for(let z=-105;z<=105;z+=5)for(let x=-105;x<=105;x+=5){let h=groundY(x,z);mc.fillStyle=h>1?'#4d6250':Math.hypot(x,z)<38?'#526b43':'#39543b';mc.fillRect(mapX(x)-3.6,mapZ(z)-3.6,7.4,7.4)}
-mapLine(ruinsTrail,'#c4b48b',3);mapLine(springPass,'#c4b48b',3);mapLine(lookoutTrail,'#c4b48b',3);mapLine([[0,32],[0,17],[0,-25]],'#c4b48b',5);mapLine([[0,32],[0,45],[25,48],[48,40],[65,22],[63,-2.5]],'#c4b48b',3);mapLine([[0,-10],[-19,-10],[-32,-10],[-39,-10]],'#c4b48b',4);mc.fillStyle='#517d88';mc.beginPath();mc.ellipse(mapX(65),mapZ(-17),17*1.45,12*1.45,0,0,Math.PI*2);mc.fill();
-mc.font='bold 13px system-ui';mc.textAlign='center';for(const [x,z,label] of [[0,-30,'Spring'],[0,32,'Market'],[65,-17,'Lake'],[-72,68,'Ruins'],[-57,-55,'Lookout'],[28,10,'Meadow'],[-32,-10,'Darra’s Peace']]){mc.fillStyle='#f4d899';mc.beginPath();mc.arc(mapX(x),mapZ(z),4,0,Math.PI*2);mc.fill();mc.fillStyle='#fff1d1';mc.fillText(label,mapX(x),mapZ(z)-8)}
+mapLine(teaPath,'#c4b48b',3);mapLine(ruinsTrail,'#c4b48b',3);mapLine(springPass,'#c4b48b',3);mapLine(lookoutTrail,'#c4b48b',3);mapLine([[0,32],[0,17],[0,-25]],'#c4b48b',5);mapLine([[0,32],[0,45],[25,48],[48,40],[65,22],[63,-2.5]],'#c4b48b',3);mapLine([[0,-10],[-19,-10],[-32,-10],[-39,-10]],'#c4b48b',4);mc.fillStyle='#517d88';mc.beginPath();mc.ellipse(mapX(65),mapZ(-17),17*1.45,12*1.45,0,0,Math.PI*2);mc.fill();
+mc.font='bold 13px system-ui';mc.textAlign='center';for(const [x,z,label] of [[0,-30,'Spring'],[0,32,'Market'],[65,-17,'Lake'],[-72,68,'Ruins'],[-57,-55,'Lookout'],[teaX,teaZ,'Tea House'],[28,10,'Meadow'],[-32,-10,'Darra’s Peace']]){mc.fillStyle='#f4d899';mc.beginPath();mc.arc(mapX(x),mapZ(z),4,0,Math.PI*2);mc.fill();mc.fillStyle='#fff1d1';mc.fillText(label,mapX(x),mapZ(z)-8)}
 mc.fillStyle='#fff1d1';mc.fillText('N ↑',180,16);let nextMap=0;
 function drawMap(sec){if(mapCanvas.hidden||sec<nextMap)return;nextMap=sec+.15;mapCtx.drawImage(mapBase,0,0);mapCtx.save();mapCtx.translate(mapX(player.position.x),mapZ(player.position.z));mapCtx.rotate(-player.rotation.y+Math.PI);mapCtx.fillStyle='#fff';mapCtx.strokeStyle='#263e30';mapCtx.lineWidth=2;mapCtx.beginPath();mapCtx.moveTo(0,-9);mapCtx.lineTo(6,7);mapCtx.lineTo(0,4);mapCtx.lineTo(-6,7);mapCtx.closePath();mapCtx.fill();mapCtx.stroke();mapCtx.restore()}
 mapToggle.onclick=()=>{mapCanvas.hidden=!mapCanvas.hidden;mapToggle.setAttribute('aria-expanded',String(!mapCanvas.hidden));nextMap=0;drawMap(performance.now()*.001)};
@@ -914,8 +1004,8 @@ for(let v of villagers){let a=sec*v.s;let x=v.x+Math.cos(a)*v.rx,z=v.z+Math.sin(
 for(let i=0;i<merchants.length;i++){const m=merchants[i];m.g.visible=m.g.position.distanceToSquared(player.position)<52*52;if(m.g.visible)animateHuman(m,0,dt,sec+i*2)}let gx=player.position.x+5,gz=player.position.z+27;if(Math.hypot(gx,gz)<12){let target=Math.atan2(gx,gz),diff=Math.atan2(Math.sin(target-guardianHuman.g.rotation.y),Math.cos(target-guardianHuman.g.rotation.y));guardianHuman.g.rotation.y+=diff*(1-Math.exp(-dt*3));}animateHuman(guardianHuman,0,dt,sec);
 for(let s of sheep){let a=sec*.13+s.phase,x=s.x+Math.cos(a)*1.1,z=s.z+Math.sin(a)*.8;s.g.position.set(x,groundY(x,z),z);s.g.rotation.y=Math.atan2(-Math.sin(a)*1.1,Math.cos(a)*.8);s.head.position.y=.57+.15*Math.sin(sec*.8+s.phase)}
 for(let b of birds){let a=sec*.17+b.phase;b.g.position.set(Math.cos(a)*31,12+Math.sin(a*2+b.phase)*2,Math.sin(a)*31-10);b.g.rotation.y=Math.atan2(-Math.sin(a),Math.cos(a));b.wings.forEach((w,i)=>w.rotation.z=Math.sin(sec*8+b.phase)*(i?1:-1)*.55)}
-const px=player.position.x,pz=player.position.z,py=player.position.y;let region=Math.hypot(px-peaceX,pz-peaceZ)<16?'Darra’s Peace':Math.hypot(px,pz+30)<10?'The Whispering Spring':Math.hypot(px,pz-32)<11?'Market Square':Math.hypot(px-65,pz+17)<25?'Eastern Lake':Math.hypot(px+72,pz-68)<18?'Western Ruins':Math.hypot(px+57,pz+55)<17?'Northern Lookout':Math.hypot(px-28,pz-10)<15?'Shepherd’s Meadow':Math.hypot(px,pz)<38?'Spring Village':'The Valley Woodlands';if(document.getElementById('region').textContent!==region)document.getElementById('region').textContent=region;
-let distance=6.5*Math.cos(pitch);for(let d=.6;d<distance;d+=.25){let cx=px+Math.sin(yaw)*d,cz=pz+Math.cos(yaw)*d;if(houseSites.some(([x,z])=>Math.abs(cx-x)<3.15&&Math.abs(cz-z)<3.1)){distance=Math.max(.5,d-.45);break}}camGoal.set(px+Math.sin(yaw)*distance,Math.max(py+1.65+distance*Math.tan(pitch),groundY(px+Math.sin(yaw)*distance,pz+Math.cos(yaw)*distance)+.8),pz+Math.cos(yaw)*distance);camera.position.lerp(camGoal,1-Math.exp(-dt*(distance<3?24:9)));protectPavilionCamera(px,py,pz);camera.lookAt(px,py+1.45,pz);camera.updateMatrixWorld();sky.position.copy(camera.position);gardenFlight(sec);lakeLife(sec);rockShikara(sec);swimDucks(sec);animatePeaceWater(sec);driftRoses(sec);lightRuins(sec);updateSpeech(sec);drawMap(sec);updateWoodland();renderer.render(scene,camera)}requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+const px=player.position.x,pz=player.position.z,py=player.position.y;let region=insideTea(px,pz)?'Cedar Tea House':Math.hypot(px-peaceX,pz-peaceZ)<16?'Darra’s Peace':Math.hypot(px,pz+30)<10?'The Whispering Spring':Math.hypot(px,pz-32)<11?'Market Square':Math.hypot(px-65,pz+17)<25?'Eastern Lake':Math.hypot(px+72,pz-68)<18?'Western Ruins':Math.hypot(px+57,pz+55)<17?'Northern Lookout':Math.hypot(px-28,pz-10)<15?'Shepherd’s Meadow':Math.hypot(px,pz)<38?'Spring Village':'The Valley Woodlands';if(document.getElementById('region').textContent!==region)document.getElementById('region').textContent=region;
+let distance=6.5*Math.cos(pitch);for(let d=.6;d<distance;d+=.25){let cx=px+Math.sin(yaw)*d,cz=pz+Math.cos(yaw)*d;if((!insideTea(px,pz)&&insideTea(cx,cz))||houseSites.some(([x,z])=>Math.abs(cx-x)<3.15&&Math.abs(cz-z)<3.1)){distance=Math.max(.5,d-.45);break}}camGoal.set(px+Math.sin(yaw)*distance,Math.max(py+1.65+distance*Math.tan(pitch),groundY(px+Math.sin(yaw)*distance,pz+Math.cos(yaw)*distance)+.8),pz+Math.cos(yaw)*distance);camera.position.lerp(camGoal,1-Math.exp(-dt*(distance<3?24:9)));protectPavilionCamera(px,py,pz);showTeaHouse(px,pz);camera.lookAt(px,py+1.45,pz);camera.updateMatrixWorld();sky.position.copy(camera.position);gardenFlight(sec);lakeLife(sec);rockShikara(sec);swimDucks(sec);animatePeaceWater(sec);driftRoses(sec);lightRuins(sec);updateSpeech(sec);drawMap(sec);updateWoodland();renderer.render(scene,camera)}requestAnimationFrame(loop);addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 clearTimeout(window.azBootTimer);document.getElementById('begin').disabled=false;document.getElementById('begin').textContent='Enter Azadia';document.getElementById('bootStatus').textContent='';
 }catch(error){clearTimeout(window.azBootTimer);console.error(error);window.azBootFail('Azadia could not start. Check your connection and whether your browser supports WebGL 2, then retry.');}
 </script></body></html>

@@ -108,3 +108,7 @@ Local Chromium software WebGL Three r170. Placed player on approach, used W to e
 
 ## 25 December 2026 · v0.25 Spring Pass Waymarker
 aee795acf2ad6939b537f525509d99fcaf0ef29d. Original procedural timber sign at (-2.8,-22), facing the village, directing visitors east around the spring towards Northern Lookout and Cedar Tea House. Reused existing materials and static batching; no external assets or cost. Checked branch head and source blob, unique insertion anchor, sign right edge x=-1.84 versus nominal 1.125 trail half-width, and generated near-tree candidates within 2 units on each axis (none). Committed source readback equality: true. No independent syntax execution, rendering, traversal or phone test. QA: verify arrow orientation, text legibility, both approach directions, camera and clearance; check actual deployment. Dot report unchanged.
+
+
+## 25 December 2026 · v0.25.1 Cedar Tea House Seating
+26c9857c747c632c80e8b665929dcee6fc866ad0. Implemented Dot's AZ-07 recommendation: shared nearestSeat selector excludes the indoor bench when outside insideTea, preventing rear-wall seating teleport while preserving other seat selection. Version label updated. No new assets, dependencies or cost. Unique source anchor and branch head checked; committed HTML readback equality true. Dot previously tested the proposed condition in isolation; no independent syntax execution, browser rendering or phone test in this run. QA: repeat rear-wall repro, enter through doorway, Sit/Stand, orbit and exit; check other benches and deployment. Dot report untouched.

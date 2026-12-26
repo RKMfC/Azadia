@@ -112,3 +112,7 @@ aee795acf2ad6939b537f525509d99fcaf0ef29d. Original procedural timber sign at (-2
 
 ## 25 December 2026 · v0.25.1 Cedar Tea House Seating
 26c9857c747c632c80e8b665929dcee6fc866ad0. Implemented Dot's AZ-07 recommendation: shared nearestSeat selector excludes the indoor bench when outside insideTea, preventing rear-wall seating teleport while preserving other seat selection. Version label updated. No new assets, dependencies or cost. Unique source anchor and branch head checked; committed HTML readback equality true. Dot previously tested the proposed condition in isolation; no independent syntax execution, browser rendering or phone test in this run. QA: repeat rear-wall repro, enter through doorway, Sit/Stand, orbit and exit; check other benches and deployment. Dot report untouched.
+
+## 26 December 2026 · v0.26 Kashmiri Chai
+5e79f9d1f64fcd0ebad20dd208a14cd525af20e9. Indoor table proximity enables Pour. Existing brass pot lifts and tilts, pink tea flows into a cup, instanced steam rises. Three-second replay guard, cup resets after 32 seconds. Bench remains usable. No drinking or inventory. Original procedural code and existing props, no imports or costs.
+Local Chromium software WebGL 620×340, Three r170. Test placement and controlled elapsed time. Clicked Pour, inspected frame at 1.6s, checked upright pot and steam at 5s and cleared cup at 33s. Sit/Stand worked. At (10,-61) verified Speak only. Game read back. QA check touch reach, real-time animation, oblique views and phone frame times. Deployment and physical handset unverified.

@@ -1,6 +1,37 @@
 # Azadia Development Report
 
-## Latest review · 25 December 2026 · v0.25 “Spring Pass Waymarker”
+## Latest review · 26 December 2026 · v0.27 “Clearer Valley”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matches [game commit `b2e2cc1`](https://github.com/RKMfC/Azadia/blob/b2e2cc1271cb05e961f3c4e4fcc87e54fdb2db02/index.html) byte-for-byte (blob `d650af0`); both scripts passed Node syntax checks. Reviewed v0.26–v0.27. Tests below are source and isolated execution checks, not measured Android rendering.
+
+### Priority 1 · Mobile graphics regression risk: compare the sharper Balanced preset
+
+[fitValley](https://github.com/RKMfC/Azadia/blob/b2e2cc1271cb05e961f3c4e4fcc87e54fdb2db02/index.html#L18-L29) now caps Balanced at 1.5 DPR rather than 1.35, and High at 2 rather than 1.8. At an illustrative 412 × 915 CSS viewport with DPR 3, both presets draw approximately 23% more pixels, before considering anisotropic filtering or larger maps. Five increased canvas resolutions add about 2.06 MiB of ideal RGBA8 mipmapped image storage, before CPU copies or implementation overhead. Low still uses DPR ≤1 but creates the larger textures.
+
+**Acceptance:** compare v0.26 and v0.27 on the same phone and browser, default Balanced, same market→spring→lake route; three warmed runs, median and p95 frame time, draw calls and visible quality, plus cold launch. Preserve the sharper look if frame times hold; if not, revert the Balanced DPR cap independently of the art improvements and keep High optional. No handset slowdown is claimed from these estimates.
+
+### Priority 2 · AZ-07: rear-wall Sit bypass fixed in source
+
+The [seat selector and interaction handler](https://github.com/RKMfC/Azadia/blob/b2e2cc1271cb05e961f3c4e4fcc87e54fdb2db02/index.html#L1075-L1080) now check that the player is indoors before selecting the tea-house seat. Isolated execution: rear-wall point (10, −61) selected neither Sit nor Pour; interior (10, −58.4) still sat and stood at z −58.6; Northern Lookout Sit/Stand still worked. At the tea table (11, −56.8), Pour began, pressing again after one second did not restart it, and a press after three seconds did. Verify the physical doorway/cutaway on a phone, including leaving during a pour. If the cooldown feels like an unresponsive button, indicate the pour in progress rather than altering the timing. AZ-07 is source-fixed, phone acceptance pending.
+
+### Priority 3 · Free character polish and scalable population
+
+The existing [articulated humanoid builder](https://github.com/RKMfC/Azadia/blob/b2e2cc1271cb05e961f3c4e4fcc87e54fdb2db02/index.html#L907-L1003) already uses curved torso/hem geometry, articulated joints, clothing and material merging. More pixels alone will not improve the silhouette. The builder was run in isolation with Three.js r170, counting actual mesh triangles after its existing merge:
+
+| Model | Meshes | Triangles | Head triangles |
+| --- | ---: | ---: | ---: |
+| Traveller | 34 | 37,172 | 17,544 |
+| Cap/beard resident | 35 | 35,568 | 17,368 |
+| Scarf resident | 34 | 34,120 | 15,260 |
+| Guardian | 37 | 36,952 | 17,368 |
+
+These are object geometry counts, not renderer draw calls or FPS; traveller and guardian also cast shadows. For a free, targeted LOD prototype, leave the head outline, hair, costume, joint pivots and animation alone. Use the already-created `characterGeo.small` sphere for white/iris/pupil/highlight and mouth pieces on a resident beyond conversational distance. A local test of that geometry substitution removed **4,680 triangles per tested character** while preserving mesh counts (traveller 32,492; cap resident 30,888; scarf resident 29,440; guardian 32,272). This is about 13% of each model, with no new assets. It does not reduce draw calls, and visual equivalence is not established. Do not apply globally to the close-up traveller without comparing screenshots.
+
+For the main traveller's next visual pass, prioritize one stronger clothing silhouette (a longer curved wool tunic, fabric folds or tailored shoulders) instead of increasing all face tessellation. Test the same walk, run, Sit/Stand and camera distance. For future population growth, prototype one distant resident LOD, compare against the current model at normal third-person view and use hysteresis to avoid popping; measure on Balanced before adding a crowd. Keep the character improvements procedural and free until an external asset has a demonstrable quality/performance benefit.
+
+Keep AZ-06 lookout rim, AZ-04 pavilion/eaves and physical-device touch/camera acceptance open. No game code or assets were changed by QA.
+
+## Review · 25 December 2026 · v0.25 “Spring Pass Waymarker”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `aee795a`](https://github.com/RKMfC/Azadia/blob/aee795acf2ad6939b537f525509d99fcaf0ef29d/index.html) byte-for-byte (blob `91021d6`); both scripts passed syntax checks. Reviewed v0.23–v0.25, including the first enterable tea house. These are independent source and interaction tests, not handset rendering.
 

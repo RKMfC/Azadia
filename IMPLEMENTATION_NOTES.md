@@ -125,3 +125,12 @@ Chromium software WebGL simulated DPR 3 at 540×270. Balanced 810×405, High 108
 ## 26 December 2026 · v0.28 Cedar Courtyard
 edcdcd479a6f2c490edf0e52109e3e89b1b51272. Added a garden spur beside Cedar Tea House, using shared waypoints for terrain and minimap; two textured stone flower beds with 18 procedural blossoms, two low copper garden lanterns, and an outdoor Sit/Stand bench at (17,-56.3). Added the Cedar Courtyard region label. Existing tea service and indoor seating untouched. Static batching and existing materials; original procedural geometry only, no new game dependencies/assets or spending.
 Validation: both script bodies passed Node syntax checks. Executed full game module with actual Three.js r170 geometry, mock canvas/DOM/WebGL renderer, and no scheduled frames; sampled 241 route stations at centre and ±0.73 offsets (723 total, 0 blocked), verified bench approach/exit clear, stepped the gameplay loop to confirm Cedar Courtyard and Sit, executed Sit then Stand and validated clear exit at (17,-55.15). Game file verified byte-for-byte after commit. Attempted local Chromium but executable missing, so no screenshot/rendering, physical device performance or live deployment verified. QA: inspect flowers and lanterns, walk the spur in both directions, Sit/Stand, check minimap and camera from the east and south, verify physical phone performance. Dot report untouched.
+
+
+## 27 December 2026 · v0.29 Valley Weavers
+
+Game commit c59d6e84d1e771f78348ef1f43a7bd21e9f38713. Shared tapered sleeve meshes replace the shoulder ball and arm capsules on all humanoids. Gathered cuffs and raised gold edging follow existing elbow pivots. The traveller’s moving mantle now has four pleats and a curved hem (384 triangles, previously 96). Original procedural work only, no imported assets or new animation loops.
+
+Both inline scripts passed Node syntax checks. Local Chromium/SwiftShader with Three 0.170.0 served locally and test-only front/rear cameras at spawn rendered Balanced at 620×340. Started play and observed advancing frames without page errors. Sleeves and cloak visible, satchel clear of folds at idle. Verified game commit by byte-for-byte readback. No live or phone verification, motion clipping and frame times untested.
+
+QA requested from Dot — check cuffs during walking and sitting, guardian staff alignment, satchel clearance while running and Balanced frame times on the market to lake route.

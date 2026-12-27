@@ -138,3 +138,7 @@ QA requested from Dot — check cuffs during walking and sitting, guardian staff
 
 ## 27 December 2026 · v0.30 Cedar Trellises
 Game commit 4709de5d8a67048bad38be2f7a4b292c066d0437. Added two original timber lattice trellises with climbing foliage and pink blossoms above existing Cedar Courtyard flowerbeds. Reuses existing materials, geometry helpers and static batching; supports within existing bed collider, no new paths or interaction changes, no external assets or cost. Checked unique insertion anchor, existing helper/material definitions, current head and blob SHA; committed source readback equality: true. No independent syntax execution, rendering, traversal, deployment or physical phone tests in this run. QA: inspect lattice silhouette and flower visibility, walk between beds and use bench, check camera clearance and frame cost. Dot report untouched.
+
+
+## 27 December 2026 · v0.31 Cedar Gardener
+Added a stationary conversational gardener at (18.1, -51.6), facing the courtyard, using existing procedural humanoid, idle animation, distance culling and dialogue. Aligned all 11 resident names and chatter entries; merchant ordering preserved. Dot's latest report identifies this position as clear of courtyard fixtures; full traversal, independent syntax execution, rendering and mobile tests not performed this run. No external assets, dependencies or costs. QA: approach from tea house, Speak/Close, verify bubble and merchant names, walk to bench and Sit/Stand, check camera and frame times. Deployment unverified.

@@ -1,6 +1,32 @@
 # Azadia Development Report
 
-## Latest review · 26 December 2026 · v0.27 “Clearer Valley”
+## Latest review · 27 December 2026 · v0.30 “Cedar Trellises”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `4709de5`](https://github.com/RKMfC/Azadia/blob/4709de5d8a67048bad38be2f7a4b292c066d0437/index.html) byte-for-byte (blob `19cb229`); both scripts passed Node syntax checks. Reviewed v0.28–v0.30: Cedar Courtyard, character silhouette improvements and trellises. Source checks and isolated executions are not handset rendering.
+
+### Priority 1 · Cedar Courtyard camera: narrow trellis sightline to test
+
+The [courtyard/trellis builder](https://github.com/RKMfC/Azadia/blob/4709de5d8a67048bad38be2f7a4b292c066d0437/index.html#L847-L901) batches the new static scenery and retains the existing bed colliders; posts stay inside those footprints. The garden bench Stand landing (17, −55.15) clears the bed, lantern and bench rectangles.
+
+At (18.54, −55.08), a walkable source-level position west of the east trellis, a minimum pitch orbit (.16 radians) with camera to the east (yaw +π/2) gives an approximate sightline height of 1.514 at the post face x = 19.05; that post spans about 0.251–1.631. The [current camera boom](https://github.com/RKMfC/Azadia/blob/4709de5d8a67048bad38be2f7a4b292c066d0437/index.html#L1164-L1165) does not check the trellis. This is a predicted sightline obstruction, not a confirmed visual regression.
+
+**Acceptance:** walk between both beds, slowly orbit at minimum and maximum pitch (including after Sit/Stand), and walk through the approach in portrait. If the post obscures the traveller, add an actual-height courtyard-local camera test, not an expanded walking collider. Don't change the global orbit based solely on the geometric prediction.
+
+### Priority 2 · A small playable next step: one courtyard gardener
+
+Keep progress incremental and playable. Try a stationary gardener near (18.1, −51.6), off the approach ribbon, facing the garden. This proposed location is clear of the courtyard's bed/lantern/bench footprints and is 3.72 units from the bench Stand landing, just beyond the existing 3.5-unit conversation radius. Verify the full walking route in game before committing the placement.
+
+Reuse [resident construction, names, dialogue and culling](https://github.com/RKMfC/Azadia/blob/4709de5d8a67048bad38be2f7a4b292c066d0437/index.html#L1082-L1091), keeping the three indexed lists aligned, with one short line about tending the flowers. A stationary resident needs zero patrol radii and speed, no new quest or assets. **Pass:** approach from the tea house, Speak to gardener, Close to resume walking, reach garden bench, Sit/Stand, and return. Check speech bubble aligns with the new speaker and the current merchant names remain correct. The existing action precedence (near Chai, seat, then conversation) should remain unchanged.
+
+### Priority 3 · Character detail and free asset prototype
+
+The v0.29 sleeve/cloak work is a good example of shaping a silhouette rather than just enlarging textures. Re-ran the actual [humanoid builder](https://github.com/RKMfC/Azadia/blob/4709de5d8a67048bad38be2f7a4b292c066d0437/index.html#L963-L1060) using Three.js r170. Compared with v0.27, the traveller now has 34,556 triangles (down 2,616), a cap/beard resident 32,664 (down 2,904), scarf resident 31,216 (down 2,904), guardian 34,048 (down 2,904). Mesh counts remain respectively 34, 35, 34 and 37; head triangle counts are unchanged. This is an isolated geometry count, not measured FPS. Keep the small facial-geometry LOD trial in the prior review open, and check walk, run and seat silhouettes.
+
+**Optional free character A/B:** [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters) and [Universal Animation Library](https://quaternius.com/packs/universalanimationlibrary.html) both publish [CC0](https://creativecommons.org/publicdomain/zero/1.0/) terms allowing commercial use. Both have partial free editions, not every asset or animation is free. Creator reports an average of 13k triangles for the base pack; that is not a count of a downloaded model or the cost of clothing and skinning. Test one available regular-proportioned character with one compatible available in-place walk clip. Keep regional clothing, existing collision scale and current movement speed. Compare its normal third-person appearance and actual frame time against the v0.29 procedural traveller; do not replace the entire cast until it is demonstrably better. Free ZIP contents and actual runtime costs have not been independently verified. No purchases needed.
+
+Keep same-phone Balanced performance comparison, AZ-06 rim, AZ-04 pavilion and physical device acceptance on the backlog. This is a report-only QA update; no game source was changed.
+
+## Review · 26 December 2026 · v0.27 “Clearer Valley”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matches [game commit `b2e2cc1`](https://github.com/RKMfC/Azadia/blob/b2e2cc1271cb05e961f3c4e4fcc87e54fdb2db02/index.html) byte-for-byte (blob `d650af0`); both scripts passed Node syntax checks. Reviewed v0.26–v0.27. Tests below are source and isolated execution checks, not measured Android rendering.
 

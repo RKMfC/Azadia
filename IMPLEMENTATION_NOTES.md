@@ -134,3 +134,7 @@ Game commit c59d6e84d1e771f78348ef1f43a7bd21e9f38713. Shared tapered sleeve mesh
 Both inline scripts passed Node syntax checks. Local Chromium/SwiftShader with Three 0.170.0 served locally and test-only front/rear cameras at spawn rendered Balanced at 620×340. Started play and observed advancing frames without page errors. Sleeves and cloak visible, satchel clear of folds at idle. Verified game commit by byte-for-byte readback. No live or phone verification, motion clipping and frame times untested.
 
 QA requested from Dot — check cuffs during walking and sitting, guardian staff alignment, satchel clearance while running and Balanced frame times on the market to lake route.
+
+
+## 27 December 2026 · v0.30 Cedar Trellises
+Game commit 4709de5d8a67048bad38be2f7a4b292c066d0437. Added two original timber lattice trellises with climbing foliage and pink blossoms above existing Cedar Courtyard flowerbeds. Reuses existing materials, geometry helpers and static batching; supports within existing bed collider, no new paths or interaction changes, no external assets or cost. Checked unique insertion anchor, existing helper/material definitions, current head and blob SHA; committed source readback equality: true. No independent syntax execution, rendering, traversal, deployment or physical phone tests in this run. QA: inspect lattice silhouette and flower visibility, walk between beds and use bench, check camera clearance and frame cost. Dot report untouched.

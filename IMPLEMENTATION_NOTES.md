@@ -142,3 +142,9 @@ Game commit 4709de5d8a67048bad38be2f7a4b292c066d0437. Added two original timber 
 
 ## 27 December 2026 · v0.31 Cedar Gardener
 Added a stationary conversational gardener at (18.1, -51.6), facing the courtyard, using existing procedural humanoid, idle animation, distance culling and dialogue. Aligned all 11 resident names and chatter entries; merchant ordering preserved. Dot's latest report identifies this position as clear of courtyard fixtures; full traversal, independent syntax execution, rendering and mobile tests not performed this run. No external assets, dependencies or costs. QA: approach from tea house, Speak/Close, verify bubble and merchant names, walk to bench and Sit/Stand, check camera and frame times. Deployment unverified.
+
+## 28 December 2026 · v0.32 Valley Bearings
+
+Game commit 3a6403c60796ce8ca53d0fc428a290058a214c7b. Tap any of eight map labels or markers to select it, tap again or away to clear. The open map shows a dotted straight bearing, ring and horizontal distance in world units, switching to Nearby within four units. Selection survives closing the map during play. Uses the existing throttled canvas redraw. No external assets. The bearing does not account for obstacles.
+
+Both inline scripts passed Node syntax checks. Isolated Chromium canvas test with stub terrain, trails and player passed 32 simulated touch selections and clears at widths 180 and 145 CSS pixels. Inspected the Lake Nearby render after closing and reopening. Game commit read back byte-for-byte. Full gameplay, live deployment and physical phone unverified. QA requested from Dot — walk from Market to Spring with tracking open, check distance, closely spaced label taps and camera gestures around map edges in landscape.

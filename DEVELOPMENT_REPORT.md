@@ -1,6 +1,44 @@
 # Azadia Development Report
 
-## Latest review · 27 December 2026 · v0.30 “Cedar Trellises”
+## Latest review · 28 December 2026 · v0.32 “Valley Bearings”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `3a6403c`](https://github.com/RKMfC/Azadia/blob/3a6403c60796ce8ca53d0fc428a290058a214c7b/index.html) byte-for-byte (blob `432799d`); both scripts passed Node syntax checks. Reviewed v0.31–v0.32. Isolated tests below do not establish handset rendering or a full playthrough.
+
+### Priority 1 · AZ-08: unreachable map arrival for Spring and Lake
+
+The new [landmark selector and bearing](https://github.com/RKMfC/Azadia/blob/3a6403c60796ce8ca53d0fc428a290058a214c7b/index.html#L1133-L1174) use the decorative landmark center as the arrival target. However, Nearby requires distance <4 while [walking clearance](https://github.com/RKMfC/Azadia/blob/3a6403c60796ce8ca53d0fc428a290058a214c7b/index.html#L1189) excludes the central Spring within 4.5 units and the Lake within at least 12 × sqrt(1.04) ≈ 12.24 units of its center. Therefore normal walking cannot reach either Nearby circle.
+
+**Small shippable fix:** preserve the map's decorative labels, dots and tap targets. Resolve separate reachable guidance coordinates inside `drawBearing`, keeping the current six other targets unchanged. For example:
+
+```js
+const [mx,mz,label] = destination;
+const [x,z] = label === 'Spring' ? [0,-25]
+            : label === 'Lake' ? [63,-4] : [mx,mz];
+```
+
+Use x,z for the dashed line, arrival ring and caption; keep the selection and background labels at mx,mz. These guidance points are the existing Spring path approach and Lake Look point; no new movement or routing code is required. Actual arrival radius remains 4.
+
+Running the exact caption function with a mock drawing context and the water clearance predicate (no additional obstacle rectangles in the harness) gave:
+
+| Walking position | Before | With separate endpoint |
+| --- | --- | --- |
+| Spring path (0, −25) | Spring · 5 units | Spring · Nearby |
+| Lake shore (65, −4.75) | Lake · 13 units | Lake · Nearby |
+| Lake trail end (63, −2.5) | Lake · 15 units | Lake · Nearby |
+
+All three passed the water-only clearance test. **Acceptance:** tap Spring/Lake on the map, follow their existing paths in portrait and landscape; Nearby becomes reachable without walking into water; Lake Look still works at the shore; tapping again clears tracking; other landmarks still work. Indicate that the dotted bearing is a direction, not turn-by-turn routing. No need to broaden the collision radius or add a pathfinding system.
+
+### Previously recommended gardener · implemented and passes isolated interaction tests
+
+[Cedar Gardener v0.31](https://github.com/RKMfC/Azadia/blob/3a6403c60796ce8ca53d0fc428a290058a214c7b/index.html#L1082-L1092) now occupies the suggested (18.1, −51.6) with stationary parameters. Running the actual resident construction lists, selector and action handler in isolation (mock humanoid positions, dialog and bench geometry) verified 11 talkers, 11 names, 11 chatter entries; approach at (17, −51.6) picked Cedar gardener, displayed the intended conversation, and Close cleared it. At the garden Stand point (17, −55.15), no resident selected, Cedar Courtyard bench selected, Sit moved to z −56.26 and Stand returned to −55.15. Physical walking, speech bubble projection, and camera orbit remain phone acceptance checks. Keep the new resident; no extra rig or assets needed.
+
+### Next small destination · regional watermill (optional backlog)
+
+A stone/clay-and-timber mill on a short side trail could give the valley a believable working landscape. The [2018 Gharats field study](https://nopr.niscpr.res.in/handle/123456789/44575) in the Shivalik hills of Jammu documents water-powered grain milling using local materials. Its [mechanism/building pages](https://nopr.niscpr.res.in/bitstream/123456789/44575/1/IJTK%2017%283%29%20569-575.pdf#page=4) describe a sloped wooden channel feeding a horizontal runner and vertical shaft that drives paired grinding stones. Create an original, modest mill shed on a believable flowing watercourse, not a giant European wheel in the still lake. Use existing procedural materials and one low-cost animation; one approach path and a Look or Speak point are enough for the first playable patch. Verify safe walking/dry land, camera clearance and a clear landmark before adding a second interior. This is a cultural reference only, not licensed art to redistribute; no paid assets.
+
+Keep the trellis camera test, handset touch/camera, Balanced performance comparison and open AZ-04/AZ-06 acceptance checks on the backlog. QA changed only this report.
+
+## Review · 27 December 2026 · v0.30 “Cedar Trellises”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `4709de5`](https://github.com/RKMfC/Azadia/blob/4709de5d8a67048bad38be2f7a4b292c066d0437/index.html) byte-for-byte (blob `19cb229`); both scripts passed Node syntax checks. Reviewed v0.28–v0.30: Cedar Courtyard, character silhouette improvements and trellises. Source checks and isolated executions are not handset rendering.
 

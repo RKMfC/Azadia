@@ -1,6 +1,34 @@
 # Azadia Development Report
 
-## Latest review · 28 December 2026 · v0.32 “Valley Bearings”
+## Latest review · 29 December 2026 · v0.35 “Mill Rest Stop”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `820f5e5`](https://github.com/RKMfC/Azadia/blob/820f5e52d68f78ec97de4b6c59974578faf2345f/index.html) byte-for-byte (blob `b797666`); both scripts passed Node syntax checks. Reviewed v0.33–v0.35, including reachable bearings, a regionally inspired working mill and a rest stop. Source/isolated checks are not a handset playthrough.
+
+### Priority 1 · AZ-08 map arrival fixed in source; mill interaction acceptance
+
+The shipped [bearing and action code](https://github.com/RKMfC/Azadia/blob/820f5e52d68f78ec97de4b6c59974578faf2345f/index.html#L1258-L1282) now separates markers and guidance points for Spring, Lake and Mill. Running the exact caption/selector/action functions with a mock drawing context, terrain and sampled mill/bench collision rectangles gave:
+
+- Spring at (0, −25), Lake at (63, −2.5), Mill at (−30, −54.2): all display Nearby and clear the sampled obstacles/water exclusions. AZ-08 source-fixed; device acceptance remains open.
+- At Mill Look (−30, −54.2), action displays Hillside Gharat and explains the horizontal runner/vertical shaft; Close clears the dialog.
+- At (−34, −57.35), Sit selects Hillside Gharat, then Stand returns to z −57.35 at the same x, clearing the sampled rectangles.
+
+**Handset route:** follow the lookout trail, select Mill on the map, approach the separate Look point, Look/Close, walk to the bench, Sit/Stand, then continue on the trail. Test in portrait and landscape; check camera clearance near both sides of the mill, normal joystick movement after dismissal and map select/deselect. Keep other destinations, especially Spring and Lake, working. The source harness did not execute a full movement route against every obstacle.
+
+### Priority 2 · The working mill's visual and sound cues
+
+The [mill build](https://github.com/RKMfC/Azadia/blob/820f5e52d68f78ec97de4b6c59974578faf2345f/index.html#L890-L943) gives the intake and tailrace downhill slopes in the direction of visible flow (terrain-derived drops about 0.61 and 0.86 scene units). Static geometry is batched; one rotor group turns, and a 12-instance shimmer updates only within 55 units. This is a targeted regional addition, not a generic waterwheel. Confirm the channel/runner can be seen from the actual Look point without walking into it.
+
+The [mill sound function](https://github.com/RKMfC/Azadia/blob/820f5e52d68f78ec97de4b6c59974578faf2345f/index.html#L1292-L1307) ties a short strike to the passing paddle phase and uses distance attenuation. Bench centre is 8.94 units from mill centre, inside the 13-unit strike radius. Running the exact function against a mock audio context at bench distance created one strike, skipped a repeat in the same beat, skipped a call at 13.1 units and produced only one strike after a long time gap. Actual audibility, phase impression and sound mix are not verified. On a phone, enable sound, sit, listen for subtle rhythmic movement, then walk away and return; ensure no harsh transition, extra burst on resume or overwhelming sound. Don't raise gain without listening at the bench.
+
+### Priority 3 · Next small playable link: a mill worker
+
+A stationary mill worker on the east approach could connect the milling place with the existing market. Trial position (−22.75, −53.8), about 7.26 units from the Look point, leaves the existing Speak (3.5) and Look (2.1) circles separate. In isolation with a mock resident, the normal trail at (−23, −55.96) selects the worker and clears sampled mill/bench colliders, while Mill Look remains available at its existing point.
+
+Reuse the villager/merchant interaction pattern, one short conversation about flour going to market, no new inventory, interior or unlock. Verify actual clearance and visibility on approach, Speak/Close and the original Look/Close and Sit/Stand route. Maintain matching talker/name/chatter indices and normal distance culling; avoid any extra mesh/texture download unless measured benefit justifies it.
+
+Keep the physical-device touch/camera tests, trellis orbit, AZ-04/AZ-06 and same-phone Balanced performance comparison open. No game files changed by QA.
+
+## Review · 28 December 2026 · v0.32 “Valley Bearings”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `3a6403c`](https://github.com/RKMfC/Azadia/blob/3a6403c60796ce8ca53d0fc428a290058a214c7b/index.html) byte-for-byte (blob `432799d`); both scripts passed Node syntax checks. Reviewed v0.31–v0.32. Isolated tests below do not establish handset rendering or a full playthrough.
 

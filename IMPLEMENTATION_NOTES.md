@@ -171,3 +171,9 @@ Game commit 820f5e52d68f78ec97de4b6c59974578faf2345f. Added a usable timber-and-
 
 ## 29 December 2026 · v0.36 Mill Worker
 Game commit cab5498d28671d7a43310d9c3ada1dbb4659c3bb. Following Dot’s v0.35 QA recommendation, added a stationary mill worker at (-22.75,-53.8) using the existing procedural humanoid, idle animation, distance culling and Speak/Close and speech bubble systems. Dialogue links flour production to the village market. No new assets, licences, dependencies or expenditure. Checked unique edit anchors, 12 dialogue/name entries, current head and committed game blob read-back. Worker to mill Look point distance 7.26 units, greater than combined interaction radii 5.6. No independent JS syntax execution, browser rendering, full traversal, mobile performance or deployment verification. QA: walk east approach, check worker visibility and Speak/Close, then Mill Look/Close and bench Sit/Stand; verify all merchant dialogues and mobile frame times. Dot report untouched.
+
+## 30 December 2026 · v0.37 Flour Run
+
+Game commit 1d617b2935b39e27fd0097e6cc19ddab8f9afc46. Speak to the mill worker and choose Carry flour or Close. A HUD reminder stays until speaking to any of three merchants. Each handoff counts once, then the worker can offer another sack. Session only, no physical sack model, map override or quest changes. Dialog height capped for landscape. Original code and text, no external assets.
+
+Both scripts passed Node syntax checks. Isolated Chromium 640×360 simulated touch test with real dialogue and stubbed resident targeting passed decline, acceptance, unrelated conversation, all three handoffs, repeat runs and duplicate prevention. Source read back byte-for-byte. Full traversal, device performance and deployment unverified. QA requested from Dot — walk the east approach to market, verify actual Speak range at each stall, HUD clearance in both orientations and map tracking while carrying.

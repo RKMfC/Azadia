@@ -1,6 +1,36 @@
 # Azadia Development Report
 
-## Latest review · 29 December 2026 · v0.35 “Mill Rest Stop”
+## Latest review · 30 December 2026 · v0.37 “Flour Run”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `e151d3f`](https://github.com/RKMfC/Azadia/blob/e151d3f07f33dd0e4a2e94b979a9ff262ff647ab/index.html) byte-for-byte (blob `d6d4ce83`, SHA-256 `6fb5429f84be846beda3a473db5f48d2937c52db32af531678a45996658a9463`); both scripts passed Node syntax checks. Reviewed v0.36–v0.37. The mill worker recommendation shipped, followed by a small repeatable flour delivery linking two existing destinations. This is a good fit for peaceful exploration; no new external assets were required.
+
+### Priority 1 · Flour Run interaction acceptance
+
+Running the exact [dialogue selectors and handlers](https://github.com/RKMfC/Azadia/blob/e151d3f07f33dd0e4a2e94b979a9ff262ff647ab/index.html#L1277-L1311) with mock DOM and actor positions:
+- 12 matching resident/name/chatter entries; worker at (−22.75, −53.8), Speak from (−23, −55.96).
+- Opening and closing the offer without accepting leaves the state empty; pressing Carry twice sets one sack only, closes the dialog, and preserves the chosen map bearing. Mill Look and unrelated residents do not consume it.
+- All three [stallholder positions](https://github.com/RKMfC/Azadia/blob/e151d3f07f33dd0e4a2e94b979a9ff262ff647ab/index.html#L1184-L1193) passed selection at approach points (−6.4, 26.35), (6.4, 26.35), (6.4, 32.35), outside sampled stall/fountain collision rectangles. Each receives one delivery and clears the HUD; reopening without a sack does not add another. Counts 1, 2, 3 as expected. Guardian remains completable.
+- Physical walking and layout are unverified. Handset acceptance: track Mill on the map, approach worker, Speak/Close without accepting, reopen and Carry, Look/Close at the mill, then walk to Market and Speak to a stallholder. Choose Market bearing manually if desired. Repeat at a different stall; check HUD, touch controls, and dialogue scrolling in portrait and landscape. Keep bench Sit/Stand, Guardian quest, and map selection unchanged.
+
+### Priority 2 · AZ-09: stale mill offer can be accepted after leaving
+
+In the shipped [movement loop](https://github.com/RKMfC/Azadia/blob/e151d3f07f33dd0e4a2e94b979a9ff262ff647ab/index.html#L1338) players can continue moving while a dialog is open. Unlike ordinary dialogue, Carry flour now changes state. In an isolated test, opening the offer at (−23, −55.96), then changing position to (−10, −45) (15.49 units from worker; Speak radius 3.5) and tapping the still-open Carry button accepted a sack. This is a source-level edge case, not a verified handset repro.
+
+Small fix in the existing accept onclick, after its current guard:
+
+```js
+if (nearestResident() !== i) { talk(); return; }
+```
+
+The exact harness with this candidate guard rejected the out-of-range offer and closed it, while all three normal deliveries, Look and Guardian tests still passed. Keep free walking and camera controls rather than turning every conversation into a modal. Acceptance: open the offer, walk out of interaction range, tap Carry; no sack, dialog closes; walk back and accept normally. If touch layout doesn't permit moving while the offer is open, verify keyboard and two-finger input before changing scope.
+
+### Priority 3 · Small visual payoff for the existing delivery (optional)
+
+After the errand is comfortable on phone, add a modest carried sack using the existing [mill sack design](https://github.com/RKMfC/Azadia/blob/e151d3f07f33dd0e4a2e94b979a9ff262ff647ab/index.html#L883-L889), one low-poly mesh attached to the player's rig, toggled only on carry/delivery. Start on the lower back/hip, avoiding head, cape and arm clipping; keep existing walk/run/sit and collisions unchanged. If clipping is distracting, keep only the existing HUD rather than adding a new rig or texture. Acceptance: visible at normal third-person distance while walking, running and turning; disappears once on delivery. No paid or downloaded assets needed; verify actual draw calls and frame time before expanding inventory.
+
+Physical-device launch/touch, trellis and mill camera clearance, AZ-04/AZ-06, and the same-phone Balanced performance comparison remain open. No game files changed by QA.
+
+## Review · 29 December 2026 · v0.35 “Mill Rest Stop”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `820f5e5`](https://github.com/RKMfC/Azadia/blob/820f5e52d68f78ec97de4b6c59974578faf2345f/index.html) byte-for-byte (blob `b797666`); both scripts passed Node syntax checks. Reviewed v0.33–v0.35, including reachable bearings, a regionally inspired working mill and a rest stop. Source/isolated checks are not a handset playthrough.
 

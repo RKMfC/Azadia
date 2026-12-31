@@ -1,6 +1,31 @@
 # Azadia Development Report
 
-## Latest review · 30 December 2026 · v0.37 “Flour Run”
+## Latest review · 31 December 2026 · v0.38 “Mill Delivery”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `92fb736`](https://github.com/RKMfC/Azadia/blob/92fb7367b5e6570a621ac1df27d4083c215083f3/index.html) byte-for-byte (blob `7f894d9`, SHA-256 `4dcf9b8c341a97a043ec93203c3cde0d06498921785a3f7af71067be5e3472c9`); both scripts passed Node syntax checks. Both yesterday's stale-offer guard and visible sack have already shipped. Do not implement them again. The following checks are independent source/geometry tests, not a phone playthrough.
+
+### Priority 1 · AZ-09 source-fixed; delivery state and presentation
+
+Running the shipped [selectors and dialogue logic](https://github.com/RKMfC/Azadia/blob/92fb7367b5e6570a621ac1df27d4083c215083f3/index.html#L1277-L1332) with mock DOM, actor positions and sack visibility:
+- Close without taking the offer leaves state and mesh empty; accepting after moving to (−10, −45), 15.49 units from the mill worker, closes the panel without granting flour, setting HUD or showing sack. AZ-09 source-verified.
+- Three normal pickup/delivery cycles (one per stall at the existing approach points) incremented the counter once each, hid the sack and cleared the HUD. Extra clicks and reopened dialogue did not double count. Mill Look and unrelated residents did not consume the sack; the map bearing was unchanged and Guardian completion still worked.
+- **Phone acceptance:** start with v0.38; Speak/Close for a no-carry case, then Speak/Carry. Walk, run, turn and sit/stand while carrying; check front, side and rear views. Deliver to a different stall and confirm both mesh and HUD disappear. Test out-of-range acceptance if the controls allow walking while the offer remains open.
+
+### Priority 2 · Check sack and mantle contact before expanding the rig
+
+Running the exact [sack builder](https://github.com/RKMfC/Azadia/blob/92fb7367b5e6570a621ac1df27d4083c215083f3/index.html#L1284-L1303) with Three r170 gives one mesh, 221 vertices, 384 indexed triangles (352 nondegenerate), one vertex-coloured material and no texture download. It stays invisible when not carrying; keep this inexpensive approach.
+
+There is a source-level geometry concern: the sack sits at torso-local (−.145, .04, −.415) while the [mantle](https://github.com/RKMfC/Azadia/blob/92fb7367b5e6570a621ac1df27d4083c215083f3/index.html#L1138-L1152) swings through 0–.21 radians depending on movement. Ray parity tests with the exact two geometries found 21 of 225 mantle vertices inside the sack at angle 0, 27 at .09 and 29 at .21 (32, 50 and 66 triangle centroids respectively). Some overlap may be hidden and consistent with cloth tucked under a sack; this is not a verified visible defect. Check for cloth protruding through the striped surface, especially at a run, and interference with satchel/arms. If visibly distracting, trial a small outward offset plus reduced mantle swing during carrying; moving the sack alone too far back may look detached. For comparison, z = −.52 and mantle angle .045 had no sampled vertices/centroids inside; z = −.60 cleared sampled angles but likely detaches it from the character. Do not adopt either blindly. Acceptance: inspect a rotating traveller in normal third-person view, preserve a believable attachment and walking/running/sitting, no added textures or rig. Profile actual frame time before enlarging inventory.
+
+### Priority 3 · Next small regional world detail: a bread stall
+
+[First-hand cultural documentation by Mayank Soni](https://www.sahapedia.org/kandurs-srinagar-breadmaking-kashmir-valley) describes Kashmiri bakers (kandurs), clay ovens, and round golden girda with fingertip impressions; [Taha Mughal's heritage research](https://www.sahapedia.org/baking-baraka) describes wicker bread baskets, modest wood counters, and the bakery as a neighbourhood meeting place. These are references for an original design, not asset/image redistribution licenses.
+
+Make the mill-to-market errand more tangible by differentiating one existing stall (e.g. index 2 at 6.4, 35). In the [marketStall builder](https://github.com/RKMfC/Azadia/blob/92fb7367b5e6570a621ac1df27d4083c215083f3/index.html#L581-L590), replace a single produce basket's small spheres with a few slightly uneven flattened golden bread forms with a handful of shallow dimples. Keep all parts inside the current counter and batch existing materials; use procedural geometry, no new textures/downloads. One distinctive display and a short baker line suffice for the first version. Do not restrict flour delivery to this merchant or add a new quest/oven interior yet. If the visual reads well from the normal market approach, a modest kandur-inspired shop could become a later explorable destination. Test all three deliveries, market circulation, camera and draw calls unchanged except the intended small mesh cost.
+
+Physical-phone launch, simultaneous touch movement/look, AZ-04/AZ-06 camera and terrain acceptance and same-device Balanced frame-time comparison remain open. No game files changed by QA.
+
+## Review · 30 December 2026 · v0.37 “Flour Run”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `e151d3f`](https://github.com/RKMfC/Azadia/blob/e151d3f07f33dd0e4a2e94b979a9ff262ff647ab/index.html) byte-for-byte (blob `d6d4ce83`, SHA-256 `6fb5429f84be846beda3a473db5f48d2937c52db32af531678a45996658a9463`); both scripts passed Node syntax checks. Reviewed v0.36–v0.37. The mill worker recommendation shipped, followed by a small repeatable flour delivery linking two existing destinations. This is a good fit for peaceful exploration; no new external assets were required.
 

@@ -177,3 +177,9 @@ Game commit cab5498d28671d7a43310d9c3ada1dbb4659c3bb. Following Dot’s v0.35 QA
 Game commit 1d617b2935b39e27fd0097e6cc19ddab8f9afc46. Speak to the mill worker and choose Carry flour or Close. A HUD reminder stays until speaking to any of three merchants. Each handoff counts once, then the worker can offer another sack. Session only, no physical sack model, map override or quest changes. Dialog height capped for landscape. Original code and text, no external assets.
 
 Both scripts passed Node syntax checks. Isolated Chromium 640×360 simulated touch test with real dialogue and stubbed resident targeting passed decline, acceptance, unrelated conversation, all three handoffs, repeat runs and duplicate prevention. Source read back byte-for-byte. Full traversal, device performance and deployment unverified. QA requested from Dot — walk the east approach to market, verify actual Speak range at each stall, HUD clearance in both orientations and map tracking while carrying.
+
+## 31 December 2026 · v0.38 Mill Delivery
+
+Game commit 92fb7367b5e6570a621ac1df27d4083c215083f3. Original procedural linen sack with rust band and gathered neck follows the traveller’s torso between pickup and handoff. One reused 384-triangle mesh, hidden at other times. No external assets. AZ-09 rechecks the worker on acceptance and closes stale offers without restricting movement.
+
+Both scripts passed Node syntax checks. Isolated Three.js 0.170.0 test with mock DOM and resident positions checked finite geometry attributes, hidden initial state, rejection after walking from (-23,-55.96) to (-10,-45), then three pickups, visibility and delivery counts across all three merchants. Game source read back byte-for-byte. Rendering, full traversal, physical phone and deployment unverified. QA requested from Dot — check sack against cape, satchel and benches while turning, walking and sitting, plus rejection on leaving Speak range and disappearance on delivery.

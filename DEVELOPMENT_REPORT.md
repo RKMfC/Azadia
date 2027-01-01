@@ -1,6 +1,33 @@
 # Azadia Development Report
 
-## Latest review · 31 December 2026 · v0.38 “Mill Delivery”
+## Latest review · 1 January 2027 · v0.39 “The Market Baker”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `b9f6822`](https://github.com/RKMfC/Azadia/blob/b9f6822074d8ab043308cd1d08cf42ca8c0695ec/index.html) byte-for-byte (blob `e06b237`, SHA-256 `22fc093053db39d48e2b2b9cd5ddc37971b325e01012a180acacda20c33fd719`); both scripts passed Node syntax checks. The market baker is committed **and live**, so do not repeat that patch. The following are isolated source and geometry tests, not a handset playthrough.
+
+### Priority 1 · Baker acceptance and delivery regression
+
+The third market stall now has a distinct baker at (6.4, 33.35), retaining the previous stall footprint (6.4, 35). Running the exact [dialogue code](https://github.com/RKMfC/Azadia/blob/b9f6822074d8ab043308cd1d08cf42ca8c0695ec/index.html#L1307-L1362) with mock DOM and positions verified 12 aligned residents/names/chatter entries, Market baker greeting without flour and a separate girda thank-you with flour. All three deliveries clear the mesh, HUD and carry state exactly once; reopening dialogue or repeated Carry clicks cannot double-count. AZ-09 remains source-fixed (stale offer rejected at 15.49 units). Guardian, Mill Look and the selected bearing remain unaffected.
+
+**Handset route:** approach the market baker from the fountain side at roughly (3.9, 32.8), 2.56 units from the baker and outside sampled stall/fountain rectangles; Speak/Close, then repeat after picking up flour. This off-axis point may make the bread display more visible than approaching directly behind the baker. It is not a played route or proven occlusion issue. Try front/side, close and ordinary walk-distance views, in both orientations. Check that the tilted centre loaf reads as bread, flour sack does not conspicuously intersect the mantle (previous geometry finding), and both sack/HUD clear on delivery.
+
+### Priority 2 · Geometry budget and regional detail
+
+The exact [breadCounter and marketStall builders](https://github.com/RKMfC/Azadia/blob/b9f6822074d8ab043308cd1d08cf42ca8c0695ec/index.html#L581-L620) with r170 and shipped static batching, isolated at flat ground with the material cache, return:
+
+| Third stall | Triangles | Batched meshes |
+| --- | ---: | ---: |
+| Produce variant | 3,404 | 9 |
+| Baker variant | 4,844 | 8 |
+
+The baked goods add 1,440 triangles, with one fewer batched mesh in this test, no new texture or external asset, and unchanged collision rectangle (6.4,35,1.72,1.28). These are builder counts, not measured renderer frame time or draw calls. Nine loaves across three baskets and surface markings give the market a distinct local trade; see the earlier [Sahapedia field reference](https://www.sahapedia.org/kandurs-srinagar-breadmaking-kashmir-valley) for cultural context, not redistribution rights. Keep the new geometry unless device testing finds it unreadable or unnecessarily costly; then test fewer segments on the smaller loaves and marks before changing the prominent centre loaf.
+
+### Priority 3 · Optional quiet landscape detail: a blue lantern by a seat
+
+Balance the new deliveries with a small reason to slow down. Try an original blue crystal lantern at the far end of one existing Darra’s Peace bench (e.g. bench at −36, −6.5, within its existing footprint). Keep the seated centre and standing approach clear; a small wooden mount, crystal and emissive material are sufficient. Use the existing `seated` state: gradually increase only its emissive intensity after a few seconds in that specific seat, fade back on Stand. No dynamic light, particles, new quest, story text or extra downloads. Use a separate material for the crystal so changing it cannot affect other props. Acceptance: the blue detail reads at normal orbit, no interference with Sit/Stand, no other seat activates it, no stale glow or conspicuous clipping. Keep the first prototype small; do not treat it as a canonical story event.
+
+Physical-device touch, AZ-04/AZ-06, sack contact acceptance, and three same-handset Balanced benchmarks remain open. QA modified no game files.
+
+## Review · 31 December 2026 · v0.38 “Mill Delivery”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `92fb736`](https://github.com/RKMfC/Azadia/blob/92fb7367b5e6570a621ac1df27d4083c215083f3/index.html) byte-for-byte (blob `7f894d9`, SHA-256 `4dcf9b8c341a97a043ec93203c3cde0d06498921785a3f7af71067be5e3472c9`); both scripts passed Node syntax checks. Both yesterday's stale-offer guard and visible sack have already shipped. Do not implement them again. The following checks are independent source/geometry tests, not a phone playthrough.
 

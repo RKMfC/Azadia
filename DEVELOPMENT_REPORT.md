@@ -1,6 +1,40 @@
 # Azadia Development Report
 
-## Latest review · 1 January 2027 · v0.39 “The Market Baker”
+## Latest review · 2 January 2027 · v0.40 “The Quiet Lantern”
+
+[Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `5cc4746`](https://github.com/RKMfC/Azadia/blob/5cc474691bb0c25264ff13d420a9001127f98e44/index.html) byte-for-byte (blob `df0da03`, SHA-256 `a4fc2a3c6d0c5b5554b25457f8f7abdebe7dfaca2a750e2da81e969aa33e2a02`); both scripts passed Node syntax checks. The quiet lantern is already live. The Creative Director liked the small addition; this is not evidence of a completed handset playthrough.
+
+### Priority 1 · Quiet Lantern state and timing
+
+Running the exact [bench and lantern controller](https://github.com/RKMfC/Azadia/blob/5cc474691bb0c25264ff13d420a9001127f98e44/index.html#L784-L806) and [Sit/Stand handler](https://github.com/RKMfC/Azadia/blob/5cc474691bb0c25264ff13d420a9001127f98e44/index.html#L1331-L1333) with isolated geometry and mock flat terrain verified that the west bench (−36, −6.5) activates only when seated; Stand returns to z −5.35 and fades the crystal to its baseline emissive intensity .12. The east bench (−28, −6.5) is inert. No additional collision rectangle, light or particle emitter; the crystal's dedicated material stays separate under static batching.
+
+The [game loop](https://github.com/RKMfC/Azadia/blob/5cc474691bb0c25264ff13d420a9001127f98e44/index.html#L1410) caps delta at 40 ms. Fixed-rate simulation with the exact controller produced:
+
+| Simulated frame rate | First intensity change | Near full intensity |
+| --- | ---: | ---: |
+| 60 fps | 3.02 s | 4.82 s |
+| 20 fps | 3.75 s | 6.00 s |
+| 15 fps | 5.00 s | 8.00 s |
+
+These are simulations, not measured device frame rates. On a slow handset, allow 6–8 seconds before interpreting the absence of a change as a defect. If timing materially affects the experience on a real phone, use a **lantern-only elapsed active-time clock**, excluding hidden-tab time, rather than changing the movement timestep. Keep the current subtle effect unless a problem is reproduced.
+
+### Priority 2 · Crystal visibility from normal camera angles
+
+Used the exact Three r170 bench, lantern, traveller, seated pose and sack builders, with flat terrain and simplified settled camera (65° FOV, 6.5 cos(pitch) boom, normal target height; no surrounding scenery or house/pavilion camera constraints). At 412×915 CSS pixels and pitch .19, the crystal projects to about 25–42 px wide and 45–58 px high across eight yaw samples. Ray tests from the camera through eight crystal face centroids returned:
+
+- yaw 0° (front) and 270° (west side): all 8 first hit the crystal, with and without the carried sack.
+- yaw 45°: 6/8; yaw 225°: 2/8; 90°, 135°, 180°: none. This indicates likely partial or full obstruction by bench/character/frame at those angles in the isolated scene, not a rendered screenshot or proof that every crystal pixel is hidden.
+- At high pitch .9, sampled centroid visibility was more limited. There was no change in sampled ray hits with the sack enabled.
+
+**Handset acceptance:** approach the west bench, Sit, hold normal front/side orbit for at least 6–8 seconds, observe blue brightening, Stand and wait for fade; repeat at east bench and while carrying flour. Try a slow orbit to see whether the wood frame, traveller, cape or bench masks the effect. Keep free orbit; do not force a camera angle or increase global lighting. If the lantern is too easy to miss even from the useful approaches, compare a small height/placement change within the existing bench footprint. Validate visual attachment, seated/standing clearance and actual draw calls before adopting it.
+
+### Priority 3 · Finish one route before growing more systems
+
+The mill–baker route and the Quiet Lantern now give the valley both purposeful and unhurried activities. Preserve these small additions and run a representative phone walk: enter the village, take flour at the mill, deliver to the baker, then rest at the Darra's Peace west bench. Check two-finger movement/look, map tracking, close dialogs and sack/mantle contact along the route.
+
+Record three warmed Balanced runs on the same handset and orientation, with median/p95 frame time and renderer draw calls if available. Compare to the same route in the previous build before adding more animated residents or effects. If the game feels smooth, keep the next world addition similarly small and regional rather than introducing another inventory or quest system. Existing AZ-04/AZ-06 and handset acceptance remain open. No game files changed by QA.
+
+## Review · 1 January 2027 · v0.39 “The Market Baker”
 
 [Live HTML](https://rkmfc.github.io/Azadia/) matched [game commit `b9f6822`](https://github.com/RKMfC/Azadia/blob/b9f6822074d8ab043308cd1d08cf42ca8c0695ec/index.html) byte-for-byte (blob `e06b237`, SHA-256 `22fc093053db39d48e2b2b9cd5ddc37971b325e01012a180acacda20c33fd719`); both scripts passed Node syntax checks. The market baker is committed **and live**, so do not repeat that patch. The following are isolated source and geometry tests, not a handset playthrough.
 
